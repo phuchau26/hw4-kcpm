@@ -1,0 +1,2 @@
+case_id,scenario,admin_state,operation,category_name,category_id,expected_result,notes
+# TODO: populate from reviewed HW02 cases; do not infer Update behavior without an authoritative requirement.

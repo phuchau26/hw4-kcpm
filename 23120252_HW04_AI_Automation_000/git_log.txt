@@ -1,0 +1,3 @@
+# HW04 Git commit log
+# TODO: export from real Git history after test-script commits exist.
+# No commit history is copied from HW05 or any other homework.

@@ -1,0 +1,2 @@
+case_id,scenario,input_email,input_otp,new_password,confirm_password,expected_result,notes
+# TODO: populate from reviewed HW02 cases; this is not an executed test case.

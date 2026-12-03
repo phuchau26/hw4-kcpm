@@ -1,0 +1,32 @@
+# Dependencies and local runtime state
+node_modules/
+.venv/
+venv/
+playwright-report/
+test-results/
+storage-state/
+*.env
+*.local
+
+# Credentials, tokens, and generated execution output
+test-data/*credentials*
+reports/html/*
+evidence/screenshots/*
+bugs/screenshots/*
+bugs/github-issues/*
+
+# LaTeX build output
+report/latex/build/
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.xdv
+
+# Keep the initialized directories visible
+!reports/html/.gitkeep
+!evidence/screenshots/.gitkeep
+!bugs/screenshots/.gitkeep
+!bugs/github-issues/.gitkeep

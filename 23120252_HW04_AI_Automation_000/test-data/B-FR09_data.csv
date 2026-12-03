@@ -1,0 +1,2 @@
+case_id,scenario,coupon_code,order_amount,user_state,expected_discount,expected_final_amount,expected_result,notes
+# TODO: populate from reviewed HW02 cases; this is not an executed test case.

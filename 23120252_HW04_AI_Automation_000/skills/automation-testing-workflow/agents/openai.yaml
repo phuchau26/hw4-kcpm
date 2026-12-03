@@ -1,0 +1,6 @@
+interface:
+  display_name: "HW04 Automation Testing Workflow"
+  short_description: "Template for reviewed data-driven multi-browser automation"
+  default_prompt: "Use the HW04 automation workflow only after the student selects a framework and authorizes real test design or execution; preserve missing evidence as TODO or PENDING."
+policy:
+  allow_implicit_invocation: false
