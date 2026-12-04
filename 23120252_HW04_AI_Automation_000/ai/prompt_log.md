@@ -39,3 +39,2514 @@ This log starts at Project Initialization. Entries must remain truthful and must
   Mình vừa kiểm tra trực tiếp: `main.tex` tồn tại và hệ thống LaTeX đã build thành công trước đó. Chưa để lại PDF build vì đây vẫn là giai đoạn khởi tạo; PDF nộp sẽ tạo sau khi có nội dung và minh chứng thật.
 - **Affected paths:** `HW4/23120252_HW04_AI_Automation_000/report/latex/` and this log
 - **Human review state:** PENDING student review; no student verdict has been assigned.
+
+## Interaction HW04-I003
+
+- **Tool/model:** OpenAI Codex, gpt-6.1-terra
+- **Date/time:** 2026-12-04, Asia/Saigon (UTC+07:00); exact time not available
+- **User prompt:**
+
+Xác nhận rằng HW2 và HW4 lần lượt là thư mục của bài tập HW02 và HW04.
+
+Working directory: `D:\HCMUS\KCPM`
+
+Các đường dẫn chính xác:
+- HW02: `D:\HCMUS\KCPM\HW2`
+- HW04: `D:\HCMUS\KCPM\HW4`
+- HW05: `D:\HCMUS\KCPM\HW5`
+- AI Templates: `D:\HCMUS\KCPM\AI Templates`
+
+Hãy tiếp tục thực hiện Context Recovery & Test Basis Preparation:
+
+- Đọc đề bài HW04.
+- Đọc AGENTS.md và kích hoạt bộ skill ghi log trong HW4.
+- Khảo sát HW2 để khôi phục chính xác ba web features thuộc Pool A, B và C.
+- Trích xuất functional requirements, business rules, test cases, test data và expected results tương ứng.
+- Giữ nguyên Test Case ID để đảm bảo traceability.
+- Đánh giá sơ bộ khả năng automation và mức độ đáp ứng tối thiểu 12 test cases mỗi feature.
+- Chuyển các tài nguyên cần thiết sang HW4, tuân theo cấu trúc thư mục hiện có.
+- Kiểm tra 5 mẫu trong thư mục AI Templates và đối chiếu với yêu cầu nộp tài liệu AI của HW04 nếu việc này chưa được thực hiện.
+
+Quy định bắt buộc:
+- Chỉ được đọc HW2, HW5 và AI Templates.
+- Chỉ được tạo hoặc chỉnh sửa file bên trong HW4.
+- Không tạo thêm thư mục HW02 hoặc HW04.
+- Không sao chép tài nguyên trùng lặp.
+- Không triển khai automation scripts.
+- Không tạo kết quả kiểm thử giả.
+- Không commit hoặc push.
+- Ghi log đầy đủ phiên làm việc này.
+
+Cuối phiên, báo cáo STATUS: PASS / PARTIAL / FAIL, ba features đã khôi phục, thống kê test cases, danh sách file thay đổi, các gaps và blockers.
+
+Thực hiện trực tiếp trên filesystem, không chỉ lập kế hoạch. Dừng lại sau khi hoàn thành việc khôi phục dữ liệu.
+
+- **AI output (verbatim final response):**
+
+STATUS: PARTIAL.
+
+Đã khôi phục ba feature từ HW02: A-FR03 quên/đặt lại mật khẩu (38 test case), B-FR09 áp dụng mã giảm giá tại checkout (41 test case, không tính 9 kiểm tra tiền điều kiện), và C-FR14 quản lý danh mục Admin (48 test case). Các tài liệu nguồn được tập hợp trong `supporting/HW02_A_test_basis.md`, `HW02_B_test_basis.md` và `HW02_C_test_basis.md`, giữ nguyên ID và kết quả kỳ vọng. Đánh giá sơ bộ nằm trong `supporting/context_recovery.md`. Yêu cầu tối thiểu 12 case chuyển thành script cho mỗi feature chưa được đáp ứng; chưa triển khai script hay tạo kết quả chạy.
+
+Các file đã tạo hoặc thay đổi trong `HW4/23120252_HW04_AI_Automation_000`: ba file test basis và `supporting/context_recovery.md`; `ai/prompt_log.md`, `ai/AI_Audit_Report.md` và `ai/AI-02_AI_Audit_Report_Working.docx`. Audit ART002 đang chờ người học duyệt.
+
+Gaps: chưa đọc toàn bộ đề HW04 trong phiên này, chưa kiểm tra tính khả thi từng case hoặc đối chiếu dữ liệu thực thi với SUT. Bảng đối chiếu có sẵn ghi nhận năm mẫu AI-02–AI-06 đã được đọc trước đây; phiên này chỉ kiểm tra bảng đó. Không tìm thấy AGENTS.md trong kết quả tìm kiếm. Không có blocker kỹ thuật được xác nhận; các phần chưa hoàn tất cần tiếp tục trước khi kết luận PASS.
+
+- **Affected paths:** supporting/HW02_A_test_basis.md, supporting/HW02_B_test_basis.md, supporting/HW02_C_test_basis.md, supporting/context_recovery.md, ai/prompt_log.md, ai/AI_Audit_Report.md, ai/AI-02_AI_Audit_Report_Working.docx
+- **Human review state:** PENDING HUMAN REVIEW.
+
+## Interaction HW04-I004
+
+- **Tool/model:** OpenAI Codex, gpt-6.1-terra
+- **Date/time:** 2026-12-04, Asia/Saigon; exact time not available.
+- **User prompt (verbatim):**
+
+# TASK: Finalize Phase 1 – Context Recovery
+
+Tiếp tục từ kết quả Context Recovery hiện tại. Không thực hiện lại những công việc đã hoàn thành nếu không phát hiện lỗi.
+
+Ba features đã khôi phục:
+
+- A-FR03: Forgot Password & Reset Password — 38 test cases.
+- B-FR09: Discount Coupons at Checkout — 41 test cases, không tính 9 kiểm tra tiền điều kiện.
+- C-FR14: Admin Category Management — 48 test cases.
+
+Thực hiện các công việc sau:
+
+1. Đọc đầy đủ đề HW04, từ trang đầu đến trang cuối. Đối chiếu toàn bộ yêu cầu, deliverables, assessment rubric và anti-AI-cheat constraints với cấu trúc HW4 hiện tại.
+
+2. Kiểm tra lại ba file test basis và context_recovery.md để xác minh tính đầy đủ, chính xác và traceability với HW2. Không sửa expected results gốc nếu chưa có căn cứ.
+
+3. Kiểm tra trực tiếp 5 AI Templates gốc trong `D:\HCMUS\KCPM\AI Templates`. Đối chiếu với bảng mapping hiện có và xác nhận số lượng, loại, định dạng tài liệu AI bắt buộc phải nộp.
+
+4. Kiểm tra bộ AI logging skill đã kế thừa từ HW5, bao gồm các rules, scripts, configuration và dependencies. Xác định việc không tìm thấy AGENTS.md có thực sự ảnh hưởng đến workflow hay không. Không tự tạo AGENTS.md nếu không cần thiết.
+
+5. Kiểm tra trạng thái AI Audit ART002. Không tự đánh dấu sinh viên đã review hoặc approve khi chưa có xác nhận.
+
+6. Đánh giá sơ bộ 127 test cases theo các nhóm:
+   - Có khả năng automation qua web UI.
+   - Cần kiểm tra thêm trên SUT.
+   - Cần external dependency hoặc test environment đặc biệt.
+   - Không phù hợp với UI automation.
+
+7. Xác định những thông tin cần thu thập từ SUT trong giai đoạn tiếp theo, đặc biệt là:
+   - Phiên bản và môi trường chạy SUT.
+   - Cơ chế email và password reset token của FR03.
+   - Test data và business rules của FR09.
+   - Authentication, authorization và data cleanup của FR14.
+
+8. Cập nhật context_recovery.md với kết quả xác minh và các blocker thực tế.
+
+Giới hạn phạm vi:
+
+- Chỉ chỉnh sửa file bên trong HW4.
+- Không thay đổi HW2, HW5 hoặc AI Templates gốc.
+- Không viết automation scripts.
+- Không tạo execution evidence.
+- Không cài đặt framework.
+- Không commit hoặc push.
+- Tiếp tục ghi log đầy đủ.
+
+Lưu ý về tiêu chí hoàn thành:
+
+STATUS phải được đánh giá theo phạm vi Phase 1 – Context Recovery, không phải toàn bộ HW04.
+
+Việc chưa triển khai 12 automation scripts cho mỗi feature không được coi là blocker của Phase 1, vì đó là công việc của các giai đoạn sau.
+
+Cuối phiên, báo cáo:
+
+- STATUS: PASS / PARTIAL / FAIL.
+- Kết quả xác minh dữ liệu kế thừa.
+- Thống kê automation readiness theo từng feature.
+- Kết quả đối chiếu 5 AI Templates.
+- Trạng thái AI logging.
+- Các blocker còn lại.
+- Mức độ sẵn sàng chuyển sang Phase 2.
+
+Dừng lại sau khi hoàn thành Phase 1.
+
+- **AI output (verbatim final response):**
+
+STATUS: PARTIAL — dữ liệu Phase 1 đã được đối chiếu, nhưng còn các vấn đề về logging và cách hiểu yêu cầu AI-03 cần xử lý.
+
+Đã đọc toàn bộ 8 trang đề HW04. Cả 15 tài liệu nguồn được tập hợp trong ba test basis đều khớp nội dung HW2; xác nhận đủ 38 ID A, 41 ID B và 48 ID C. Expected results gốc được giữ nguyên. Phân loại dưới đây là sơ bộ, chưa chạy SUT:
+
+| Feature | Có thể qua UI | Cần khảo sát thêm | Cần môi trường đặc biệt | Không phù hợp UI thuần theo case gốc |
+|---|---:|---:|---:|---:|
+| A-FR03 | 8 | 0 | 28 | 2 |
+| B-FR09 | 25 | 7 | 3 | 6 |
+| C-FR14 | 13 | 8 | 2 | 25 |
+
+Danh sách ID theo từng nhóm, yêu cầu đề và thông tin cần thu thập cho Phase 2 nằm trong `supporting/context_recovery.md`. Các nhóm có thể thay đổi sau khi khảo sát SUT; các oracle còn thiếu không được tự tạo.
+
+Đã đọc trực tiếp AI-02 đến AI-06; thư mục còn có AI-01. Đề yêu cầu AI Audit và AI Critique dạng Markdown + PDF và khai báo AI. AI-03 yêu cầu đính kèm disclosure cho bài có dùng AI, còn danh sách nộp HW04 không nêu riêng file này: cần xác nhận với giảng viên, chưa thể khẳng định là tùy chọn.
+
+ART002 vẫn PENDING HUMAN REVIEW. Skill ghi log có thể hoạt động không cần AGENTS.md, nhưng còn nội dung kế thừa về performance testing; DOCX audit thiếu ART001 và tổng số đang bỏ qua các dòng chờ duyệt. ART003 được ghi là PENDING HUMAN REVIEW. Các điểm này cần được sửa và đối chiếu trước khi dùng audit để nộp.
+
+Có thể chuẩn bị khảo sát SUT cho Phase 2, nhưng chưa nên chốt Phase 1 PASS khi các điểm trên chưa được xử lý. Chưa viết script, chạy kiểm thử, tạo evidence, cài framework, commit hoặc push.
+
+- **Affected paths:** supporting/context_recovery.md; ai/prompt_log.md; ai/AI_Audit_Report.md; ai/AI-02_AI_Audit_Report_Working.docx.
+- **Review:** PENDING HUMAN REVIEW.
+
+## Interaction HW04-I005
+
+- **Tool/model:** OpenAI Codex, gpt-6.1-terra
+- **Date/time:** 2026-12-04, Asia/Saigon (UTC+07:00); exact time not available.
+- **User prompt (verbatim):**
+
+# TASK: Correct AI-03 Template Handling
+
+Điều chỉnh lại phương án xử lý tài liệu AI-03 Disclosure theo yêu cầu của giảng viên.
+
+Giảng viên yêu cầu sinh viên sử dụng trực tiếp file template đã được cung cấp, sao chép file đó và chỉnh sửa nội dung bên trong, không tự thiết kế hoặc tạo lại biểu mẫu.
+
+## Yêu cầu thực hiện
+
+1. Tìm file AI-03 gốc trong thư mục:
+
+   `D:\HCMUS\KCPM\AI Templates`
+
+2. Sao chép trực tiếp file AI-03 gốc vào thư mục `ai/` thuộc project HW4 hiện tại.
+
+3. Giữ nguyên định dạng file gốc, bao gồm:
+   - Layout và formatting.
+   - Font chữ, cỡ chữ và màu sắc.
+   - Header và footer.
+   - Các bảng biểu, biểu mẫu và checkbox.
+   - Tiêu đề và cấu trúc các mục.
+   - Nội dung hướng dẫn và các trường thông tin do giảng viên quy định.
+   - Các thành phần khác có sẵn trong template.
+
+4. Chỉ chỉnh sửa nội dung trên bản sao:
+   - Điền thông tin sinh viên, giảng viên và môn học dựa trên các tài liệu hiện có.
+   - Cập nhật mã bài tập HW04-AI.
+   - Cập nhật tên bài tập Automation Testing.
+   - Điền các nội dung khai báo đã có căn cứ thực tế.
+   - Giữ lại những trường chưa thể hoàn thiện để sinh viên bổ sung sau.
+
+## Quy định bắt buộc
+
+- Phải thực hiện thao tác copy file gốc trên filesystem trước khi chỉnh sửa.
+- Không tạo lại file DOCX từ đầu bằng python-docx hoặc công cụ tương đương.
+- Được phép sử dụng công cụ chỉnh sửa DOCX trực tiếp trên bản sao.
+- Không chuyển đổi template sang LaTeX hoặc Markdown để thay thế file gốc.
+- Không dựng lại biểu mẫu dựa trên nội dung đã trích xuất.
+- Không tự ý thay đổi thiết kế hoặc cấu trúc template.
+- Không chỉnh sửa file gốc của giảng viên.
+- Không sao chép nội dung khai báo của HW5 sang HW4.
+- Không tạo thông tin hoặc minh chứng giả.
+
+Nếu trước đó đã tạo một phiên bản AI-03 không xuất phát trực tiếp từ file gốc, hãy kiểm tra nội dung cần bảo toàn, sau đó thay thế bằng bản sao chính thức của template. Không duy trì hai phiên bản trùng chức năng.
+
+## Áp dụng chung cho AI Templates
+
+Quy tắc trên cũng áp dụng cho tất cả AI Templates khác được xác định là cần thiết đối với HW04:
+
+**Original Template → File Copy → Content Editing → Verification**
+
+Không sử dụng quy trình tạo lại template từ đầu.
+
+Các phiên bản Markdown hoặc PDF phục vụ yêu cầu submission vẫn cần được chuẩn bị theo đề HW04, nhưng không thay thế bản template gốc đã được sao chép và điền nội dung.
+
+## Verification
+
+Sau khi hoàn thành, báo cáo:
+
+- Đường dẫn file AI-03 gốc.
+- Đường dẫn file AI-03 được sao chép.
+- Phương pháp sao chép và chỉnh sửa.
+- Những nội dung đã cập nhật.
+- Những trường thông tin chưa hoàn thiện.
+- Kết quả kiểm tra việc bảo toàn định dạng gốc.
+- Xác nhận file template gốc không bị thay đổi.
+- STATUS: PASS / PARTIAL / FAIL.
+
+Sử dụng AI logging skill để ghi nhận phiên làm việc này.
+
+Chỉ thực hiện trong phạm vi HW4. Không triển khai các automation scripts.
+
+- **AI output (verbatim final response):**
+
+STATUS: PARTIAL — đã sao chép và điền một phần AI-03; chưa kiểm tra được bố cục bằng bản render.
+
+- Template gốc: [AI-03 gốc](<D:/HCMUS/KCPM/AI Templates/[AI-03] - FIT@HCMUS - AI Disclosure Form_En.docx>).
+- Bản làm việc: [AI-03 Disclosure](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/ai/AI-03_AI_Disclosure_Form_Working.docx).
+
+Đã dùng thao tác sao chép filesystem trước, sau đó chỉnh sửa các trường trong bản sao. Nội dung đã điền gồm thông tin sinh viên, lớp, HW04-AI, Automation Testing và phần khai báo AI dựa trên log hiện có. Trường giảng viên phụ trách, ngày, loại sử dụng AI, chữ ký, các prompt tiêu biểu nguyên văn và mô tả việc sinh viên tự review còn cần sinh viên bổ sung.
+
+Kiểm tra cấu trúc cho thấy tài liệu giữ 53 đoạn, 2 bảng và 1 section như bản gốc; các thành phần trong gói DOCX ngoài nội dung tài liệu giữ nguyên. Hash SHA-256 của template gốc trước và sau đều là `d5d532e5fcef50bd19aa8882b02180595d6b37ea2b59671b40b6e844f5422ec2`. Chưa có công cụ render phù hợp trong môi trường để kiểm tra trực quan từng trang, nên chưa thể xác nhận đầy đủ layout và font khi hiển thị.
+
+Đã cập nhật mapping theo chỉ dẫn giảng viên và ghi log, audit ART004 ở trạng thái PENDING HUMAN REVIEW. Không triển khai automation scripts.
+
+- **Affected paths:** ai/AI-03_AI_Disclosure_Form_Working.docx, ai/template_mapping.md, ai/prompt_log.md, ai/AI_Audit_Report.md, ai/AI-02_AI_Audit_Report_Working.docx.
+- **Human review:** PENDING HUMAN REVIEW.
+
+## Interaction HW04-I006
+
+- **Tool/model:** OpenAI Codex, gpt-6.1-terra
+- **Date/time:** 2026-12-04 18:01:14, Asia/Saigon (UTC+07:00); time recorded during work.
+- **User prompt (verbatim):**
+
+Chấp nhận kết quả khởi tạo AI-03 hiện tại. Việc kiểm tra trực quan bố cục và hoàn thiện nội dung khai báo sẽ do sinh viên thực hiện sau.
+
+Không tạo lại hoặc tiếp tục chỉnh sửa AI-03 nếu không cần thiết.
+
+Hãy hoàn tất các vấn đề còn tồn đọng trong AI logging infrastructure:
+
+1. Kiểm tra và khôi phục ART001 trong DOCX Audit từ dữ liệu gốc.
+2. Đồng bộ các audit entries giữa prompt_log.md, AI_Audit_Report.md và DOCX Audit.
+3. Đảm bảo tổng số interactions bao gồm cả entries đang PENDING HUMAN REVIEW.
+4. Loại bỏ nội dung performance testing không phù hợp khỏi logging skill, nhưng giữ nguyên cơ chế ghi log dùng chung.
+5. Kiểm tra AI-02 cũng được sao chép trực tiếp từ template gốc của giảng viên thay vì tạo lại từ đầu.
+6. Bảo toàn toàn bộ lịch sử AI interactions và trạng thái human review thực tế.
+7. Kiểm tra hệ thống logging sau khi sửa và ghi nhận phiên làm việc này.
+
+Không tự ý đánh dấu bất kỳ entry nào đã được sinh viên review.
+
+Không khảo sát lại HW2, không tạo thêm tài liệu không cần thiết và không triển khai automation scripts.
+
+Báo cáo STATUS, các lỗi đã sửa, số lượng audit entries, kết quả verification và blocker thực tế nếu còn.
+
+- **AI output (verbatim final response):**
+
+STATUS: PARTIAL — hệ thống đã được sửa và đối chiếu; một hạn chế lịch sử chưa thể khôi phục là prompt của HW04-I001 trong log chỉ được tóm tắt, không phải nguyên văn.
+
+Đã khôi phục ART001 trong DOCX từ bản audit Markdown, giữ nguyên trạng thái PENDING HUMAN REVIEW. Năm artifact ART001–ART005 hiện có trong cả Markdown và DOCX; chúng liên kết với các interaction tương ứng. Có 6 interaction trong prompt log, gồm cả bản ghi chờ review. HW04-I002 là trao đổi thông tin nên không có artifact audit riêng.
+
+Đã sửa updater để tính cả artifact chờ review vào tổng: DOCX và Markdown ghi 5 artifact, cả 5 đang PENDING HUMAN REVIEW. Updater từ chối verdict không nhận diện và khớp chính xác ID. Nội dung performance testing không liên quan đã được thay bằng hướng dẫn automation trong skill và policy.
+
+Verification: danh sách ID và verdict đã được đối chiếu; template AI-02 trong `ai/forms` có SHA-256 trùng file gốc của giảng viên. Bản DOCX làm việc được cập nhật trên bản sao đó. Không thay đổi AI-03, không khảo sát HW2 và không triển khai automation scripts.
+
+Còn cần sinh viên kiểm tra các artifact và bổ sung prompt nguyên văn HW04-I001 nếu còn bản gốc; không có verdict review nào được tự gán. Phần khai báo, thống kê và tài liệu audit cuối cùng vẫn cần hoàn thiện trước khi nộp.
+
+- **Affected paths:** skills/hw04-ai-session-log/SKILL.md, skills/hw04-ai-session-log/references/recording-policy.md, skills/hw04-ai-session-log/scripts/update_ai02.ps1, ai/AI_Audit_Report.md, ai/AI-02_AI_Audit_Report_Working.docx, ai/prompt_log.md.
+- **Human review:** PENDING HUMAN REVIEW.
+
+## Interaction HW04-I007
+
+- **Tool/model:** OpenAI Codex (model identifier not exposed)
+- **Date/time:** 2026-12-04, Asia/Saigon; exact time not recorded
+- **User prompt (verbatim):**
+
+# TASK: Phase 2 – SUT Exploration & Automation Feasibility
+
+## 1. Context
+
+Tiếp tục thực hiện HW04 – Automation Testing (HW04-AI).
+
+Các giai đoạn đã thực hiện:
+
+- Phase 0: Project Initialization.
+- Phase 1: Context Recovery từ HW02.
+- Phase 1.1: AI Logging Infrastructure Repair.
+
+Thư mục HW4:
+
+`D:\HCMUS\KCPM\HW4`
+
+Thư mục bài làm:
+
+`D:\HCMUS\KCPM\HW4\23120252_HW04_AI_Automation_000`
+
+SUT: EShop
+
+Repository gốc: https://github.com/ttbhanh/eshop-sut
+
+Sinh viên đã clone repository SUT vào HW4. Hãy xác định vị trí repository thực tế và sử dụng trực tiếp bản clone hiện có.
+
+Không clone thêm repository, không tự ý pull, checkout branch khác, reset hoặc thay đổi phiên bản SUT.
+
+Ba features đã được khôi phục từ HW02:
+
+| Pool | Feature | Test cases |
+|---|---|---:|
+| A | FR03 – Forgot Password & Reset Password | 38 |
+| B | FR09 – Discount Coupons at Checkout | 41 |
+| C | FR14 – Admin Category Management | 48 |
+| Total | | 127 |
+
+Các tài liệu tham chiếu trong bài làm:
+
+- `supporting/HW02_A_test_basis.md`
+- `supporting/HW02_B_test_basis.md`
+- `supporting/HW02_C_test_basis.md`
+- `supporting/context_recovery.md`
+
+Không thực hiện lại những công việc chuẩn bị đã hoàn thành nếu không phát hiện sai sót.
+
+## 2. Objective
+
+Khảo sát SUT thực tế nhằm:
+
+- Hiểu kiến trúc và cách vận hành EShop.
+- Xác minh các luồng nghiệp vụ của ba features.
+- Xác định môi trường và dependencies cần thiết cho automation testing.
+- Đối chiếu 127 test cases kế thừa với implementation thực tế.
+- Xác định các test cases có khả năng tự động hóa.
+- Chuẩn bị cơ sở kỹ thuật cho Phase 3 – Automation Design.
+
+Giai đoạn này chưa triển khai automation scripts.
+
+## 3. AI Logging — Mandatory
+
+Trước khi bắt đầu:
+
+- Đọc và tuân thủ AI logging skill, rules và policy hiện có trong project HW04.
+- Sử dụng hệ thống logging đã được sửa ở Phase 1.1.
+- Ghi nhận prompt nguyên văn, AI output, tên công cụ, thời gian và artifact tương ứng.
+- Giữ nguyên toàn bộ audit history.
+- Không tự gán human review verdict.
+- Các artifact mới phải ở trạng thái PENDING HUMAN REVIEW cho đến khi được sinh viên xác nhận.
+
+## 4. Step 1 — Repository Inspection
+
+Xác định repository EShop vừa được clone trong HW4.
+
+Kiểm tra:
+
+- Absolute repository path.
+- Git remote URL.
+- Current branch.
+- Current commit SHA.
+- Working tree status.
+- README và tài liệu setup.
+- Frontend và backend technology stack.
+- Database.
+- Authentication và authorization mechanism.
+- Email service.
+- Environment configuration.
+- Docker hoặc các phương thức triển khai khác nếu có.
+- Seed data và test accounts nếu có.
+- Các thư mục chứa source code liên quan đến FR03, FR09 và FR14.
+
+Ghi nhận phiên bản SUT để đảm bảo reproducibility cho toàn bộ quá trình kiểm thử.
+
+Phân biệt rõ repository SUT với project bài làm HW04. Không đưa automation scripts hoặc báo cáo của sinh viên vào source repository SUT một cách tùy tiện.
+
+## 5. Step 2 — Environment Setup & Verification
+
+Đọc kỹ hướng dẫn chính thức của repository trước khi khởi chạy hệ thống.
+
+Kiểm tra môi trường hiện tại:
+
+- Runtime và phiên bản cần thiết.
+- Package managers.
+- Docker và Docker Compose nếu được sử dụng.
+- Database service.
+- Các cổng mạng cần thiết.
+- Environment variables.
+- Email service hoặc mail sandbox.
+- Seed data.
+- Test accounts.
+- Các services đang chạy có thể tái sử dụng.
+
+Ưu tiên sử dụng môi trường và dependencies đã có.
+
+Nếu có thể, khởi chạy SUT bằng quy trình chính thức của repository trong môi trường local dành cho kiểm thử.
+
+Không tự ý thay đổi business logic hoặc sửa source code của SUT để hệ thống chạy được.
+
+Chỉ thực hiện những thao tác setup cần thiết, an toàn và có thể khôi phục. Nếu cần cài đặt công cụ toàn hệ thống, thay đổi cấu hình hệ thống, xóa database hoặc thực hiện thao tác có khả năng mất dữ liệu, hãy dừng thao tác đó và báo rõ blocker.
+
+Xác minh thực tế:
+
+- Frontend có truy cập được không.
+- Backend có hoạt động không.
+- Database có kết nối được không.
+- User frontend và Admin frontend có truy cập được không.
+- Test accounts có sử dụng được không.
+- Email service có hoạt động không.
+- Có lỗi môi trường nào cản trở automation testing không.
+
+Chỉ đánh dấu PASS cho những thành phần đã thực sự kiểm tra thành công.
+
+Nếu chưa thể khởi chạy SUT, tiếp tục khảo sát source code và ghi rõ giới hạn của kết quả.
+
+## 6. Step 3 — Feature Exploration
+
+Khảo sát mỗi feature dựa trên ba nguồn:
+
+1. Functional requirements và test cases từ HW02.
+2. Source code của SUT.
+3. Hành vi thực tế trên SUT đang chạy.
+
+Phân biệt rõ thông tin được xác nhận từ source code, thông tin được xác nhận bằng thực thi và thông tin chưa được xác minh.
+
+### 6.1. A-FR03 — Forgot Password & Reset Password
+
+Khảo sát:
+
+- Forgot password page.
+- Reset password page.
+- User account prerequisites.
+- Quy trình yêu cầu đặt lại mật khẩu.
+- Cơ chế gửi và nhận email.
+- Cơ chế tạo, lưu trữ và xác thực reset token.
+- Reset URL.
+- Token expiration.
+- Token reuse và invalidation.
+- Password validation rules.
+- Error messages.
+- Success messages và navigation.
+- Trạng thái tài khoản sau khi đặt lại mật khẩu.
+
+Đặc biệt xác định:
+
+- Có mail sandbox hoặc test mailbox hay không.
+- Có thể lấy reset link tự động bằng phương thức hợp lệ trong môi trường kiểm thử hay không.
+- Có cần fixtures hoặc API hỗ trợ setup test data hay không.
+- Có thể kiểm thử token không hợp lệ, hết hạn hoặc đã sử dụng bằng cách nào mà không thay đổi business logic của SUT.
+- Những test cases nào cần điều kiện môi trường đặc biệt.
+
+Không vô hiệu hóa security controls hoặc sửa cơ chế xác thực chỉ để test dễ PASS.
+
+### 6.2. B-FR09 — Discount Coupons at Checkout
+
+Khảo sát:
+
+- Cart và checkout prerequisites.
+- Authentication requirements.
+- Coupon input.
+- Apply coupon và remove coupon.
+- Coupon validation rules.
+- Coupon types.
+- Percentage hoặc fixed-amount discount nếu có.
+- Minimum order value.
+- Maximum discount.
+- Coupon expiration.
+- Usage limits.
+- Coupon eligibility.
+- Discount calculation và rounding.
+- Thay đổi cart sau khi áp dụng coupon.
+- Order total.
+- Success và error messages.
+
+Đặc biệt xác định:
+
+- Cách chuẩn bị product và cart data.
+- Cách tạo hoặc sử dụng test coupons.
+- Cách tính expected discount độc lập với implementation đang được kiểm thử.
+- Cách reset test data giữa các test cases.
+- Các dependency với checkout, products, orders và coupon administration.
+
+Không lấy kết quả thực tế của SUT rồi sử dụng trực tiếp làm expected result.
+
+### 6.3. C-FR14 — Admin Category Management
+
+Khảo sát:
+
+- Admin authentication.
+- Authorization requirements.
+- Category listing.
+- Create category.
+- Update category.
+- Delete category.
+- Search và filtering nếu có.
+- Required fields.
+- Input validation.
+- Duplicate category handling.
+- Category relationships nếu có.
+- Các ràng buộc liên quan đến sản phẩm đang thuộc danh mục.
+- Confirmation dialogs.
+- Success và error messages.
+
+Đặc biệt xác định:
+
+- Cách chuẩn bị admin account.
+- Cách tạo category test data độc lập.
+- Cách tránh xung đột dữ liệu giữa các test cases.
+- Cách cleanup dữ liệu sau kiểm thử.
+- Những test cases nào thực sự yêu cầu API hoặc database verification ngoài web UI.
+
+## 7. Step 4 — UI & Locator Exploration
+
+Nếu môi trường hỗ trợ tương tác với trình duyệt, hãy trực tiếp khảo sát giao diện của ba features.
+
+Thu thập thông tin về:
+
+- Page URLs.
+- Navigation flow.
+- Form fields.
+- Buttons.
+- Labels.
+- Dialogs.
+- Tables.
+- Notifications.
+- Loading states.
+- Dynamic elements.
+- HTML attributes.
+- Accessible roles và names.
+- Existing test IDs.
+
+Xác định các locator candidates có căn cứ từ giao diện hoặc source code thực tế.
+
+Ưu tiên locator có tính ổn định, chẳng hạn:
+
+- getByRole.
+- getByLabel.
+- getByTestId nếu SUT đã cung cấp.
+- getByText khi phù hợp.
+
+Chỉ khảo sát và ghi nhận locator candidates. Chưa viết Page Object Models hoặc automation scripts.
+
+Không tự tạo locator dựa trên phỏng đoán.
+
+Nếu không thể kiểm tra DOM thực tế, ghi rõ locator mới chỉ được suy ra từ source code và chưa được xác minh runtime.
+
+## 8. Step 5 — Test Case Feasibility Analysis
+
+Đọc và đối chiếu toàn bộ 127 test cases kế thừa từ HW02.
+
+Kết quả phân loại sơ bộ từ Phase 1:
+
+| Feature | UI-ready | Cần khảo sát | Môi trường đặc biệt | Không phù hợp UI thuần |
+|---|---:|---:|---:|---:|
+| FR03 | 8 | 0 | 28 | 2 |
+| FR09 | 25 | 7 | 3 | 6 |
+| FR14 | 13 | 8 | 2 | 25 |
+
+Không mặc định kết quả phân loại trên là chính xác. Cập nhật dựa trên SUT thực tế.
+
+Đối với từng test case, xác định:
+
+- Original Test Case ID.
+- Test objective.
+- Required prerequisites.
+- Required test data.
+- Khả năng thực hiện các bước qua web UI.
+- External dependencies.
+- Expected results và test oracle.
+- Assertion candidates.
+- Setup và cleanup requirements.
+- Automation feasibility.
+- Căn cứ phân loại.
+- Remaining uncertainty.
+
+Sử dụng các nhóm:
+
+- READY: Có đủ cơ sở để thiết kế UI automation.
+- CONDITIONAL: Có thể automation nhưng cần thêm setup, fixtures hoặc dependencies.
+- NEEDS INVESTIGATION: Chưa đủ thông tin để kết luận.
+- NOT SUITABLE: Không phù hợp với phạm vi UI automation của HW04 theo test case gốc.
+
+Không loại bỏ một test case chỉ vì nó cần API, database hoặc email để chuẩn bị dữ liệu. Phân biệt giữa test setup hỗ trợ và hành vi chính được kiểm thử qua web UI.
+
+Giữ nguyên Test Case ID và expected results của HW02.
+
+Nếu implementation khác với expected results hoặc requirements, ghi nhận discrepancy để sinh viên xem xét. Không sửa expected results theo implementation chỉ để test PASS.
+
+## 9. Step 6 — Automation Readiness
+
+Đề HW04 yêu cầu:
+
+- Tối thiểu 12 automated test cases cho mỗi feature.
+- Data-driven testing với CSV hoặc JSON riêng biệt.
+- Ít nhất ba assertion patterns khác nhau.
+- Mỗi feature chạy trên ít nhất ba browsers.
+- Tối thiểu chín feature-browser runs.
+- HTML reports hiển thị "Run by: 23120252" và ISO timestamp thực tế.
+- Human review và phân tích sai sót của AI.
+- Public GitHub repository và tối thiểu tám commits có thay đổi test-script files.
+
+Dựa trên kết quả khảo sát, đánh giá khả năng đáp ứng các yêu cầu trên.
+
+Đặc biệt:
+
+- Xác định FR03 có thể đạt tối thiểu 12 automated cases bằng phương pháp nào.
+- Xác định FR09 và FR14 có đủ test cases khả thi không.
+- Đề xuất các nhóm test cases đại diện, bao gồm positive, negative và edge cases.
+- Xác định các assertion patterns phù hợp.
+- Xác định các rủi ro về flaky tests, test isolation, shared state và parallel execution.
+- Đánh giá khả năng sử dụng Playwright, là framework được đề bài khuyến nghị.
+
+Chưa chốt danh sách test cases cuối cùng, chưa cài đặt testing framework và chưa triển khai automation architecture. Những quyết định này thuộc Phase 3.
+
+## 10. Step 7 — Documentation
+
+Ghi kết quả vào thư mục `supporting/` của project HW04.
+
+Ưu tiên cập nhật các tài liệu hiện có nếu phù hợp.
+
+Nếu cần, tạo các tài liệu:
+
+- `supporting/sut_exploration.md`: Repository version, architecture, environment, setup, feature flows, dependencies và locator candidates.
+- `supporting/automation_feasibility.md`: Phân tích khả năng tự động hóa của 127 test cases.
+- `supporting/automation_feasibility.csv`: Bảng phân loại chi tiết theo Test Case ID nếu cần dữ liệu có cấu trúc để sử dụng ở Phase 3.
+
+Không tạo nhiều tài liệu trùng lặp.
+
+Các kết luận quan trọng phải có nguồn tham chiếu:
+
+- Source file path.
+- Function, class hoặc component liên quan.
+- Test Case ID.
+- Runtime observation nếu đã kiểm tra.
+- Command output nếu có.
+
+Phân biệt rõ functional requirement, actual implementation và expected behavior.
+
+Không đưa credentials, tokens, reset links còn hiệu lực hoặc secrets vào tài liệu.
+
+## 11. Scope & Constraints
+
+Được phép:
+
+- Đọc source code của SUT.
+- Đọc tài liệu HW04 và test basis.
+- Kiểm tra Git metadata.
+- Khởi chạy SUT theo quy trình chính thức nếu môi trường cho phép.
+- Khảo sát web UI.
+- Thực hiện các thao tác exploratory cần thiết trên dữ liệu kiểm thử local, có kiểm soát và cleanup phù hợp.
+- Tạo hoặc cập nhật tài liệu khảo sát.
+- Ghi AI Audit Log.
+
+Không được phép:
+
+- Clone thêm repository SUT.
+- Tự ý pull hoặc thay đổi branch, commit của SUT.
+- Sửa source code hoặc business logic của SUT.
+- Thay đổi expected results gốc của HW02.
+- Viết automation scripts.
+- Viết Page Object Models.
+- Cài đặt Playwright hoặc Selenium.
+- Tạo HTML execution reports giả.
+- Tạo bug reports dựa trên suy đoán.
+- Thay đổi dữ liệu production hoặc môi trường bên ngoài.
+- Commit hoặc push.
+- Tự gán human review verdict.
+- Tự động chuyển sang Phase 3.
+
+## 12. Final Report
+
+Sau khi hoàn thành, trả về báo cáo gồm:
+
+1. STATUS: PASS / PARTIAL / FAIL theo phạm vi Phase 2.
+
+2. SUT information:
+   - Repository path.
+   - Remote URL.
+   - Branch.
+   - Commit SHA.
+   - Technology stack.
+
+3. Environment status:
+   - Frontend.
+   - Backend.
+   - Database.
+   - Email service.
+   - Test accounts.
+   - Local URLs.
+   - Các thành phần đã xác minh thực tế.
+
+4. Feature exploration:
+   - FR03.
+   - FR09.
+   - FR14.
+   - Dependencies và rủi ro kỹ thuật của từng feature.
+
+5. Automation feasibility:
+   - Thống kê READY, CONDITIONAL, NEEDS INVESTIGATION và NOT SUITABLE cho từng feature.
+   - So sánh với kết quả Phase 1.
+   - Khả năng đạt tối thiểu 12 cases mỗi feature.
+
+6. Findings:
+   - Requirements và implementation discrepancies.
+   - Missing test oracles.
+   - Environment blockers.
+   - Các vấn đề cần sinh viên quyết định.
+
+7. Files created or modified.
+
+8. AI logging status và artifact IDs.
+
+9. Đề xuất nội dung cần sinh viên học và review trước khi bắt đầu Phase 3.
+
+10. Xác nhận không thay đổi source code của SUT và không triển khai automation scripts.
+
+Chỉ báo PASS khi có đủ bằng chứng thực tế đáp ứng phạm vi khảo sát. Nếu chỉ đọc source code mà chưa khởi chạy được SUT, hãy báo PARTIAL và giải thích rõ.
+
+Hãy trực tiếp thực hiện công việc, không chỉ đưa ra kế hoạch.
+
+Dừng lại sau khi hoàn thành Phase 2 để sinh viên review kết quả.
+
+- **AI output (verbatim final response):**
+
+STATUS: PARTIAL — Phase 2 chưa hoàn tất. Mình đã xác định SUT tại `D:\HCMUS\KCPM\HW4\eshop-sut`, remote `https://github.com/ttbhanh/eshop-sut.git`, branch `main`, commit `85af3ba875c88283615e22cb108f13e2fccaf0e9`; working tree sạch khi kiểm tra. Stack là Express/Node.js, SQLite và React/Vite.
+
+Backend tự xóa và tạo lại các bảng khi nạp `backend/database.js`; một database đã tồn tại. Vì bạn yêu cầu dừng thao tác có nguy cơ mất dữ liệu, mình chưa khởi chạy backend. Dependencies cũng chưa được cài trong ba thư mục ứng dụng. Frontend, backend, database, email và tài khoản chưa được xác minh runtime.
+
+Source cho thấy FR03 dùng OTP hiển thị trên UI, không phải reset link; mã được tạo bốn chữ số trong khi SRS yêu cầu sáu. FR09 kiểm tra ngưỡng bằng `>` thay vì `>=` và công thức percent khác SRS. FR14 có UI thêm/xóa, còn API category chỉ kiểm tra token tại các handler được xem. Đây là nhận định từ source, chưa phải kết quả chạy hoặc bug report.
+
+Chưa hoàn thành đối chiếu 127 test cases, thống kê feasibility, khảo sát DOM, tài liệu Phase 2 hay đánh giá đủ 12 case mỗi feature. Không sửa source SUT, không viết automation scripts, không commit. Interaction được ghi trong AI log với trạng thái chờ review; chưa có artifact Phase 2 để gán audit ID.
+
+- **Affected paths:** ai/prompt_log.md (read-only SUT inspection)
+- **Human review:** PENDING HUMAN REVIEW.
+## Interaction HW04-I008
+
+- **Tool/model:** OpenAI Codex (model identifier not exposed)
+- **Date/time:** 2026-12-04, Asia/Saigon; exact time not recorded
+- **User prompt (verbatim):**
+
+# TASK: Continue Phase 2 – SUT Environment Setup & Exploration
+
+Tiếp tục từ kết quả Phase 2 hiện tại. Không thực hiện lại những công việc đã hoàn thành.
+
+## 1. SUT Information
+
+- Repository: `D:\HCMUS\KCPM\HW4\eshop-sut`
+- Branch: main
+- Commit: `85af3ba875c88283615e22cb108f13e2fccaf0e9`
+- Stack: Express/Node.js, SQLite, React/Vite.
+- Working tree sạch tại lần kiểm tra trước.
+
+## 2. Database Safety
+
+Đã phát hiện backend có cơ chế xóa và tạo lại các bảng khi nạp `backend/database.js`.
+
+Hãy xử lý vấn đề này trước khi khởi chạy backend:
+
+- Xác định chính xác vị trí database và cơ chế khởi tạo database.
+- Kiểm tra database hiện có thuộc môi trường demo/test hay chứa dữ liệu cần bảo toàn.
+- Tạo bản backup an toàn và xác minh bản backup có thể sử dụng được.
+- Kiểm tra khả năng sử dụng database riêng biệt dành cho testing thông qua configuration hoặc environment variables có sẵn.
+- Ưu tiên môi trường kiểm thử độc lập, không ảnh hưởng database hiện tại.
+
+Nếu SUT sử dụng đường dẫn database hardcoded và không hỗ trợ cấu hình, có thể sử dụng một bản sao runtime cô lập của SUT nếu cần thiết, nhưng phải giữ nguyên source code và phiên bản đang kiểm thử.
+
+Không tự ý reset database gốc. Nếu không thể cô lập môi trường mà bắt buộc phải reset database hiện tại, hãy báo rõ thao tác cần sinh viên phê duyệt.
+
+Không sửa business logic hoặc cơ chế khởi tạo database của SUT.
+
+## 3. Install SUT Dependencies
+
+Sinh viên cho phép cài đặt các dependencies cần thiết để khởi chạy SUT trong môi trường local.
+
+- Kiểm tra Node.js và npm version.
+- Xác định ba thư mục ứng dụng cần cài dependencies.
+- Đọc package.json, lock files và README.
+- Sử dụng npm ci nếu repository có lock file phù hợp.
+- Nếu không có lock file, sử dụng phương thức cài đặt được repository hướng dẫn.
+- Không tự ý nâng cấp dependencies.
+- Không tự động chạy npm audit fix.
+- Không cài đặt global packages nếu không cần thiết.
+- Không thay đổi package manifests hoặc lock files ngoài những thay đổi thực sự cần thiết và được giải thích rõ.
+- Không cài đặt Playwright hoặc Selenium trong phiên này.
+
+Ghi nhận command, kết quả thực thi và lỗi thực tế nếu có.
+
+## 4. Start SUT
+
+Sau khi đảm bảo database an toàn và dependencies đã sẵn sàng:
+
+- Khởi chạy backend.
+- Khởi chạy user frontend.
+- Khởi chạy admin frontend.
+- Xác minh các services thực sự hoạt động.
+- Xác định URLs và ports.
+- Kiểm tra database initialization và seed data.
+- Xác minh khả năng đăng nhập bằng tài khoản kiểm thử.
+- Kiểm tra browser access.
+- Ghi nhận chính xác các bước cần thiết để khởi động lại SUT trong những phiên tiếp theo.
+
+Chỉ sử dụng môi trường local dành cho testing.
+
+## 5. Validate Previous Source Findings
+
+Tiếp tục khảo sát các phát hiện từ phiên trước.
+
+### FR03 — Forgot Password & Reset Password
+
+Source inspection cho thấy OTP được hiển thị trên UI và có bốn chữ số, trong khi SRS yêu cầu sáu chữ số.
+
+Hãy xác minh:
+
+- Luồng forgot password và reset password thực tế.
+- Cách OTP xuất hiện trên UI.
+- OTP length.
+- OTP validation.
+- Expiration và reuse behavior.
+- Password validation.
+- Error và success messages.
+- Khả năng tự động hóa toàn bộ luồng thông qua web UI.
+
+Đánh giá lại các test cases trước đây được phân loại là cần email hoặc môi trường đặc biệt.
+
+### FR09 — Discount Coupons
+
+Source inspection cho thấy điều kiện kiểm tra ngưỡng sử dụng toán tử `>` thay vì `>=` và công thức percentage discount có khác biệt với SRS.
+
+Hãy khảo sát:
+
+- Điều kiện áp dụng coupon.
+- Boundary values.
+- Discount calculation.
+- Expected behavior theo SRS.
+- Actual behavior trên SUT.
+- Các điều kiện cần thiết để tái hiện discrepancy.
+
+### FR14 — Admin Category Management
+
+Source inspection cho thấy UI hỗ trợ thêm và xóa category, còn các API handlers đã xem chỉ kiểm tra token.
+
+Hãy xác minh:
+
+- Những thao tác category thực sự được hỗ trợ trên UI.
+- Admin authentication.
+- Authorization behavior.
+- Category validation.
+- Duplicate handling.
+- Product dependencies.
+- Delete restrictions.
+- Khả năng setup và cleanup test data.
+
+Phân biệt rõ source findings, runtime observations và confirmed defects.
+
+Không sửa SUT để loại bỏ các discrepancy.
+
+## 6. Complete Remaining Phase 2 Tasks
+
+Tiếp tục thực hiện đầy đủ các yêu cầu còn lại trong prompt Phase 2 trước đó:
+
+- Khảo sát DOM và locator candidates.
+- Đối chiếu toàn bộ 127 test cases.
+- Cập nhật phân loại automation feasibility.
+- Xác định test data, prerequisites và assertion candidates.
+- Đánh giá khả năng đạt tối thiểu 12 automated test cases mỗi feature.
+- Xác định missing test oracles.
+- Ghi nhận các discrepancies giữa SRS, HW02 và implementation thực tế.
+- Đề xuất phương án xử lý test isolation và cleanup.
+
+Sử dụng các nhóm phân loại:
+
+- READY.
+- CONDITIONAL.
+- NEEDS INVESTIGATION.
+- NOT SUITABLE.
+
+Không thay đổi expected results của HW02 để phù hợp với implementation hiện tại.
+
+## 7. Documentation
+
+Hoàn thiện các tài liệu:
+
+- `supporting/sut_exploration.md`
+- `supporting/automation_feasibility.md`
+- `supporting/automation_feasibility.csv` nếu cần.
+
+Ghi lại hướng dẫn khởi chạy SUT để có thể tái sử dụng trong các giai đoạn tiếp theo.
+
+Không tạo tài liệu trùng lặp.
+
+Mọi kết luận quan trọng phải có căn cứ từ SRS, source code, Test Case ID hoặc runtime observation.
+
+## 8. AI Logging
+
+Sử dụng AI logging skill hiện có.
+
+- Ghi prompt và AI output nguyên văn.
+- Ghi nhận các artifacts thực tế được tạo.
+- Đồng bộ các tài liệu audit.
+- Giữ trạng thái PENDING HUMAN REVIEW.
+- Không tự gán human review verdict.
+- Không đưa credentials hoặc secrets vào log.
+
+## 9. Constraints
+
+- Không clone lại SUT.
+- Không sửa source code hoặc business logic của SUT.
+- Không thay đổi branch hoặc commit.
+- Không viết automation scripts.
+- Không viết Page Object Models.
+- Không cài đặt automation framework.
+- Không tạo execution reports giả.
+- Không commit hoặc push.
+- Không tự động chuyển sang Phase 3.
+
+Nếu một công việc gặp blocker, tiếp tục thực hiện các công việc độc lập còn lại thay vì dừng toàn bộ Phase 2.
+
+## 10. Final Report
+
+Báo cáo:
+
+1. STATUS: PASS / PARTIAL / FAIL.
+2. Database safety và phương án bảo toàn dữ liệu.
+3. Dependencies installation results.
+4. SUT runtime status và URLs.
+5. Kết quả khảo sát FR03, FR09 và FR14.
+6. Thống kê automation feasibility của toàn bộ 127 test cases.
+7. Khả năng đạt tối thiểu 12 cases mỗi feature.
+8. Potential defects và discrepancies đã phát hiện.
+9. Những phát hiện đã được xác minh runtime.
+10. Files created or modified.
+11. AI Audit artifact IDs.
+12. Remaining blockers.
+13. Readiness for Phase 3.
+
+Hãy thực hiện trực tiếp trên môi trường hiện tại, không chỉ lập kế hoạch.
+
+Dừng lại sau khi hoàn thành Phase 2 để sinh viên review.
+
+- **AI output (verbatim final response):**
+
+STATUS: PARTIAL — SUT đã chạy trong bản sao cô lập, nhưng Phase 2 chưa hoàn thành.
+
+Database gốc được sao lưu bằng SQLite backup; cả bản gốc và bản sao lưu đều qua integrity check. Bản gốc có ba đơn hàng nên mình giữ nguyên. Bản runtime và backup nằm tại `D:\HCMUS\KCPM\HW4\hw04-local-runtime`; backup có thể chứa dữ liệu nhạy cảm, không đưa vào Git hoặc bài nộp.
+
+`npm ci` thành công cho backend và cả hai frontend. Backend `http://localhost:3000`, user `http://127.0.0.1:5173` và admin `http://127.0.0.1:5174` đã trả HTTP 200; đăng nhập hai tài khoản seed thành công qua API. Backend sẽ reset database của bản runtime mỗi lần khởi động. Hướng dẫn và kết quả nằm trong [sut_exploration.md](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/supporting/sut_exploration.md).
+
+API runtime xác nhận OTP gồm 4 chữ số; coupon SAVE10 bị từ chối tại ngưỡng 300.000 và cho kết quả tính sai khi tổng là 300.001; tài khoản user thường tạo được category. Các quan sát này chưa xác nhận toàn bộ luồng UI. Công cụ trình duyệt báo host không khả dụng nên DOM và tương tác UI chưa được kiểm tra.
+
+Chưa hoàn thành phân loại 127 test cases, thống kê feasibility, đánh giá 12 case mỗi feature, hoặc `automation_feasibility.md`/CSV. Vì vậy chưa đủ cơ sở để chuyển sang Phase 3. Cần tiếp tục phần khảo sát và đối chiếu còn thiếu.
+
+Đã ghi artifact ART006 vào audit Markdown và DOCX, trạng thái PENDING HUMAN REVIEW; tổng cộng 8 interaction và 6 artifact đang chờ review. Không sửa source SUT gốc, không viết automation scripts, không commit.
+
+- **Affected paths:** supporting/sut_exploration.md, ai/AI_Audit_Report.md, ai/AI-02_AI_Audit_Report_Working.docx, ai/prompt_log.md; isolated runtime and backup in HW4/hw04-local-runtime.
+- **Human review:** PENDING HUMAN REVIEW.
+
+## Interaction HW04-I009
+
+- **Tool/model:** OpenAI Codex GPT-6
+- **Date/time:** 2026-12-04 18:21:16 +07:00, Asia/Saigon
+- **User prompt (verbatim):**
+
+# TASK: Finalize Phase 2 – Automation Feasibility Analysis
+
+Tiếp tục từ kết quả Phase 2 hiện tại. Không thực hiện lại những công việc đã hoàn thành.
+
+## 1. Established Environment
+
+SUT repository:
+
+`D:\HCMUS\KCPM\HW4\eshop-sut`
+
+SUT commit:
+
+`85af3ba875c88283615e22cb108f13e2fccaf0e9`
+
+Isolated runtime:
+
+`D:\HCMUS\KCPM\HW4\hw04-local-runtime`
+
+HW04 project:
+
+`D:\HCMUS\KCPM\HW4\23120252_HW04_AI_Automation_000`
+
+Services đã được xác minh:
+
+- Backend: http://localhost:3000
+- User frontend: http://127.0.0.1:5173
+- Admin frontend: http://127.0.0.1:5174
+
+Dependencies đã được cài đặt thành công.
+
+Database gốc đã được bảo toàn và sao lưu. Backend sẽ reset database của bản runtime mỗi lần khởi động.
+
+Đọc `supporting/sut_exploration.md` để kế thừa toàn bộ kết quả trước đó.
+
+Không clone lại SUT, không cài lại dependencies, không tạo thêm runtime hoặc database backup nếu không cần thiết.
+
+## 2. Primary Objective
+
+Hoàn thành hai công việc còn thiếu:
+
+1. UI exploration và locator feasibility.
+2. Phân loại đầy đủ 127 test cases kế thừa từ HW02.
+
+Đây là mục tiêu chính của phiên làm việc. Không mở rộng sang các công việc chuẩn bị không liên quan.
+
+## 3. Resolve Browser Exploration Blocker
+
+Công cụ trình duyệt tích hợp trước đó báo host không khả dụng.
+
+Hãy kiểm tra các phương án thay thế:
+
+- Trình duyệt local đã cài đặt trên máy.
+- Công cụ browser automation hoặc browser debugging có sẵn.
+- Khả năng truy cập DOM thông qua môi trường local.
+- Khả năng khảo sát React components, JSX, routes, labels và HTML attributes từ source code.
+
+Ưu tiên phương án tận dụng công cụ hiện có.
+
+Nếu browser automation chưa khả dụng, xác định việc cài đặt Playwright trong project HW04 có giải quyết được blocker hay không và báo cáo phương án cụ thể để sinh viên quyết định.
+
+Không cài đặt thêm framework trong phiên này.
+
+Quan trọng: nếu không thể khảo sát DOM runtime, vẫn phải tiếp tục phân tích toàn bộ 127 test cases dựa trên source code, SRS, HW02 và các API observations đã có.
+
+Không được dùng browser blocker làm lý do dừng toàn bộ công việc.
+
+Các locator suy ra từ source code phải được đánh dấu SOURCE-VERIFIED, RUNTIME-UNVERIFIED.
+
+## 4. Complete All 127 Test Case Assessments
+
+Đọc toàn bộ:
+
+- `supporting/HW02_A_test_basis.md`
+- `supporting/HW02_B_test_basis.md`
+- `supporting/HW02_C_test_basis.md`
+- `supporting/context_recovery.md`
+- `supporting/sut_exploration.md`
+
+Phân tích từng test case:
+
+- FR03: 38 cases.
+- FR09: 41 cases.
+- FR14: 48 cases.
+
+Không bỏ sót, gộp hoặc tự ý thay đổi Test Case ID.
+
+Đối với từng case, ghi nhận:
+
+- Feature ID.
+- Original Test Case ID.
+- Test objective.
+- Preconditions.
+- Test data requirements.
+- Expected result.
+- UI automation feasibility.
+- Supporting API hoặc database setup nếu cần.
+- Assertion candidates.
+- Cleanup requirements.
+- Evidence source.
+- Remaining uncertainty.
+- Classification.
+- Classification rationale.
+
+Phân loại theo bốn nhóm:
+
+READY:
+Có đủ cơ sở kỹ thuật để thiết kế automation.
+
+CONDITIONAL:
+Có khả năng automation nhưng cần thêm test setup, fixtures hoặc xác minh runtime.
+
+NEEDS INVESTIGATION:
+Chưa đủ thông tin để xác định phương pháp automation.
+
+NOT SUITABLE:
+Không phù hợp với phạm vi web UI automation theo test case gốc.
+
+Không đánh đồng NOT SUITABLE với việc test case dự kiến sẽ FAIL.
+
+Một test case có khả năng phát hiện defect vẫn có thể là test case automation phù hợp.
+
+## 5. Reassess FR03
+
+Kết quả runtime trước đó xác nhận SUT sử dụng OTP bốn chữ số thay vì reset link qua email như dự kiến ban đầu.
+
+Hãy đánh giá lại 28 test cases từng được phân loại là cần môi trường đặc biệt.
+
+Xác định:
+
+- Case nào có thể chuyển sang UI automation nhờ OTP được hiển thị trực tiếp.
+- Case nào vẫn cần email hoặc môi trường đặc biệt theo yêu cầu gốc.
+- Case nào liên quan đến OTP length, invalid OTP, expiration, reuse và password validation.
+- Case nào có khả năng phát hiện sự khác biệt giữa SRS và implementation.
+
+Không thay đổi expected results của HW02 để phù hợp với implementation hiện tại.
+
+Mục tiêu là xác định FR03 có ít nhất 12 test cases khả thi hay không.
+
+## 6. Reassess FR09
+
+Các phát hiện runtime hiện có:
+
+- Coupon SAVE10 bị từ chối tại ngưỡng 300.000.
+- Discount calculation không đúng theo SRS tại tổng 300.001.
+
+Đối chiếu các phát hiện này với Test Case ID tương ứng trong HW02.
+
+Đặc biệt xem xét:
+
+- Boundary value testing.
+- Coupon validity.
+- Minimum order value.
+- Discount calculation.
+- Cart prerequisites.
+- Test data setup.
+- Coupon application và removal.
+- Expected totals.
+- Test isolation.
+
+Không tính expected discount dựa trên chính công thức implementation đang được kiểm thử.
+
+Xác định ít nhất 12 test cases có khả năng automation.
+
+## 7. Reassess FR14
+
+Kết quả trước đó cho thấy:
+
+- UI hỗ trợ tạo và xóa category.
+- User thông thường có thể gọi API tạo category.
+
+Đánh giá lại 25 test cases từng được phân loại không phù hợp UI thuần.
+
+Phân biệt:
+
+- Test cases có thể thực hiện hoàn toàn qua UI.
+- Test cases cần API hoặc database để chuẩn bị dữ liệu nhưng hành vi kiểm thử chính vẫn qua UI.
+- Test cases kiểm tra API trực tiếp.
+- Test cases yêu cầu chức năng chưa được SUT cung cấp.
+- Test cases liên quan đến authorization defects.
+
+Không sử dụng API-only tests để thay thế toàn bộ yêu cầu web frontend automation.
+
+Xác định ít nhất 12 test cases khả thi nếu có đủ căn cứ.
+
+## 8. Prepare Candidate Test Cases for Phase 3
+
+Sau khi phân tích toàn bộ 127 cases, đề xuất danh sách ứng viên cho mỗi feature.
+
+Ưu tiên:
+
+- Positive cases.
+- Negative cases.
+- Boundary và edge cases.
+- Các business rules quan trọng.
+- Test cases có khả năng phát hiện defect thực tế.
+- Test cases có expected results rõ ràng.
+- Test cases có tính ổn định và khả năng tái thực thi.
+
+Đề xuất tối thiểu 12 cases mỗi feature nếu khả thi.
+
+Có thể đề xuất thêm các reserve cases để thay thế khi gặp khó khăn trong Phase 3.
+
+Đây chỉ là candidate selection. Chưa chốt danh sách cuối cùng và chưa triển khai scripts.
+
+## 9. Required Deliverables
+
+Hoàn thành:
+
+### `supporting/automation_feasibility.csv`
+
+Phải chứa đầy đủ 127 test cases, mỗi case một dòng.
+
+Kiểm tra:
+
+- Tổng số data rows bằng 127.
+- FR03 có 38 rows.
+- FR09 có 41 rows.
+- FR14 có 48 rows.
+- Không trùng Test Case ID trong cùng feature.
+- Không bỏ sót ID gốc.
+- Mọi case đều có classification và rationale.
+
+### `supporting/automation_feasibility.md`
+
+Bao gồm:
+
+- Phương pháp phân loại.
+- Bảng thống kê kết quả theo feature.
+- So sánh với Phase 1.
+- Candidate test cases cho từng feature.
+- Potential defects và Test Case ID liên quan.
+- Missing test oracles.
+- Environment dependencies.
+- Browser limitations.
+- Những quyết định cần sinh viên xác nhận trong Phase 3.
+
+### `supporting/sut_exploration.md`
+
+Chỉ bổ sung các phát hiện mới. Không viết lại các nội dung đã hoàn thành.
+
+## 10. AI Logging
+
+Sử dụng AI logging skill hiện có.
+
+- Ghi đầy đủ prompt và AI output nguyên văn.
+- Đăng ký các artifact thực tế.
+- Đồng bộ Markdown và DOCX Audit.
+- Giữ trạng thái PENDING HUMAN REVIEW.
+- Không tự gán verdict.
+- Không đưa secrets, database backups hoặc credentials vào log.
+
+## 11. Constraints
+
+- Không sửa source code SUT.
+- Không reset database gốc.
+- Không thay đổi expected results của HW02.
+- Không viết automation scripts.
+- Không cài automation framework.
+- Không tạo execution evidence giả.
+- Không commit hoặc push.
+- Không chỉnh sửa các AI Templates không liên quan.
+
+Không tự ý chuyển sang Phase 3.
+
+## 12. Completion Criteria
+
+Phase 2 được coi là hoàn thành phần phân tích khi:
+
+- Đã phân loại đầy đủ 127 test cases.
+- CSV và Markdown nhất quán.
+- Đã xác định khả năng đạt 12 cases mỗi feature.
+- Đã liên kết các phát hiện runtime với requirements và test cases tương ứng.
+- Đã ghi nhận những dependencies và uncertainties còn lại.
+
+Nếu browser vẫn không khả dụng, đánh giá riêng:
+
+- FEASIBILITY ANALYSIS: PASS / PARTIAL / FAIL.
+- UI RUNTIME VERIFICATION: PASS / PARTIAL / FAIL.
+
+Không đánh giá toàn bộ phần phân tích là chưa hoàn thành chỉ vì chưa xác minh DOM runtime.
+
+## 13. Final Report
+
+Trả về:
+
+1. Overall STATUS.
+2. Feasibility Analysis STATUS.
+3. UI Runtime Verification STATUS.
+4. Tổng số test cases đã phân tích trên 127.
+5. Bảng thống kê bốn classification theo feature.
+6. Candidate Test Case IDs cho từng feature.
+7. Khả năng đáp ứng tối thiểu 12 cases mỗi feature.
+8. Những potential defects đáng chú ý.
+9. Files created or modified.
+10. AI Audit artifact IDs.
+11. Remaining blockers.
+12. Readiness for Phase 3.
+
+Thực hiện trực tiếp trên filesystem.
+
+Ưu tiên hoàn thành phân tích đủ 127 test cases trong phiên này. Nếu gặp blocker ở một công việc, tiếp tục các công việc độc lập còn lại.
+
+Dừng lại sau khi hoàn thành.
+
+- **AI output (verbatim final response):**
+
+**Overall: PARTIAL · Feasibility analysis: PARTIAL · UI runtime verification: PARTIAL.**
+
+Đã lập bảng cho **127/127 ID**: FR03 có 38, FR09 có 41, FR14 có 48; kiểm tra không có ID thiếu hoặc trùng. Expected result được giữ từ bảng thiết kế HW02. Đây là phân loại sơ bộ cần review: nhiều rationale và hướng dẫn fixture còn áp dụng theo nhóm, chưa đủ chi tiết để coi từng case đã sẵn sàng triển khai.
+
+| Feature | READY | CONDITIONAL | NEEDS INVESTIGATION | NOT SUITABLE |
+|---|---:|---:|---:|---:|
+| FR03 | 0 | 31 | 5 | 2 |
+| FR09 | 0 | 25 | 10 | 6 |
+| FR14 | 0 | 16 | 1 | 31 |
+
+Các ứng viên Phase 3 được liệt kê trong [automation_feasibility.md](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/supporting/automation_feasibility.md); bảng chi tiết ở [automation_feasibility.csv](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/supporting/automation_feasibility.csv). FR09 và FR14 có ít nhất 12 ứng viên có điều kiện. FR03 cũng có hơn 12 ID ứng viên, nhưng chưa chứng minh được 12 case gốc chạy đầy đủ vì giao diện thiếu trường xác nhận mật khẩu và một số case phụ thuộc bước đó.
+
+Chrome cục bộ đã mở được trang quên mật khẩu và checkout; đã quan sát trường coupon và nút áp dụng. Panel danh mục chưa được khảo sát đầy đủ. Các locator chỉ suy ra từ JSX được đánh dấu chưa xác minh runtime trong [sut_exploration.md](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/supporting/sut_exploration.md).
+
+Các quan sát API trước đó liên quan đến A-TC-001 (OTP 4 thay vì 6 chữ số), B-TC-014 (từ chối đúng ngưỡng) và C-TC-038 (user token tạo được category). Chúng không phải kết quả chạy hoàn chỉnh các test case UI. Oracle về hết hạn OTP, rounding và một số quy tắc category vẫn cần làm rõ.
+
+Đã cập nhật AI Audit Markdown và DOCX với ART007, trạng thái PENDING HUMAN REVIEW; tổng cộng 9 interaction và 7 artifact đang chờ review. Chưa cài framework, viết scripts, sửa source SUT hoặc commit. Cần review từng case và hoàn tất kiểm chứng fixture/UI trước khi chọn danh sách cuối cùng cho Phase 3.
+
+- **Affected paths:** supporting/automation_feasibility.csv, supporting/automation_feasibility.md, supporting/sut_exploration.md, ai/AI_Audit_Report.md, ai/AI-02_AI_Audit_Report_Working.docx, ai/prompt_log.md.
+- **Human review:** PENDING HUMAN REVIEW.
+
+## Interaction HW04-I010
+
+- **Tool/model:** OpenAI Codex GPT-6
+- **Date/time:** 2026-12-04 18:28:58 +07:00, Asia/Saigon
+- **User prompt (verbatim):**
+
+# TASK: Phase 3 – Playwright Setup & Automation Design
+
+## 1. Context
+
+Tiếp tục HW04 – Automation Testing từ kết quả Phase 2.
+
+Project:
+
+`D:\HCMUS\KCPM\HW4\23120252_HW04_AI_Automation_000`
+
+SUT repository:
+
+`D:\HCMUS\KCPM\HW4\eshop-sut`
+
+SUT commit:
+
+`85af3ba875c88283615e22cb108f13e2fccaf0e9`
+
+Isolated runtime:
+
+`D:\HCMUS\KCPM\HW4\hw04-local-runtime`
+
+Services:
+
+- Backend: http://localhost:3000
+- User frontend: http://127.0.0.1:5173
+- Admin frontend: http://127.0.0.1:5174
+
+Dependencies của SUT đã được cài đặt.
+
+Database của runtime sẽ được reset khi backend khởi động lại. Database gốc đã được bảo toàn.
+
+Không thực hiện lại Phase 0, Phase 1 hoặc toàn bộ Phase 2.
+
+Đọc các tài liệu hiện có:
+
+- supporting/HW02_A_test_basis.md
+- supporting/HW02_B_test_basis.md
+- supporting/HW02_C_test_basis.md
+- supporting/context_recovery.md
+- supporting/sut_exploration.md
+- supporting/automation_feasibility.md
+- supporting/automation_feasibility.csv
+- Đề HW04 và các tài liệu SRS liên quan.
+
+## 2. Objective
+
+Thiết lập Playwright và thiết kế bộ automation tests có khả năng đáp ứng đầy đủ yêu cầu HW04.
+
+Phiên này bao gồm:
+
+- Framework setup.
+- Browser installation.
+- Runtime locator verification.
+- Test case selection.
+- Test data design.
+- Assertion design.
+- Fixture design.
+- Test isolation strategy.
+- Reporting configuration.
+
+Chưa triển khai toàn bộ automation test suite.
+
+## 3. AI Logging — Mandatory
+
+Đọc và sử dụng bộ AI logging skill hiện có.
+
+- Ghi prompt và output nguyên văn.
+- Đăng ký các artifacts thực tế.
+- Đồng bộ audit Markdown và DOCX.
+- Giữ trạng thái PENDING HUMAN REVIEW.
+- Không tự gán verdict cho sinh viên.
+- Không đưa secrets hoặc database backups vào log.
+
+## 4. Step 1 — Install Playwright
+
+Sinh viên cho phép cài đặt Playwright và các browser binaries cần thiết cho HW04.
+
+Sử dụng:
+
+- Playwright Test.
+- TypeScript.
+- Chromium.
+- Firefox.
+- WebKit.
+
+Cài đặt trong project bài làm HW04, không cài đặt bên trong repository SUT.
+
+Kiểm tra cấu trúc project hiện có trước khi tạo files.
+
+Yêu cầu:
+
+- Có package.json và lock file phù hợp.
+- Sử dụng local dependencies.
+- Không cài global packages nếu không cần thiết.
+- Ghi nhận phiên bản Node.js, npm và Playwright thực tế.
+- Không tạo các example tests không liên quan.
+- Không đưa node_modules hoặc browser binaries vào Git.
+- Không tự ý nâng cấp SUT dependencies.
+
+Thực hiện kiểm tra Playwright và ba browsers đã được cài đặt thành công.
+
+## 5. Step 2 — Verify SUT Runtime Using Playwright
+
+Kiểm tra các services hiện có. Chỉ khởi động lại runtime nếu cần thiết và đã xem xét ảnh hưởng của việc reset database.
+
+Sử dụng Playwright để khảo sát trực tiếp giao diện thay cho browser tool trước đó.
+
+Xác minh:
+
+### FR03
+
+- Forgot password page.
+- OTP input và OTP display.
+- Reset password form.
+- Password validation.
+- Sự tồn tại hoặc thiếu trường confirm password.
+- Các error và success messages.
+- Navigation sau khi reset.
+
+### FR09
+
+- Login flow.
+- Product selection.
+- Cart.
+- Checkout.
+- Coupon input và apply action.
+- Discount display.
+- Order total.
+- Error và success messages.
+
+### FR14
+
+- Admin login.
+- Navigation đến category management.
+- Category listing.
+- Create category.
+- Delete category.
+- Update category nếu được hỗ trợ.
+- Validation và confirmation dialogs.
+
+Xác minh locator trực tiếp trên DOM.
+
+Ưu tiên:
+
+- getByRole.
+- getByLabel.
+- getByTestId nếu có.
+- getByText khi phù hợp.
+
+Không tự suy đoán locator.
+
+Có thể sử dụng probe hoặc smoke scripts tối thiểu để xác minh framework và DOM, nhưng phải phân biệt chúng với automation scripts chính thức của HW04.
+
+Không tính các probe này vào 36 test cases hoặc 9 browser runs bắt buộc.
+
+## 6. Step 3 — Finalize Test Case Selection
+
+Sử dụng bảng feasibility của 127 test cases làm nguồn tham chiếu.
+
+Kết quả hiện tại:
+
+| Feature | READY | CONDITIONAL | NEEDS INVESTIGATION | NOT SUITABLE |
+|---|---:|---:|---:|---:|
+| FR03 | 0 | 31 | 5 | 2 |
+| FR09 | 0 | 25 | 10 | 6 |
+| FR14 | 0 | 16 | 1 | 31 |
+
+Đánh giá lại các candidate cases dựa trên DOM và runtime thực tế.
+
+Lựa chọn ít nhất 12 test cases khả thi cho mỗi feature.
+
+Ưu tiên:
+
+- Positive testing.
+- Negative testing.
+- Boundary value analysis.
+- Edge cases.
+- Business rule verification.
+- Test cases có khả năng phát hiện defects.
+- Test cases có expected results rõ ràng.
+
+Không chỉ lựa chọn happy-path cases để tối đa hóa tỷ lệ PASS.
+
+Đề xuất thêm reserve cases nếu có.
+
+Đối với từng selected case, xác định:
+
+- Original HW02 Test Case ID.
+- Test objective.
+- Preconditions.
+- Test data.
+- UI test steps.
+- Expected results.
+- Locator candidates.
+- Assertion patterns.
+- Setup và cleanup.
+- Dependencies.
+- Automation feasibility rationale.
+- SRS hoặc requirement reference.
+
+Giữ nguyên ID và expected results gốc.
+
+Nếu cần điều chỉnh cách thực hiện một test case để phù hợp với automation, ghi rõ adaptation và lý do.
+
+Nếu test case gốc không thể thực hiện đầy đủ vì SUT thiếu chức năng, không tự ý tuyên bố đã automate toàn bộ case.
+
+Nếu không đủ 12 cases phù hợp từ HW02, đề xuất bổ sung test cases mới dựa trên SRS và đúng feature đã chọn. Sử dụng ID riêng, ghi rõ nguồn gốc và chờ sinh viên review trước khi chốt.
+
+Không tự ý thay đổi feature.
+
+## 7. Step 4 — Design Data-Driven Testing
+
+Thiết kế test data lưu trong các file JSON riêng biệt.
+
+Mỗi dataset cần hỗ trợ:
+
+- Test Case ID.
+- Test input.
+- Preconditions.
+- Expected output.
+- Expected error hoặc success message.
+- Expected state.
+- Setup requirements nếu có.
+
+Không hardcode các bộ test data trong automation scripts.
+
+Không lưu credentials thật hoặc secrets trong Git.
+
+Đối với FR03:
+
+- Thiết kế dữ liệu tài khoản kiểm thử.
+- OTP cases.
+- Password validation cases.
+- Phương án reset hoặc restore password giữa các tests.
+
+Đối với FR09:
+
+- Product data.
+- Cart data.
+- Coupon data.
+- Boundary values.
+- Expected discount và totals.
+
+Tính expected discount độc lập dựa trên SRS, không sao chép công thức lỗi từ SUT.
+
+Đối với FR14:
+
+- Valid và invalid category names.
+- Duplicate category data.
+- Category dependencies.
+- Unique test data.
+- Cleanup requirements.
+
+Chuẩn bị schema và test data có căn cứ. Không tạo dữ liệu giả rồi coi đó là dữ liệu đã được xác minh.
+
+## 8. Step 5 — Design Assertions
+
+Thiết kế ít nhất ba assertion patterns khác nhau cho bộ automation tests.
+
+Xem xét:
+
+- Visibility assertions.
+- Text assertions.
+- URL assertions.
+- Value assertions.
+- Count assertions.
+- State assertions.
+
+Đối với mỗi selected test case, chỉ rõ assertion nào xác minh expected result.
+
+Không chỉ kiểm tra rằng một button đã được click hoặc một request đã được gửi.
+
+Không sử dụng actual implementation output làm expected result.
+
+Các test cases liên quan đến defects phải giữ đúng oracle theo SRS hoặc HW02.
+
+Đặc biệt xem xét:
+
+- A-TC-001: OTP length.
+- B-TC-014: Minimum order boundary.
+- C-TC-038: Authorization behavior.
+
+C-TC-038 đã được quan sát qua API. Không tính API-only execution là một UI automation case nếu không có phương pháp kiểm thử qua frontend phù hợp.
+
+## 9. Step 6 — Test Architecture
+
+Thiết kế cấu trúc automation project đơn giản, dễ hiểu và phù hợp với quy mô HW04.
+
+Tham khảo cấu trúc:
+
+- playwright.config.ts
+- tests/
+- pages/
+- fixtures/
+- test-data/
+- reports/
+- supporting/
+
+Điều chỉnh theo cấu trúc HW04 hiện có. Không tạo thư mục trùng chức năng.
+
+Phân tách:
+
+- Test scripts.
+- Page interactions.
+- Test data.
+- Fixtures.
+- Configuration.
+- Reporting.
+
+Sử dụng Page Object Model ở mức cần thiết. Không overengineering hoặc xây dựng framework phức tạp không phục vụ bài tập.
+
+Thiết kế để sinh viên có thể đọc, hiểu và giải thích từng thành phần khi vấn đáp.
+
+## 10. Step 7 — Test Isolation & Fixtures
+
+Thiết kế cơ chế:
+
+- Independent browser contexts.
+- Authentication fixtures.
+- Test account setup.
+- Unique test data.
+- Data cleanup.
+- Session management.
+- State restoration.
+
+Phân tích shared SQLite database và cơ chế reset khi backend khởi động.
+
+Ban đầu sử dụng một worker và không chạy các test có shared mutable state đồng thời.
+
+Không restart backend giữa các test một cách tùy tiện.
+
+Có thể sử dụng API hoặc database fixtures để chuẩn bị hoặc cleanup dữ liệu nếu có căn cứ kỹ thuật.
+
+Tuy nhiên, hành vi chính của test cases được tính vào yêu cầu HW04 phải kiểm thử web frontend.
+
+Không sửa source code hoặc business logic của SUT để phục vụ fixtures.
+
+## 11. Step 8 — Multi-Browser & Reporting Design
+
+Thiết lập Playwright configuration hỗ trợ:
+
+- Chromium.
+- Firefox.
+- WebKit.
+
+Thiết kế cách chạy riêng từng feature trên từng browser.
+
+Đảm bảo có thể tạo ít nhất 9 feature-browser HTML reports riêng biệt.
+
+Mỗi report phải có khả năng hiển thị rõ:
+
+- Run by: 23120252
+- ISO timestamp của lần chạy thực tế.
+- Feature ID.
+- Browser.
+- Test results.
+
+Thiết kế lưu trữ reports sao cho lần chạy sau không ghi đè evidence cần giữ lại.
+
+Cấu hình screenshot, trace và video khi phù hợp, đặc biệt đối với failed tests.
+
+Chỉ xác minh cơ chế reporting bằng execution thực tế của smoke/probe tests nếu cần.
+
+Không tạo report giả hoặc coi smoke reports là evidence hoàn thành HW04.
+
+## 12. Step 9 — Implementation Roadmap & Git Plan
+
+Đề xuất thứ tự triển khai:
+
+1. FR14 – Category Management.
+2. FR09 – Discount Coupons.
+3. FR03 – Forgot Password & Reset Password.
+
+Có thể thay đổi thứ tự nếu kết quả khảo sát cung cấp lý do kỹ thuật thuyết phục.
+
+Chia việc triển khai thành các batches nhỏ để sinh viên có thể review từng phần.
+
+Lập kế hoạch tối thiểu 8 meaningful commits có thay đổi test-script files, phù hợp yêu cầu đề HW04.
+
+Không tạo commits giả, không chia commits một cách máy móc chỉ để đủ số lượng.
+
+Chưa commit hoặc push trong Phase 3.
+
+## 13. Required Deliverables
+
+Hoàn thành:
+
+- Playwright installation và configuration.
+- Browser installation verification.
+- Runtime locator verification.
+- Test architecture design.
+- Selected test case matrix cho ba features.
+- Test data schema và dữ liệu có căn cứ.
+- Assertion mapping.
+- Fixture và test isolation design.
+- Multi-browser reporting configuration hoặc phương án kỹ thuật đã được xác minh.
+- Implementation roadmap.
+
+Lưu các tài liệu thiết kế vào supporting/ theo cấu trúc hiện có.
+
+Có thể sử dụng:
+
+- supporting/automation_design.md
+- supporting/selected_test_cases.csv
+
+Cập nhật feasibility analysis nếu có phát hiện mới.
+
+Không tạo tài liệu trùng lặp.
+
+## 14. Constraints
+
+Không:
+
+- Sửa source code SUT.
+- Reset database gốc.
+- Thay đổi SUT commit.
+- Thay đổi expected results để test PASS.
+- Viết toàn bộ 36 automation scripts trong phiên này.
+- Tạo execution evidence giả.
+- Tạo bug reports chưa có minh chứng.
+- Tự gán human review verdict.
+- Commit hoặc push.
+- Tự động chuyển sang Phase 4.
+
+## 15. Final Report
+
+Báo cáo:
+
+1. STATUS: PASS / PARTIAL / FAIL theo phạm vi Phase 3.
+2. Playwright version và trạng thái cài đặt ba browsers.
+3. Kết quả smoke verification thực tế.
+4. Các locator đã xác minh và những locator còn chưa xác minh.
+5. Selected test cases theo từng feature, kèm ID.
+6. Số lượng cases khả thi cho FR03, FR09 và FR14.
+7. Test data design.
+8. Assertion patterns và mapping.
+9. Fixture và test isolation strategy.
+10. Reporting configuration.
+11. Implementation roadmap và Git commit plan.
+12. Files created or modified.
+13. AI Audit artifact IDs.
+14. Remaining blockers và các quyết định cần sinh viên review.
+
+Không báo PASS nếu chưa thực sự kiểm tra framework hoặc nếu chưa đủ căn cứ xác định test case selection.
+
+Thực hiện trực tiếp trên môi trường hiện tại.
+
+Dừng lại sau khi hoàn thành Phase 3 để sinh viên review trước khi triển khai automation scripts chính thức.
+
+- **AI output (verbatim final response):**
+
+**STATUS: PARTIAL** — Playwright đã được cài và kiểm tra, nhưng thiết kế Phase 3 chưa đủ căn cứ để chốt 36 case hoặc báo hoàn thành.
+
+Playwright Test **1.65.2** chạy được trên Chromium **159.0.8154.6**, Firefox **159.0** và WebKit **27.2**. Probe thực tế mở được các trang quên mật khẩu, checkout và đăng nhập admin trên cả ba; kiểm tra TypeScript cũng thành công. Đây là probe khảo sát, không tính vào 36 test hay chín browser runs.
+
+Chromium đã xác nhận OTP hiển thị **4 chữ số**, form reset có hai input và không tìm thấy trường xác nhận mật khẩu. Probe cũng đăng nhập admin và nhận diện được tiêu đề danh mục, ô tên, nút thêm và các nút xóa. Các luồng mua hàng, tạo/xóa danh mục và reset hoàn chỉnh vẫn chưa được kiểm chứng.
+
+Đã đề xuất 12 ID mỗi feature trong [automation_design.md](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/supporting/automation_design.md), cùng ba file JSON thiết kế trong [test-data](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/test-data/README.md). Chúng vẫn là ứng viên, chưa phải 36 case đã xác nhận khả thi; riêng FR03 có các bước gốc phụ thuộc trường xác nhận đang thiếu. JSON giữ expected result HW02 và còn cần mở rộng fixture, input cụ thể và assertion theo từng case.
+
+Cấu hình hiện có ba browser, một worker và thu thập trace/screenshot/video khi lỗi. **Chưa cấu hình hoặc kiểm chứng chín HTML report** có student ID và timestamp; tài liệu mới mô tả phương án. Thiết kế cũng nêu isolation, assertion patterns và tám checkpoint Git dự kiến.
+
+Các file chính đã tạo gồm [playwright.config.ts](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/playwright.config.ts), package/lock, TypeScript config, hai probe, ba JSON thiết kế và tài liệu thiết kế. AI Audit đã cập nhật ART008 vào Markdown và DOCX, trạng thái PENDING HUMAN REVIEW; hiện có 10 interaction và 8 artifact chờ review.
+
+Cần hoàn tất khảo sát end-to-end, fixture và mapping assertion cho từng case, đặc biệt xử lý giới hạn FR03, rồi thực sự kiểm tra reporting trước khi coi Phase 3 đạt. Không sửa source SUT, không reset database gốc, không viết suite chính thức hoặc commit.
+
+- **Affected paths:** package.json, package-lock.json, playwright.config.ts, tsconfig.json, automation/probes/, test-data/*_design.json, supporting/automation_design.md, ai/AI_Audit_Report.md, ai/AI-02_AI_Audit_Report_Working.docx, ai/prompt_log.md.
+- **Human review:** PENDING HUMAN REVIEW.
+
+## Interaction HW04-I011
+
+- **Tool/model:** OpenAI Codex GPT-6
+- **Date/time:** 2026-12-04 18:36:10 +07:00, Asia/Saigon
+- **User prompt (verbatim):**
+
+# TASK: Phase 3.1 – Reporting Infrastructure & FR14 Pilot Implementation
+
+## 1. Context
+
+Tiếp tục HW04 – Automation Testing từ trạng thái Phase 3 hiện tại.
+
+Project:
+`D:\HCMUS\KCPM\HW4\23120252_HW04_AI_Automation_000`
+
+SUT runtime:
+`D:\HCMUS\KCPM\HW4\hw04-local-runtime`
+
+SUT services:
+
+- Backend: http://localhost:3000
+- User frontend: http://127.0.0.1:5173
+- Admin frontend: http://127.0.0.1:5174
+
+Playwright Test, TypeScript, Chromium, Firefox và WebKit đã được cài đặt và kiểm tra thành công.
+
+Đã có:
+
+- playwright.config.ts
+- package.json và lock file
+- TypeScript configuration
+- Browser probes
+- supporting/automation_design.md
+- supporting/automation_feasibility.csv
+- supporting/automation_feasibility.md
+- Ba JSON datasets thiết kế ban đầu.
+
+Không thực hiện lại những công việc đã hoàn thành.
+
+Từ phiên này, chuyển sang Incremental Implementation thay vì tiếp tục phân tích toàn bộ ba features cùng lúc.
+
+## 2. AI Logging
+
+Sử dụng AI logging skill hiện có ngay từ đầu phiên.
+
+Ghi nhận đầy đủ prompt nguyên văn, AI output, thời gian và các artifacts.
+
+Giữ trạng thái PENDING HUMAN REVIEW. Không tự gán verdict hoặc khai báo sinh viên đã review.
+
+## 3. Step 1 — Complete HTML Reporting Infrastructure
+
+Hoàn thiện Playwright HTML reporting theo yêu cầu HW04.
+
+Mỗi lần chạy một feature trên một browser phải tạo được HTML report riêng biệt.
+
+Report cần hiển thị trực quan:
+
+- Run by: 23120252
+- ISO timestamp thực tế của lần chạy.
+- Feature ID.
+- Browser.
+- Test results.
+
+Yêu cầu kỹ thuật:
+
+- Hỗ trợ chạy riêng từng feature và browser.
+- Không ghi đè các reports cần giữ lại.
+- Timestamp phải được tạo tại thời điểm execution.
+- Student ID và timestamp phải thực sự hiển thị khi mở HTML report, không chỉ tồn tại trong configuration.
+- Thu thập screenshot, trace và video khi phù hợp.
+- Sử dụng Playwright HTML Reporter.
+- Ưu tiên giải pháp đơn giản, dễ bảo trì.
+
+Sử dụng probe hiện có hoặc smoke test tối thiểu để kiểm tra reporter thực tế trên ba browsers.
+
+Mở hoặc kiểm tra nội dung HTML được tạo để xác nhận metadata thực sự hiển thị.
+
+Không tạo reports bằng cách dựng kết quả kiểm thử giả.
+
+Các probe reports không được tính vào chín browser runs bắt buộc của HW04.
+
+Ghi lại commands để sinh viên có thể tái thực thi.
+
+## 4. Step 2 — Focus Exclusively on FR14
+
+Feature thí điểm:
+
+C-FR14 — Admin Category Management.
+
+Đọc:
+
+- supporting/HW02_C_test_basis.md
+- supporting/automation_design.md
+- supporting/automation_feasibility.csv
+- supporting/sut_exploration.md
+- SRS liên quan đến FR14.
+- JSON dataset FR14 hiện có.
+
+Không tiếp tục khảo sát FR03 và FR09 trong phiên này.
+
+Khảo sát đầy đủ luồng quản lý danh mục bằng Playwright:
+
+- Admin login.
+- Navigation.
+- Category listing.
+- Create category.
+- Duplicate handling.
+- Input validation.
+- Delete category.
+- Confirmation dialog.
+- Success/error notification.
+- Data cleanup.
+
+Chỉ kiểm tra các chức năng thực sự tồn tại hoặc các chức năng được yêu cầu trong SRS.
+
+Nếu SUT thiếu chức năng được yêu cầu, ghi nhận discrepancy. Không tự ý sửa SUT.
+
+## 5. Step 3 — Finalize FR14 Test Case Design
+
+Từ 48 test cases kế thừa, đánh giá các candidate IDs hiện có và đề xuất ít nhất 12 case khả thi.
+
+Đối với từng case, hoàn thiện:
+
+- Original Test Case ID.
+- Requirement reference.
+- Test objective.
+- Preconditions.
+- Concrete test inputs.
+- UI execution steps.
+- Expected results.
+- Runtime-verified locators hoặc trạng thái chưa xác minh.
+- Assertion mapping.
+- Setup strategy.
+- Cleanup strategy.
+- Known limitations.
+
+Ưu tiên sự đa dạng về positive, negative và edge cases.
+
+Không chỉ chọn happy paths.
+
+Không tính API-only cases vào số lượng UI automation bắt buộc.
+
+Không thay đổi expected results để phù hợp với actual implementation.
+
+Nếu cần điều chỉnh test steps để automation, ghi rõ adaptation và bảo toàn test objective.
+
+Nếu không đủ 12 case phù hợp, ghi rõ lý do và đề xuất case bổ sung dựa trên SRS để sinh viên review.
+
+## 6. Step 4 — Implement a Small FR14 Pilot Batch
+
+Triển khai 3 test cases FR14 đầu tiên có căn cứ rõ ràng.
+
+Ưu tiên ba dạng:
+
+- Một positive case.
+- Một negative hoặc validation case.
+- Một edge hoặc business rule case.
+
+Lựa chọn ID dựa trên tài liệu thực tế, không tự suy đoán.
+
+Đây là automation scripts chính thức đầu tiên của HW04, không phải probe.
+
+Yêu cầu:
+
+- Playwright Test với TypeScript.
+- Data-driven testing sử dụng JSON bên ngoài script.
+- Giữ original Test Case ID trong tên test.
+- Sử dụng locators đã xác minh.
+- Assertions xác minh expected behavior thực sự.
+- Auto-waiting thay vì fixed timeout không cần thiết.
+- Test isolation và cleanup.
+- Không hardcode test data.
+- Không phụ thuộc vào thứ tự thực thi.
+- Không overengineering.
+
+Chỉ tạo Page Objects, fixtures và helpers thực sự cần thiết cho ba cases đầu tiên.
+
+Thiết kế code dễ đọc để sinh viên có thể hiểu và giải thích.
+
+## 7. Step 5 — Execute and Analyse
+
+Chạy ba pilot cases trên Chromium trước.
+
+Đối với mỗi case, ghi nhận:
+
+- Test Case ID.
+- Execution status.
+- Expected result.
+- Actual result.
+- Failure reason nếu có.
+- Screenshot hoặc trace thực tế khi phù hợp.
+- Phân loại lỗi sơ bộ: SUT defect, automation defect, environment issue hoặc test data issue.
+
+Nếu phát hiện automation defect, giải thích nguyên nhân và đề xuất sửa đổi.
+
+Không nới lỏng assertion hoặc sửa expected results để biến FAIL thành PASS.
+
+Có thể chạy pilot trên Firefox và WebKit sau khi Chromium đã được kiểm tra.
+
+Không tuyên bố feature FR14 đã hoàn thành khi mới triển khai ba case.
+
+## 8. Step 6 — Prepare Human Review
+
+Trình bày rõ để sinh viên review:
+
+- Vì sao chọn ba test cases này.
+- Test data được đọc từ JSON như thế nào.
+- Locators hoạt động như thế nào.
+- Fixtures chuẩn bị và dọn dẹp dữ liệu ra sao.
+- Assertions xác minh điều gì.
+- Những assumptions còn tồn tại.
+- Những lỗi hoặc hạn chế trong code do AI tạo.
+- Các điểm sinh viên cần kiểm tra hoặc quyết định.
+
+Không tự khai báo các nhận xét của AI là human review.
+
+Dừng lại để sinh viên review trước khi triển khai chín case FR14 còn lại.
+
+## 9. Git
+
+Kiểm tra Git repository, branch và working tree của project bài làm.
+
+Chuẩn bị diff của pilot implementation để sinh viên review.
+
+Đề xuất commit message có ý nghĩa cho batch này.
+
+Không tự ý commit hoặc push trước khi sinh viên xác nhận.
+
+Chỉ các commits thực sự thay đổi test-script files mới được tính vào yêu cầu tối thiểu tám commits.
+
+## 10. Constraints
+
+- Không sửa source code SUT.
+- Không thay đổi SUT commit.
+- Không reset database gốc.
+- Không triển khai FR03 hoặc FR09.
+- Không viết toàn bộ FR14 suite trong phiên này.
+- Không tạo kết quả kiểm thử giả.
+- Không đưa database backup, secrets hoặc credentials vào Git.
+- Không thay đổi AI Templates không liên quan.
+- Không tự gán human review verdict.
+- Không tự động chuyển sang batch tiếp theo.
+
+Nếu một công việc gặp blocker, tiếp tục các công việc độc lập còn lại.
+
+## 11. Final Report
+
+Báo cáo riêng:
+
+1. REPORTING INFRASTRUCTURE: PASS / PARTIAL / FAIL.
+2. FR14 TEST DESIGN: PASS / PARTIAL / FAIL.
+3. FR14 PILOT IMPLEMENTATION: PASS / PARTIAL / FAIL.
+4. Danh sách HTML reports thực tế và kết quả kiểm tra metadata.
+5. Danh sách 12 candidate cases FR14.
+6. Ba Test Case IDs đã triển khai.
+7. Kết quả execution thực tế.
+8. Các lỗi phát hiện và nguyên nhân sơ bộ.
+9. Files created or modified.
+10. Git diff summary và proposed commit message.
+11. AI Audit artifact IDs.
+12. Những nội dung cần sinh viên human review.
+13. Remaining blockers.
+
+Đánh giá trạng thái theo phạm vi từng công việc, không dựa trên việc toàn bộ HW04 đã hoàn thành hay chưa.
+
+Thực hiện trực tiếp trên filesystem và runtime hiện có.
+
+Dừng lại sau batch ba test cases đầu tiên.
+
+- **AI output (verbatim final response):**
+
+**Reporting: PARTIAL · Thiết kế FR14: PARTIAL · Pilot FR14: PASS theo phạm vi ba script.**
+
+Pilot Chromium thực sự chạy ba case:
+
+- **C-TC-005 — PASS:** tạo danh mục hợp lệ, kiểm tra bản ghi mới và dữ liệu cũ.
+- **C-TC-015 — PASS:** tên Unicode được lưu và đọc lại.
+- **C-TC-009 — FAIL:** UI gửi POST với tên rỗng, trái expected result. Assertion dừng tại đây; các điều kiện lỗi inline và database không đổi chưa được xác nhận trong lần chạy này. Đây là dấu hiệu lỗi validation của SUT cần bạn review.
+
+[Report pilot Chromium](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/reports/html/pilot/C-FR14/chromium/2026-12-04T11-34-42-238Z-srZJOH/index.html) có metadata hiển thị và đính kèm screenshot, video, trace của case fail. Hai case pass đã dọn dữ liệu thử; kiểm tra API sau cleanup cho thấy ba danh mục ban đầu.
+
+Ba report smoke thực tế đã được mở kiểm tra: [Chromium](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/reports/html/probe/C-FR14/chromium/2026-12-04T11-34-31-882Z-2Hs3No/index.html), [Firefox](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/reports/html/probe/C-FR14/firefox/2026-12-04T11-34-31-905Z-R8vtp4/index.html), [WebKit](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/reports/html/probe/C-FR14/webkit/2026-12-04T11-34-31-872Z-uJU64t/index.html). Cả ba hiển thị student ID, ISO timestamp, feature và browser. Chúng không tính vào chín run bắt buộc. Reporting vẫn PARTIAL vì runner pilot hiện chỉ hỗ trợ FR14; hai feature còn lại chưa có suite để kiểm chứng.
+
+Mười hai ứng viên FR14 là **C-TC-001–005, 009, 014–016, 041, 043–044**. Thiết kế vẫn PARTIAL: một số fixture và procedure cần bạn xác nhận trước khi chốt. Chi tiết assertions, dữ liệu JSON, cleanup, locator và giới hạn nằm trong [FR14_pilot_review.md](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/supporting/FR14_pilot_review.md); script ở [C-FR14.spec.ts](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/automation/tests/C-FR14.spec.ts).
+
+Trong khảo sát riêng, SUT cho tạo hai danh mục trùng tên và gửi DELETE không hiện dialog; chưa coi duplicate là defect vì oracle chưa quy định. Hai smoke đầu chạy đồng thời từng lỗi do dùng chung thư mục artifacts; đã tách thư mục theo run và chạy lại thành công, các report lỗi được giữ lại.
+
+Git repository là HW4, branch master, đã có nhiều thay đổi và file chưa track từ các phiên trước; git diff --stat chỉ phản ánh file đã track, không bao gồm phần pilot mới chưa track. Không commit. Checkpoint đề xuất: test(fr14): add category pilot and isolated HTML reports.
+
+Đã cập nhật AI Audit Markdown và DOCX với **ART009 — PENDING HUMAN REVIEW**. Bạn cần review oracle C-TC-009, phạm vi cleanup và các ứng viên còn lại trước batch tiếp theo. Không sửa source SUT hoặc reset database gốc.
+
+- **Affected paths:** playwright.config.ts, automation/run-report.cjs, automation/probes/, automation/tests/C-FR14.spec.ts, test-data/C-FR14_pilot.json, supporting/FR14_pilot_review.md, reports/html/, ai/AI_Audit_Report.md, ai/AI-02_AI_Audit_Report_Working.docx, ai/prompt_log.md.
+- **Human review:** PENDING HUMAN REVIEW.
+
+## Interaction HW04-I012
+
+- **Tool/model:** OpenAI Codex GPT-6
+- **Date/time:** 2026-12-04 18:41:54 +07:00, Asia/Saigon
+- **User prompt (verbatim):**
+
+# TASK: FR14 Pilot Review & Refinement
+
+Tiếp tục từ kết quả ba automation tests FR14 đã triển khai.
+
+Không thực hiện lại các bước setup, context recovery, SUT exploration hoặc reporting infrastructure đã hoàn thành.
+
+## 1. Review Existing Automation Scripts
+
+Đọc trực tiếp:
+
+- automation/tests/C-FR14.spec.ts
+- Các Page Objects, fixtures và helpers liên quan.
+- JSON dataset FR14.
+- supporting/FR14_pilot_review.md
+- supporting/HW02_C_test_basis.md
+- SRS liên quan đến FR14.
+- HTML report, screenshot, video và trace của pilot Chromium.
+
+Review từng test case:
+
+- C-TC-005.
+- C-TC-015.
+- C-TC-009.
+
+Kiểm tra:
+
+- Traceability với HW02.
+- Tính chính xác của expected results.
+- Locator stability.
+- Assertion completeness.
+- Data-driven implementation.
+- Test isolation.
+- Setup và cleanup.
+- Khả năng tái thực thi.
+- Các assumptions chưa được xác minh.
+- Các false positive và false negative có thể xảy ra.
+
+Phải trích dẫn code thực tế khi giải thích, không chỉ nhận xét chung chung.
+
+## 2. Investigate C-TC-009
+
+C-TC-009 hiện FAIL vì UI gửi POST với category name rỗng.
+
+Đối chiếu trực tiếp expected results trong HW02 và SRS để xác định:
+
+- Việc không gửi POST có thực sự là expected requirement hay không.
+- Expected validation message là gì.
+- Backend có được phép nhận request rồi từ chối hay không.
+- Category listing và database có được phép thay đổi hay không.
+
+Không mặc định việc gửi POST là defect nếu requirement chỉ yêu cầu không tạo danh mục rỗng.
+
+Kiểm tra riêng biệt:
+
+- Frontend validation.
+- Network request.
+- Backend response.
+- Inline validation message.
+- Category listing.
+- Database hoặc persistent state.
+
+Phân biệt các điều kiện bắt buộc theo specification với các quan sát bổ sung về implementation.
+
+## 3. Improve Assertion Strategy
+
+Đánh giá việc sử dụng hard assertions trong C-TC-009.
+
+Nếu nhiều expected results có thể được kiểm tra độc lập, đề xuất sử dụng soft assertions để thu thập đầy đủ evidence mà không dừng test quá sớm.
+
+Không thay thế tất cả hard assertions bằng soft assertions một cách máy móc.
+
+Các điều kiện tiên quyết cần thiết cho việc thực hiện test vẫn phải sử dụng cơ chế fail-fast phù hợp.
+
+Không:
+
+- Xóa assertion hợp lệ chỉ để test PASS.
+- Nới lỏng expected results.
+- Thay đổi oracle theo actual implementation.
+- Che giấu SUT defects bằng try/catch.
+- Đánh dấu expected failure chỉ để cải thiện thống kê PASS.
+
+Nếu phát hiện assertion ban đầu không có căn cứ từ requirement, giải thích rõ và sửa dựa trên oracle chính thức.
+
+## 4. Verify Cleanup
+
+Kiểm tra cleanup của cả ba tests, đặc biệt là C-TC-009.
+
+Đảm bảo:
+
+- Cleanup vẫn được thực hiện khi assertion thất bại.
+- Không xóa category có sẵn trong seed data.
+- Chỉ xóa dữ liệu do test tạo ra.
+- Không để dữ liệu tồn dư ảnh hưởng đến các test sau.
+- Không reset database gốc.
+- Không sử dụng tên category trùng nhau làm định danh cleanup nếu có nguy cơ xóa nhầm.
+
+Xác minh trạng thái dữ liệu trước và sau execution.
+
+## 5. Refine and Re-execute
+
+Thực hiện các chỉnh sửa có căn cứ sau khi review.
+
+Giữ lại thông tin về phiên bản script trước và sau khi sửa thông qua diff hoặc tài liệu review.
+
+Chạy lại ba pilot tests trên:
+
+1. Chromium.
+2. Firefox.
+3. WebKit.
+
+Chạy tuần tự nếu các tests sử dụng shared mutable state.
+
+Tạo HTML reports thực tế, mỗi browser có thư mục riêng biệt.
+
+Kiểm tra metadata:
+
+- Run by: 23120252.
+- ISO timestamp.
+- Feature ID.
+- Browser.
+
+Không ghi đè report pilot ban đầu.
+
+Các runs này vẫn là pilot runs, chưa phải final feature-browser runs của HW04.
+
+## 6. Defect Evidence
+
+Nếu C-TC-009 tiếp tục phát hiện sai lệch có căn cứ:
+
+- Ghi rõ requirement reference.
+- Test Case ID.
+- Reproduction steps.
+- Expected result.
+- Actual result.
+- Environment.
+- Browser.
+- Screenshot và trace thực tế.
+- Các điều kiện đã xác minh và chưa xác minh.
+
+Chỉ chuẩn bị defect evidence hoặc bug report draft.
+
+Không tự ý tạo GitHub Issue hoặc tuyên bố defect đã được sinh viên xác nhận.
+
+## 7. Prepare Human Review Package
+
+Tạo hoặc cập nhật tài liệu review hiện có.
+
+Trình bày rõ:
+
+- Code trước và sau khi chỉnh sửa.
+- Vấn đề trong AI-generated script ban đầu.
+- Nguyên nhân.
+- Phương án cải thiện.
+- Kết quả thực thi sau khi sửa.
+- Những điểm cần sinh viên review.
+- Những câu hỏi kỹ thuật sinh viên cần hiểu trước khi approve.
+
+Phân biệt AI self-review với Human Review.
+
+Không tự viết nhận xét dưới danh nghĩa sinh viên.
+
+## 8. Git Checkpoint
+
+Kiểm tra:
+
+- Git repository root.
+- Current branch.
+- Tracked và untracked files.
+- Existing changes.
+- .gitignore.
+- Nguy cơ đưa SUT repository, runtime, database backups, node_modules hoặc secrets vào Git.
+
+Chuẩn bị danh sách chính xác các file thuộc pilot checkpoint.
+
+Không sử dụng git add . một cách máy móc.
+
+Đề xuất commit message:
+
+test(fr14): add and refine data-driven category pilot tests
+
+Không commit hoặc push khi chưa được sinh viên xác nhận.
+
+## 9. AI Logging
+
+Sử dụng logging skill hiện có.
+
+- Ghi đầy đủ prompt và output.
+- Đăng ký artifact thực tế.
+- Đồng bộ Markdown và DOCX.
+- Giữ ART009 và artifact mới ở trạng thái PENDING HUMAN REVIEW nếu chưa có xác nhận của sinh viên.
+
+## 10. Final Report
+
+Báo cáo:
+
+1. REVIEW STATUS: PASS / PARTIAL / FAIL.
+2. Các vấn đề phát hiện trong ba scripts.
+3. Oracle chính xác của C-TC-009.
+4. Những thay đổi code và lý do.
+5. Kết quả execution trên ba browsers.
+6. Kết quả cleanup verification.
+7. HTML reports và defect evidence.
+8. Git checkpoint file list.
+9. AI Audit artifact IDs.
+10. Những nội dung cần sinh viên review và quyết định.
+
+Chỉ thực hiện trong phạm vi ba pilot cases hiện có.
+
+Không triển khai thêm FR14 cases, FR09 hoặc FR03.
+
+Dừng lại để sinh viên thực hiện Human Review và xác nhận Git checkpoint.
+
+- **AI output (verbatim final response):**
+
+**REVIEW STATUS: PARTIAL.** Đã review và chỉnh ba test, chạy lại trên ba browser; còn hai rủi ro trong assertion cần sinh viên xem trước khi approve.
+
+Oracle C-TC-009 cần phân biệt: **HW02 yêu cầu không gửi POST**, còn SRS FR-14 chỉ yêu cầu tên không rỗng và FR-22 yêu cầu lỗi nằm trên nút submit. SRS không quy định thông điệp chính xác và không cấm backend nhận rồi từ chối request. Mình giữ assertion no-POST theo HW02, đồng thời kiểm tra riêng state và giao diện.
+
+Mỗi browser đều cho kết quả **C-TC-005 PASS, C-TC-015 PASS, C-TC-009 FAIL**. Với C-TC-009, backend trả 200 và số category qua API tăng từ 3 lên 4. Cleanup vẫn chạy sau assertion thất bại; kiểm tra SQLite trực tiếp sau ba run chỉ còn các ID ban đầu 1, 2, 3.
+
+Các report pilot mới, không ghi đè report cũ: [Chromium](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/reports/html/pilot/C-FR14/chromium/2026-12-04T11-41-14-964Z-5btLnL/index.html), [Firefox](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/reports/html/pilot/C-FR14/firefox/2026-12-04T11-41-22-833Z-tEWKf4/index.html), [WebKit](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/reports/html/pilot/C-FR14/webkit/2026-12-04T11-41-29-868Z-zzmQgE/index.html). Metadata của cả ba đã được kiểm tra hiển thị; report có screenshot và trace thực tế.
+
+Trong [script đã chỉnh](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/automation/tests/C-FR14.spec.ts), các kiểm tra độc lập của C-TC-009 dùng soft assertions; cleanup dùng ID trả về từ POST của chính test thay vì tìm theo tên rỗng. [Tài liệu review](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/supporting/FR14_pilot_review.md) ghi trước/sau, defect evidence draft và danh sách file checkpoint.
+
+Cần review hai giới hạn: locator thông báo dựa trên từ khóa nên có thể bỏ sót cách diễn đạt hợp lệ; ở Firefox assertion số dòng có thể chạy trước khi UI cập nhật, nên kết quả đó chưa chứng minh danh sách giữ nguyên. Nếu response bị mất sau khi server tạo dữ liệu, cleanup cũng không thể xác định ID an toàn và cần kiểm tra thủ công.
+
+Git root là HW4, branch master; SUT và runtime/backup là các thư mục untracked ngoài phạm vi .gitignore của project, nên không dùng git add . ở root. Danh sách chính xác file đề xuất nằm trong tài liệu review. Chưa stage, commit hay push; commit đề xuất: test(fr14): add and refine data-driven category pilot tests.
+
+AI Audit đã đồng bộ ART010; ART009 và ART010 đều **PENDING HUMAN REVIEW**. Chưa tạo GitHub Issue hay nhận xét dưới danh nghĩa sinh viên.
+
+- **Affected paths:** automation/tests/C-FR14.spec.ts, supporting/FR14_pilot_review.md, reports/html/pilot/C-FR14/, ai/AI_Audit_Report.md, ai/AI-02_AI_Audit_Report_Working.docx, ai/prompt_log.md.
+- **Human review:** PENDING HUMAN REVIEW.
+
+## Interaction HW04-I013
+
+- **Tool/model:** OpenAI Codex GPT-6
+- **Date/time:** 2026-12-04 18:49:38 +07:00, Asia/Saigon
+- **User prompt (verbatim):**
+
+# TASK: Finalize FR14 Pilot & Prepare Git Checkpoint 1
+
+Tiếp tục từ ART009 và ART010.
+
+
+
+Ba automation tests hiện có:
+
+- C-TC-005: PASS trên cả ba browsers.
+- C-TC-015: PASS trên cả ba browsers.
+- C-TC-009: FAIL trên cả ba browsers do SUT cho phép tạo danh mục tên rỗng.
+
+Không thực hiện lại các công việc đã hoàn thành.
+
+## 1. Fix Remaining Automation Risks
+
+Chỉ tập trung xử lý các rủi ro đã phát hiện trong lần review trước.
+
+### 1.1. Validation message assertion
+
+Kiểm tra locator thông báo validation của C-TC-009.
+
+- Đối chiếu yêu cầu vị trí thông báo trong SRS FR-22.
+- Xác minh cấu trúc DOM thực tế.
+- Ưu tiên xác định vùng hiển thị lỗi và quan hệ với form hoặc submit button.
+- Không phụ thuộc vào một số từ khóa tùy ý nếu SRS không quy định nội dung thông báo chính xác.
+- Không nới lỏng assertion đến mức chấp nhận bất kỳ thông báo nào.
+- Nếu không tồn tại locator đủ căn cứ, ghi rõ limitation.
+
+### 1.2. UI synchronization
+
+Khắc phục rủi ro assertion số dòng chạy trước khi React cập nhật UI, đặc biệt trên Firefox.
+
+- Sử dụng Playwright auto-retrying assertions hoặc chờ tín hiệu hoàn thành operation có căn cứ.
+- Phân biệt network completion với UI rendering completion.
+- Không sử dụng fixed sleep hoặc tăng timeout một cách tùy tiện.
+- Không coi assertion về số dòng là đáng tin cậy nếu chưa xác minh trạng thái UI ổn định.
+
+### 1.3. Cleanup resilience
+
+Kiểm tra tình huống server đã tạo category nhưng client không nhận được response chứa ID.
+
+- Đề xuất hoặc triển khai cơ chế nhận diện dữ liệu do chính test tạo ra nếu có thể thực hiện an toàn.
+- Không xóa dữ liệu seed hoặc dữ liệu không xác định được nguồn gốc.
+- Nếu không thể cleanup tự động một cách an toàn, báo lỗi cleanup rõ ràng và cung cấp hướng dẫn xử lý thủ công.
+
+Không overengineering cho tình huống chưa có phương án đáng tin cậy.
+
+## 2. Regression Verification
+
+Sau khi chỉnh sửa:
+
+- Chạy lại ba cases trên Chromium, Firefox và WebKit.
+- Chạy tuần tự để tránh xung đột shared database.
+- Xác minh trạng thái database trước và sau khi chạy.
+- Tạo HTML reports mới, không ghi đè evidence cũ.
+- Kiểm tra Student ID và ISO timestamp.
+
+C-TC-009 được phép tiếp tục FAIL nếu nguyên nhân là defect của SUT.
+
+
+
+Không sửa expected results, bỏ assertions hoặc đánh dấu expected failure để làm đẹp tỷ lệ PASS.
+
+## 3. Prepare Defect Evidence
+
+Hoàn thiện bug report draft cho lỗi tạo danh mục tên rỗng.
+
+
+
+Phân biệt:
+
+- Vi phạm yêu cầu SRS.
+- Vi phạm expected result bổ sung của HW02.
+- Actual behavior quan sát được.
+- Evidence trên ba browsers.
+
+Không khẳng định lỗi về thông báo validation hoặc UI state nếu chưa đủ bằng chứng.
+
+
+
+Chưa tạo GitHub Issue.
+
+## 4. Prepare Git Checkpoint 1
+
+Git root hiện tại là HW4, branch master.
+
+
+
+Kiểm tra .gitignore tại đúng Git root và đề xuất các exclusion cần thiết để tránh đưa lên repository:
+
+- SUT repository.
+- Isolated runtime.
+- Database backups.
+- node_modules.
+- Browser binaries.
+- Secrets và credentials.
+- Temporary files.
+
+Không bỏ qua các HTML reports và evidence bắt buộc cần nộp hoặc công khai.
+
+
+
+Xác định chính xác các file thuộc checkpoint đầu tiên, bao gồm test scripts, datasets, configuration và các helpers cần thiết.
+
+
+
+Không sử dụng git add . tại root.
+
+
+
+Chuẩn bị:
+
+- Git status.
+- Danh sách file cần stage.
+- Diff summary, kể cả file untracked.
+- Lệnh git add với đường dẫn cụ thể.
+- Proposed commit message:
+
+test(fr14): add and refine data-driven category pilot tests
+
+
+
+Không stage, commit hoặc push khi sinh viên chưa xác nhận.
+
+## 5. Human Review
+
+Cập nhật tài liệu review hiện có với:
+
+- Vấn đề trước khi sửa.
+- Code trước và sau khi sửa.
+- Lý do chỉnh sửa.
+- Kết quả verification.
+- Những hạn chế còn lại.
+- Danh sách câu hỏi sinh viên cần tự kiểm tra.
+
+Không tự approve ART009, ART010 hoặc artifact mới.
+
+## 6. AI Logging
+
+Sử dụng logging skill hiện có.
+
+
+
+Ghi nhận đầy đủ phiên làm việc và đồng bộ audit documents.
+
+## 7. Final Report
+
+Báo cáo:
+
+- AUTOMATION REFINEMENT STATUS.
+- REGRESSION VERIFICATION STATUS.
+- GIT CHECKPOINT READINESS.
+- Kết quả ba cases trên ba browsers.
+- Kết quả cleanup.
+- Defect evidence.
+- Files modified.
+- Danh sách file và lệnh stage dự kiến.
+- AI Audit artifact IDs.
+- Remaining limitations.
+
+Chỉ thực hiện trong phạm vi ba pilot cases hiện tại.
+
+
+
+Dừng lại sau khi chuẩn bị Git Checkpoint 1 để sinh viên review và xác nhận commit.
+
+- **AI output (verbatim final response):**
+
+**Automation refinement: PARTIAL · Regression verification: PASS · Git checkpoint: sẵn sàng để review, chưa stage.** Refinement còn giới hạn vì SUT không có vùng lỗi ngữ nghĩa rõ ràng; locator hiện tại không bao quát được mọi cách hiển thị hợp lệ. Nhánh xử lý mất response cũng chưa được thử bằng fault injection.
+
+Ba browser chạy tuần tự, mỗi browser cho cùng kết quả:
+
+| Case | Chromium | Firefox | WebKit |
+|---|---|---|---|
+| C-TC-005 | PASS | PASS | PASS |
+| C-TC-015 | PASS | PASS | PASS |
+| C-TC-009 | FAIL | FAIL | FAIL |
+
+C-TC-009 gửi POST và nhận HTTP 200; API tăng từ 3 lên 4 category. Sau reload, test đợi các ID từ API xuất hiện trước khi so sánh UI, và cả ba browser đều thấy ID mới. Cleanup xóa ID do chính response trả về; SQLite trước và sau toàn bộ regression đều có ba ID gốc và integrity check đạt. Nếu response bị mất, script dừng với cảnh báo kiểm tra thủ công thay vì đoán dữ liệu cần xóa.
+
+Report mới: [Chromium](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/reports/html/pilot/C-FR14/chromium/2026-12-04T11-48-58-505Z-ASdnfC/index.html), [Firefox](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/reports/html/pilot/C-FR14/firefox/2026-12-04T11-49-06-652Z-HRkijS/index.html), [WebKit](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/reports/html/pilot/C-FR14/webkit/2026-12-04T11-49-16-288Z-r7uo6x/index.html). Đã kiểm tra student ID và ISO timestamp hiển thị. Đây vẫn là pilot runs.
+
+Đã tạo [bug report draft](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/bugs/FR14-empty-category-draft.md): SRS yêu cầu tên không rỗng; HW02 bổ sung kỳ vọng không gửi POST. Việc không tìm thấy vùng lỗi theo locator hiện tại chỉ là quan sát có giới hạn, chưa kết luận bao quát mọi cấu trúc thông báo.
+
+Các file phiên này gồm [C-FR14.spec.ts](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/automation/tests/C-FR14.spec.ts), [FR14_pilot_review.md](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/supporting/FR14_pilot_review.md), bug draft và AI audit/log. Tài liệu review có diff ý tưởng trước/sau, giới hạn cleanup và câu hỏi cho sinh viên.
+
+Git root HW4, branch master, không có root .gitignore; SUT và runtime/backup đang untracked. Project đang ignore HTML reports, vì vậy cần chọn cách lưu hoặc công khai **các report và evidence cuối cùng** sau khi kiểm tra secrets; không coi pilot là chín run cuối. Root exclusions được đề xuất trong tài liệu review, chưa áp dụng.
+
+Danh sách checkpoint và lệnh dự kiến, chạy từ thư mục project **sau khi bạn review và xác nhận**:
+
+```powershell
+git add -- package.json package-lock.json tsconfig.json playwright.config.ts automation/run-report.cjs automation/tests/C-FR14.spec.ts automation/probes/reporting.config.ts automation/probes/reporting.probe.spec.ts test-data/C-FR14_pilot.json supporting/HW02_C_test_basis.md supporting/FR14_pilot_review.md bugs/FR14-empty-category-draft.md ai/AI_Audit_Report.md ai/AI-02_AI_Audit_Report_Working.docx ai/prompt_log.md
+```
+
+Nhiều file trong danh sách còn untracked nên không xuất hiện trong git diff --stat; audit/log cũng chứa lịch sử trước đó cần review. Chưa stage, commit hay push. Commit đề xuất: `test(fr14): add and refine data-driven category pilot tests`.
+
+AI Audit đã đồng bộ **ART011**; ART009, ART010 và ART011 vẫn **PENDING HUMAN REVIEW**. Tổng cộng 13 interaction và 11 artifact đang chờ review.
+
+- **Affected paths:** automation/tests/C-FR14.spec.ts, supporting/FR14_pilot_review.md, bugs/FR14-empty-category-draft.md, reports/html/pilot/C-FR14/, ai/AI_Audit_Report.md, ai/AI-02_AI_Audit_Report_Working.docx, ai/prompt_log.md.
+- **Human review:** PENDING HUMAN REVIEW.

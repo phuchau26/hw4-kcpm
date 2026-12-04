@@ -1,0 +1,19 @@
+# Local SUT and isolated runtime are not part of the coursework repository.
+/eshop-sut/
+/hw04-local-runtime/
+
+# Dependencies, browser caches, local credentials and temporary state.
+**/node_modules/
+**/ms-playwright/
+**/storage-state/
+**/.env
+**/.env.*
+**/*credentials*
+**/*.sqlite
+**/*.sqlite-*
+**/*.db
+**/*.bak
+**/*.tmp
+**/test-results/
+
+# Do not ignore final HTML reports or evidence here; review them before publication.

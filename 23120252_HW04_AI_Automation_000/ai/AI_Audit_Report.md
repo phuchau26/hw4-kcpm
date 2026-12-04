@@ -29,11 +29,86 @@ Add one row per AI-generated artifact. Keep the prompt and output verbatim or in
 
 | Metric | Count | Percentage |
 |---|---:|---:|
-| Total AI-generated artifacts audited | 1 pending | TODO |
-| VALID | TODO | TODO |
-| INVALID | TODO | TODO |
-| INCOMPLETE | TODO | TODO |
+| Total artifact records (including pending) | 5 | 100% |
+| PENDING HUMAN REVIEW | 5 | 100% |
+| VALID | 0 | 0% |
+| INVALID | 0 | 0% |
+| INCOMPLETE | 0 | 0% |
 
 ## 5. Conclusion
 
 TODO: 80–150 words on when AI should and should not be used for this work, grounded in actual audited artifacts.
+
+## Recovery artifact ART002
+
+| Artifact ID | Prompt + tool + time | AI output | Verdict | Reasoning | Student fix |
+|---|---|---|---|---|---|
+| ART002 | Codex gpt-6.1-terra; HW04-I003; time not available | supporting/context_recovery.md and three source compilations | PENDING HUMAN REVIEW | Compare with HW02 source and HW04 section 5 before use | None recorded yet |
+
+## Recovery verification ART003
+
+| Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
+|---|---|---|---|---|---|
+| ART003 | Codex gpt-6.1-terra; HW04-I004; time not available | supporting/context_recovery.md Phase 1 verification | PENDING HUMAN REVIEW | HW04 sections 5, 6, 9–14 and HW02 source documents; student verification pending | None recorded yet |
+
+## Disclosure artifact ART004
+
+| Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
+|---|---|---|---|---|---|
+| ART004 | Codex gpt-6.1-terra; HW04-I005; time not available | AI-03_AI_Disclosure_Form_Working.docx and template_mapping.md | PENDING HUMAN REVIEW | Instructor direction in HW04-I005; template copied and partially completed using documented project facts | None recorded yet |
+
+## Logging infrastructure artifact ART005
+
+| Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
+|---|---|---|---|---|---|
+| ART005 | Codex; HW04-I006; time not available | Logging skill, audit reconciliation and updater | PENDING HUMAN REVIEW | HW04 sections 2 and 9; compare records and template before use | None recorded yet |
+
+Interaction log: 6 entries (HW04-I001–I006), including pending review. I002 is advice-only and has no artifact audit row. Artifact records: ART001/I001, ART002/I003, ART003/I004, ART004/I005, ART005/I006. Interaction counts and artifact counts have different units.
+
+## SUT exploration artifact ART006
+
+| Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
+|---|---|---|---|---|---|
+| ART006 | OpenAI Codex; HW04-I008; 2026-12-04 | supporting/sut_exploration.md | PENDING HUMAN REVIEW | SUT README, server.js and isolated local API observations; Phase 2 remains incomplete | None recorded yet |
+
+Current totals: 8 interactions (I001–I008), 6 artifact records (ART001–ART006), all 6 pending human review. I002 and I007 do not have artifact rows.
+
+## Feasibility analysis artifact ART007
+
+| Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
+|---|---|---|---|---|---|
+| ART007 | OpenAI Codex GPT-6; HW04-I009; 2026-12-04 18:21 +07:00 | supporting/automation_feasibility.csv, supporting/automation_feasibility.md, supporting/sut_exploration.md | PENDING HUMAN REVIEW | HW02 basis and SUT source; isolated API observations and limited Chrome accessibility inspection; original full procedures and fixtures need review | None recorded yet |
+
+Current totals after I009: 9 interactions, 7 artifact records (ART001–ART007), 7 pending human review. I002 and I007 have no artifact row.
+
+## Playwright setup and design artifact ART008
+
+| Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
+|---|---|---|---|---|---|
+| ART008 | OpenAI Codex GPT-6; HW04-I010; 2026-12-04 18:28 +07:00 | Playwright config, probes, provisional JSON datasets and supporting/automation_design.md | PENDING HUMAN REVIEW | Three-engine probe, TypeScript check, HW02 basis and SUT runtime; reporting and original case feasibility remain incomplete | None recorded yet |
+
+Current totals after I010: 10 interactions, 8 artifacts, all 8 pending human review; I002 and I007 have no artifact row.
+
+## FR14 pilot and reporting artifact ART009
+
+| Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
+|---|---|---|---|---|---|
+| ART009 | OpenAI Codex GPT-6; HW04-I011; 2026-12-04 18:36 +07:00 | FR14 pilot, JSON data, reporting runner, probes and FR14_pilot_review.md | PENDING HUMAN REVIEW | HW02 FR14 basis, real isolated Chromium pilot and real three-browser report probes; review cleanup and assertions | None recorded yet |
+
+Current totals after I011: 11 interactions, 9 artifacts, all 9 pending human review; I002 and I007 have no artifact row.
+
+## FR14 pilot refinement artifact ART010
+
+| Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
+|---|---|---|---|---|---|
+| ART010 | OpenAI Codex GPT-6; HW04-I012; 2026-12-04 18:41 +07:00 | Refined FR14 pilot and FR14_pilot_review.md | PENDING HUMAN REVIEW | HW02 C-TC-009, SRS FR-14/22, sequential three-browser runs and isolated DB inspection; timing and message-locator caveats remain | None recorded yet |
+
+Current totals after I012: 12 interactions, 10 artifacts, all 10 pending human review; I002 and I007 have no artifact row.
+
+## FR14 checkpoint refinement artifact ART011
+
+| Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
+|---|---|---|---|---|---|
+| ART011 | OpenAI Codex GPT-6; HW04-I013; 2026-12-04 18:49 +07:00 | Refined FR14 pilot, review and defect draft | PENDING HUMAN REVIEW | SRS FR-14/22, HW02 C-TC-009, sequential three-browser pilot reports and pre/post isolated SQLite check | None recorded yet |
+
+Current totals after I013: 13 interactions, 11 artifacts, all 11 pending human review; I002 and I007 have no artifact row.
