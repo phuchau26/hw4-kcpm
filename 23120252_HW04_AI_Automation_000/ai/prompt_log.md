@@ -2550,3 +2550,610 @@ AI Audit đã đồng bộ **ART011**; ART009, ART010 và ART011 vẫn **PENDING
 
 - **Affected paths:** automation/tests/C-FR14.spec.ts, supporting/FR14_pilot_review.md, bugs/FR14-empty-category-draft.md, reports/html/pilot/C-FR14/, ai/AI_Audit_Report.md, ai/AI-02_AI_Audit_Report_Working.docx, ai/prompt_log.md.
 - **Human review:** PENDING HUMAN REVIEW.
+
+## Interaction HW04-I014
+
+- **Tool/model:** OpenAI Codex GPT-6
+- **Date/time:** 2026-12-04 19:03:29 +07:00, Asia/Saigon
+- **User prompt (verbatim):**
+
+# TASK: FR14 Git Checkpoint 1 & Batch 2 Implementation
+
+## 1. Context
+
+Tiếp tục HW04 từ kết quả ART011.
+
+FR14 pilot hiện có:
+
+- C-TC-005: PASS trên cả ba browsers.
+- C-TC-015: PASS trên cả ba browsers.
+- C-TC-009: FAIL do SUT cho phép tạo danh mục tên rỗng.
+
+Regression verification đã đạt. Các giới hạn về validation locator và cleanup khi mất response đã được ghi nhận.
+
+Không tiếp tục tối ưu pilot nếu không phát hiện vấn đề ảnh hưởng trực tiếp đến batch tiếp theo.
+
+## 2. Git Safety
+
+Git root:
+
+`D:\HCMUS\KCPM\HW4`
+
+Branch hiện tại: master.
+
+Project:
+
+`D:\HCMUS\KCPM\HW4\23120252_HW04_AI_Automation_000`
+
+Kiểm tra Git status, branch, existing changes và staged files trước khi thực hiện.
+
+Tạo hoặc bổ sung root .gitignore với các exclusion cần thiết cho:
+
+- eshop-sut/
+- hw04-local-runtime/
+- Database backups.
+- node_modules.
+- Browser binaries.
+- Secrets và credentials.
+- Temporary artifacts.
+
+Bảo toàn các quy tắc ignore hiện có.
+
+Không sử dụng git add . tại Git root.
+
+Không đưa source repository SUT, runtime hoặc database backup vào commit.
+
+Kiểm tra dữ liệu nhạy cảm trong tất cả files chuẩn bị stage, đặc biệt là AI logs và test data.
+
+Không loại bỏ vĩnh viễn các HTML reports và evidence cuối cùng mà đề HW04 yêu cầu công khai.
+
+## 3. Create Git Checkpoint 1
+
+Sinh viên cho phép tạo local commit cho pilot FR14 đã được kiểm tra.
+
+Sử dụng danh sách checkpoint trong supporting/FR14_pilot_review.md làm cơ sở.
+
+Chỉ stage những file thực sự thuộc checkpoint, bao gồm:
+
+- Playwright configuration.
+- Package manifests và lock file.
+- Test script C-FR14.spec.ts.
+- Reporting runner.
+- Các dependencies và helpers cần thiết.
+- Pilot JSON dataset.
+- Các tài liệu và defect evidence phù hợp, sau khi kiểm tra dữ liệu nhạy cảm.
+
+Kiểm tra staged diff trước khi commit.
+
+Commit message:
+
+test(fr14): add and refine data-driven category pilot tests
+
+Xác minh commit SHA, danh sách file trong commit và git status sau commit.
+
+Không push remote.
+
+Việc cho phép Git commit không đồng nghĩa với việc sinh viên đã approve các AI Audit artifacts. Không thay đổi human review verdict nếu chưa có xác nhận riêng.
+
+## 4. FR14 Batch 2 — Implement Four Additional Test Cases
+
+Danh sách 12 ứng viên FR14 hiện tại:
+
+C-TC-001–005, C-TC-009, C-TC-014–016, C-TC-041, C-TC-043–044.
+
+Đã triển khai:
+
+- C-TC-005.
+- C-TC-009.
+- C-TC-015.
+
+Chọn thêm bốn test cases từ các ứng viên còn lại.
+
+Ưu tiên những cases:
+
+- Có expected results rõ ràng.
+- Có fixture khả thi.
+- Có locator đã xác minh hoặc có thể xác minh trực tiếp.
+- Bao phủ các business rules chưa được kiểm thử.
+- Có khả năng tái thực thi độc lập.
+
+Không tự suy đoán nội dung test case dựa trên ID. Đọc trực tiếp test basis và SRS trước khi lựa chọn.
+
+## 5. Step-by-Step Implementation
+
+Đối với từng case:
+
+1. Đọc test case gốc và requirement tương ứng.
+2. Xác định test oracle.
+3. Xác định preconditions và test data.
+4. Xác minh UI flow và locators.
+5. Bổ sung dữ liệu vào JSON dataset.
+6. Thiết kế assertions.
+7. Triển khai automation script.
+8. Thực thi trên Chromium.
+9. Phân tích kết quả.
+10. Ghi nhận vấn đề cần sinh viên review.
+
+Giữ nguyên Test Case ID và expected results gốc.
+
+Nếu phát hiện requirement không rõ ràng hoặc chức năng chưa tồn tại trong SUT, ghi rõ discrepancy.
+
+Không tự sửa oracle để phù hợp với actual implementation.
+
+## 6. Quality Requirements
+
+Kế thừa kiến trúc pilot hiện có.
+
+- Data-driven testing bằng JSON riêng biệt.
+- Sử dụng Playwright TypeScript.
+- Ưu tiên stable locators.
+- Sử dụng auto-retrying assertions.
+- Không thêm fixed timeout tùy tiện.
+- Đảm bảo test isolation.
+- Cleanup bằng định danh an toàn.
+- Không xóa seed data.
+- Không phụ thuộc thứ tự thực thi.
+- Không che giấu SUT defects.
+- Không overengineering.
+
+Refactor code dùng chung nếu thực sự cần thiết, nhưng không làm thay đổi hành vi kiểm thử đã được xác minh của ba pilot cases.
+
+## 7. Execute Batch 2
+
+Chạy bảy FR14 test cases, gồm ba pilot và bốn cases mới.
+
+Chạy Chromium trước để phát hiện lỗi automation và kiểm tra regression.
+
+Nếu framework và fixtures hoạt động ổn định, tiếp tục chạy Firefox và WebKit theo thứ tự tuần tự.
+
+Tạo HTML reports thực tế.
+
+Xác minh:
+
+- Student ID.
+- ISO timestamp.
+- Feature ID.
+- Browser.
+- Test results.
+- Evidence khi test fail.
+- Database state trước và sau execution.
+
+Các reports này vẫn là intermediate runs, chưa phải final FR14 reports.
+
+Phân biệt:
+
+- SUT defect.
+- Automation defect.
+- Environment issue.
+- Test data issue.
+- Unresolved oracle.
+
+Không yêu cầu tất cả tests phải PASS nếu SUT thực sự có lỗi.
+
+## 8. Documentation & Human Review
+
+Cập nhật tài liệu review FR14 hiện có hoặc tạo tài liệu batch riêng nếu cần thiết.
+
+Ghi rõ:
+
+- Bốn Test Case IDs mới.
+- Lý do lựa chọn.
+- Test data.
+- Assertion mapping.
+- Fixture và cleanup.
+- Kết quả thực thi.
+- Các lỗi AI-generated code phát hiện trong quá trình review.
+- Code changes và lý do.
+- Những vấn đề cần sinh viên xác nhận.
+
+Không tự viết human review dưới danh nghĩa sinh viên.
+
+Cập nhật bug report drafts nếu phát hiện defect mới có evidence.
+
+Chưa tạo GitHub Issues.
+
+## 9. AI Logging
+
+Sử dụng AI logging skill hiện có.
+
+Ghi đầy đủ prompt, output, artifacts và thời gian thực tế.
+
+Đồng bộ Markdown và DOCX Audit.
+
+Giữ các artifact chưa được sinh viên review ở trạng thái PENDING HUMAN REVIEW.
+
+## 10. Scope
+
+- Không sửa source SUT.
+- Không reset database gốc.
+- Không thay đổi feature selection.
+- Không triển khai FR03 hoặc FR09.
+- Không triển khai năm FR14 cases còn lại.
+- Không tạo evidence giả.
+- Không push remote.
+- Không tự tạo commit thứ hai trước khi sinh viên review Batch 2.
+
+## 11. Final Report
+
+Báo cáo:
+
+1. GIT CHECKPOINT 1: STATUS và commit SHA thực tế.
+2. BATCH 2 IMPLEMENTATION: PASS / PARTIAL / FAIL.
+3. Bốn Test Case IDs mới.
+4. Tổng số FR14 cases đã triển khai.
+5. Kết quả execution theo browser.
+6. Các defects phát hiện.
+7. Cleanup verification.
+8. HTML reports.
+9. Files created or modified.
+10. AI Audit artifact IDs.
+11. Những nội dung cần sinh viên review.
+12. Proposed Git Checkpoint 2.
+
+Mục tiêu của phiên này là có một local Git commit hợp lệ và tổng cộng bảy automation test cases FR14.
+
+Thực hiện trực tiếp trên filesystem.
+
+Dừng lại sau Batch 2.
+
+- **AI output (verbatim final response):**
+
+**Git Checkpoint 1: PASS** — đã tạo local commit `9ebb5d7953d3367cd8491ae4c400f9714a31f57a`, message `test(fr14): add and refine data-driven category pilot tests`. Không push; việc commit không thay đổi trạng thái review của AI artifacts. Root .gitignore đã được tạo để loại SUT, runtime và dữ liệu cục bộ nhạy cảm.
+
+**Batch 2: PASS theo phạm vi bốn script mới, chờ human review.** Đã thêm C-TC-001, C-TC-003, C-TC-014 và C-TC-044; tổng cộng có **7 FR14 cases**. Trên mỗi browser, kết quả thực tế là **5 PASS / 2 FAIL**:
+
+| Case | Chromium | Firefox | WebKit |
+|---|---|---|---|
+| C-TC-001, 003, 005, 014, 015 | PASS | PASS | PASS |
+| C-TC-009, 044 | FAIL | FAIL | FAIL |
+
+C-TC-009 tiếp tục phát hiện category tên rỗng được tạo. C-TC-044 phát hiện h1 là “EShop Admin” thay vì mô tả danh mục; đây là draft cần review. Trong quá trình tự review, mình đã sửa assertion 044 từ so khớp nguyên văn sang tìm nội dung liên quan danh mục vì HW02 không yêu cầu đúng một câu cố định. Cách nhận diện bằng từ khóa vẫn là heuristic cần sinh viên đánh giá.
+
+Các report trung gian có metadata hiển thị và evidence lỗi: [Chromium](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/reports/html/pilot/C-FR14/chromium/2026-12-04T12-01-26-897Z-luTQvt/index.html), [Firefox](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/reports/html/pilot/C-FR14/firefox/2026-12-04T12-01-45-017Z-1YRdnP/index.html), [WebKit](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/reports/html/pilot/C-FR14/webkit/2026-12-04T12-02-06-496Z-lVptAh/index.html). SQLite runtime trước và sau chuỗi chạy đều có ba category gốc; integrity check đạt.
+
+Đã cập nhật [script](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/automation/tests/C-FR14.spec.ts), [dataset](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/test-data/C-FR14_pilot.json), [tài liệu review](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/supporting/FR14_pilot_review.md) và [heading defect draft](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/bugs/FR14-heading-draft.md). C-TC-003 đọc SQLite runtime ở chế độ read-only; C-TC-014 dùng UUID và cleanup theo ID. Không sửa SUT hay reset database gốc.
+
+AI Audit đã đồng bộ **ART012 — PENDING HUMAN REVIEW**. Bạn cần review oracle heading, adaptation UUID, fixture SQLite và các failure traces. Đề xuất Checkpoint 2 sau review: `test(fr14): add category listing and heading coverage`. Chưa stage hoặc tạo commit thứ hai.
+
+- **Affected paths:** HW4/.gitignore; automation/tests/C-FR14.spec.ts; test-data/C-FR14_pilot.json; supporting/FR14_pilot_review.md; bugs/FR14-heading-draft.md; reports/html/pilot/C-FR14/; ai/AI_Audit_Report.md; ai/AI-02_AI_Audit_Report_Working.docx; ai/prompt_log.md.
+- **Human review:** PENDING HUMAN REVIEW.
+
+## Interaction HW04-I015
+
+- **Tool/model:** OpenAI Codex GPT-6
+- **Date/time:** 2026-12-04 19:11:17 +07:00, Asia/Saigon
+- **User prompt (verbatim):**
+
+# TASK: FR14 Batch 2 Review & Git Checkpoint 2 Preparation
+
+## 1. Context
+
+Tiếp tục HW04 – Automation Testing từ ART012.
+
+Git checkpoint gần nhất:
+
+- Commit: `9ebb5d7953d3367cd8491ae4c400f9714a31f57a`
+- Message: `test(fr14): add and refine data-driven category pilot tests`
+
+FR14 hiện có 7 automation test cases:
+
+| Test Case | Chromium | Firefox | WebKit |
+|---|---|---|---|
+| C-TC-001 | PASS | PASS | PASS |
+| C-TC-003 | PASS | PASS | PASS |
+| C-TC-005 | PASS | PASS | PASS |
+| C-TC-009 | FAIL | FAIL | FAIL |
+| C-TC-014 | PASS | PASS | PASS |
+| C-TC-015 | PASS | PASS | PASS |
+| C-TC-044 | FAIL | FAIL | FAIL |
+
+Không thực hiện lại setup, SUT exploration, context recovery hoặc pilot refinement đã hoàn thành.
+
+## 2. Review Batch 2
+
+Đọc trực tiếp:
+
+- `automation/tests/C-FR14.spec.ts`
+- `test-data/C-FR14_pilot.json`
+- `supporting/HW02_C_test_basis.md`
+- `supporting/FR14_pilot_review.md`
+- `supporting/automation_design.md`
+- SRS liên quan đến FR14.
+- HTML reports và failure evidence của Batch 2.
+- Các bug report drafts liên quan.
+
+Tập trung review bốn test cases mới:
+
+- C-TC-001.
+- C-TC-003.
+- C-TC-014.
+- C-TC-044.
+
+Kiểm tra test oracle, traceability, locator stability, assertion completeness, test data, fixtures, isolation và cleanup.
+
+Mọi nhận xét quan trọng phải dựa trên code hoặc tài liệu thực tế.
+
+## 3. Investigate C-TC-044 — Heading Oracle
+
+Đây là vấn đề cần ưu tiên.
+
+Actual h1 hiện tại là "EShop Admin". Assertion đang sử dụng từ khóa liên quan đến danh mục.
+
+Hãy:
+
+- Đọc nguyên văn test case C-TC-044 trong HW02.
+- Đối chiếu với SRS và các yêu cầu UI liên quan.
+- Xác định chính xác test objective.
+- Xác định yêu cầu áp dụng cho h1, page heading, section heading hay accessible heading.
+- Kiểm tra toàn bộ heading hierarchy trong DOM thực tế.
+- Xác định liệu một heading khác trên trang có thể đáp ứng yêu cầu hay không.
+- Đánh giá heuristic hiện tại có thể gây false positive hoặc false negative không.
+
+Nếu assertion có căn cứ, giữ lại hoặc cải thiện theo requirement.
+
+Nếu assertion đang áp đặt một yêu cầu không tồn tại trong SRS hoặc HW02, sửa assertion và giải thích lý do.
+
+Nếu oracle không đủ rõ ràng, đánh dấu UNRESOLVED ORACLE và báo cáo để sinh viên quyết định.
+
+Không khẳng định đây là SUT defect chỉ vì h1 có nội dung "EShop Admin".
+
+Cập nhật `bugs/FR14-heading-draft.md` theo mức độ bằng chứng thực tế.
+
+Không sửa expected result chỉ để test PASS.
+
+## 4. Review C-TC-003 — SQLite Verification
+
+Kiểm tra việc đọc SQLite ở chế độ read-only.
+
+Xác minh:
+
+- Database được đọc đúng là database thuộc isolated runtime.
+- Không truy cập hoặc thay đổi database gốc.
+- Dữ liệu UI được so sánh với đúng dữ liệu lưu trữ.
+- Database connection được đóng đúng cách.
+- Không có race condition ảnh hưởng đến kết quả.
+- Test vẫn thực hiện hành vi kiểm thử chính qua web frontend.
+- Database verification không thay thế UI assertion bắt buộc.
+
+Giải thích vì sao cần database verification và liệu phương pháp này có phù hợp với test objective gốc hay không.
+
+Không thay thế database verification bằng phương pháp khác nếu không có lý do kỹ thuật.
+
+## 5. Review C-TC-014 — UUID Adaptation
+
+Đọc test input và test objective gốc.
+
+Kiểm tra việc sử dụng UUID:
+
+- Có bảo toàn test objective không.
+- Có thay đổi equivalence partition hoặc boundary value đang được kiểm thử không.
+- Có làm thay đổi độ dài hoặc character constraints của input không.
+- Có làm mất ý nghĩa của test data gốc không.
+- Có thực sự cần thiết để tránh collision không.
+
+Nếu UUID adaptation hợp lệ, ghi rõ rationale.
+
+Nếu không hợp lệ, đề xuất hoặc thực hiện phương án tạo dữ liệu unique nhưng vẫn bảo toàn test objective.
+
+Xác minh cleanup chỉ xóa record thuộc test hiện tại.
+
+## 6. Review C-TC-001
+
+Kiểm tra:
+
+- Preconditions.
+- Admin authentication.
+- Navigation.
+- Locator.
+- Expected results.
+- Assertion coverage.
+- Test independence.
+
+Đảm bảo case này không chỉ kiểm tra rằng trang đã mở mà còn xác minh đầy đủ mục tiêu của test case gốc.
+
+## 7. Preserve Existing Pilot Cases
+
+Đảm bảo các chỉnh sửa không làm thay đổi hành vi đúng của:
+
+- C-TC-005.
+- C-TC-009.
+- C-TC-015.
+
+C-TC-009 đã có bằng chứng SUT cho phép tạo category tên rỗng.
+
+Không:
+
+- Sửa source SUT.
+- Xóa assertion hợp lệ.
+- Đánh dấu expected failure để làm đẹp thống kê.
+- Tiếp tục tối ưu các giới hạn đã được ghi nhận nếu chúng không ảnh hưởng đến Batch 2.
+
+## 8. Apply Necessary Refinements
+
+Chỉ chỉnh sửa code khi có căn cứ rõ ràng từ quá trình review.
+
+Đối với mỗi thay đổi, ghi nhận:
+
+- Original AI-generated implementation.
+- Vấn đề phát hiện.
+- Requirement hoặc bằng chứng liên quan.
+- Code trước và sau.
+- Lý do chỉnh sửa.
+- Ảnh hưởng đến test behavior.
+
+Phân biệt AI self-review với Human Review.
+
+Không viết nhận xét dưới danh nghĩa sinh viên.
+
+## 9. Regression Execution
+
+Nếu có thay đổi ảnh hưởng đến test behavior, chạy lại toàn bộ 7 FR14 test cases trên:
+
+1. Chromium.
+2. Firefox.
+3. WebKit.
+
+Chạy tuần tự để tránh xung đột shared SQLite database.
+
+Kiểm tra:
+
+- Kết quả thực thi từng case.
+- Screenshot và trace khi lỗi.
+- HTML report metadata.
+- Student ID và ISO timestamp.
+- Database state trước và sau execution.
+- Cleanup verification.
+
+Không ghi đè reports trước đó.
+
+Nếu không có thay đổi ảnh hưởng đến test behavior, có thể sử dụng execution evidence hiện có và giải thích lý do không cần chạy lại.
+
+Không yêu cầu tất cả test cases phải PASS nếu SUT có defect thực tế.
+
+## 10. Prepare Git Checkpoint 2
+
+Kiểm tra Git repository tại:
+
+`D:\HCMUS\KCPM\HW4`
+
+Branch hiện tại: master.
+
+Xác minh:
+
+- Commit trước đó tồn tại.
+- Working tree status.
+- Staged và unstaged changes.
+- Untracked files.
+- Root .gitignore.
+- Những file thay đổi thực sự thuộc Batch 2.
+
+Chuẩn bị danh sách chính xác các file cần stage.
+
+Không sử dụng `git add .`.
+
+Không đưa vào checkpoint:
+
+- Source repository SUT.
+- Isolated runtime.
+- Database backups.
+- node_modules.
+- Browser binaries.
+- Secrets hoặc credentials.
+- Temporary artifacts.
+
+Kiểm tra dữ liệu nhạy cảm trong AI logs, datasets và evidence trước khi đề xuất stage.
+
+Proposed commit message:
+
+`test(fr14): add category listing and heading coverage`
+
+Có thể điều chỉnh commit message nếu kết quả review làm thay đổi phạm vi thực tế.
+
+Không stage, commit hoặc push trong phiên này.
+
+## 11. Prepare FR14 Batch 3
+
+Năm test cases ứng viên còn lại:
+
+- C-TC-002.
+- C-TC-004.
+- C-TC-016.
+- C-TC-041.
+- C-TC-043.
+
+Chỉ đọc và xác định sơ bộ:
+
+- Test objective.
+- Dependencies.
+- Fixture requirements.
+- Khả năng triển khai.
+- Những blocker có thể gặp.
+
+Không viết năm automation scripts này trong phiên hiện tại.
+
+Nếu một case không khả thi, đề xuất reserve case từ 48 test cases FR14 đã kế thừa, kèm lý do và requirement reference.
+
+## 12. Documentation & AI Logging
+
+Cập nhật:
+
+- `supporting/FR14_pilot_review.md` hoặc tài liệu review tương đương hiện có.
+- JSON dataset nếu có điều chỉnh cần thiết.
+- Bug report drafts nếu kết luận thay đổi.
+- AI prompt log.
+- AI Audit Markdown và DOCX.
+
+Sử dụng bộ logging skill hiện có.
+
+Ghi đầy đủ prompt và output nguyên văn.
+
+Giữ ART012 và artifact mới ở trạng thái PENDING HUMAN REVIEW cho đến khi sinh viên thực sự review.
+
+Không tự approve các artifacts trước đó.
+
+## 13. Scope
+
+Không:
+
+- Thực hiện lại toàn bộ Phase 2 hoặc Phase 3.
+- Sửa source code SUT.
+- Reset database gốc.
+- Thay đổi SUT commit.
+- Triển khai thêm năm FR14 cases.
+- Triển khai FR03 hoặc FR09.
+- Tạo GitHub Issues.
+- Tạo execution evidence giả.
+- Stage, commit hoặc push.
+- Tự động chuyển sang Batch 3.
+
+## 14. Final Report
+
+Báo cáo ngắn gọn nhưng đầy đủ:
+
+1. BATCH 2 REVIEW: PASS / PARTIAL / FAIL.
+2. Kết luận oracle của C-TC-044, kèm căn cứ.
+3. Kết quả review SQLite verification của C-TC-003.
+4. Kết quả review UUID adaptation của C-TC-014.
+5. Kết quả review C-TC-001.
+6. Các vấn đề phát hiện và code changes.
+7. Regression results nếu có chạy lại.
+8. Database cleanup verification.
+9. Trạng thái hai bug report drafts hiện có.
+10. Git Checkpoint 2 readiness.
+11. Danh sách file và lệnh stage đề xuất.
+12. Feasibility sơ bộ của năm cases Batch 3.
+13. AI Audit artifact IDs.
+14. Những điểm thực sự cần sinh viên xác nhận.
+
+Không coi việc SUT có defect là blocker của automation implementation.
+
+Không kéo dài review để xử lý các hạn chế nhỏ không ảnh hưởng đến tính đúng đắn của test.
+
+Thực hiện trực tiếp trên filesystem và SUT runtime hiện có.
+
+Dừng lại sau khi hoàn thành Batch 2 Review và chuẩn bị Git Checkpoint 2.
+
+- **AI output (verbatim final response):**
+
+**BATCH 2 REVIEW: PARTIAL — chờ sinh viên xác nhận cách hiểu C-TC-044 và review checkpoint.** Không có thay đổi hành vi test, nên mình giữ evidence regression hiện có: mỗi browser 5 PASS, 2 FAIL; không chạy lại suite.
+
+C-TC-044 có căn cứ kiểm tra **h1**, không chỉ accessible heading bất kỳ: HW02 yêu cầu một h1 mô tả trang category; SRS FR-21 yêu cầu h1 mô tả nội dung trang. DOM thực tế có h1 “EShop Admin” và h2 “Quản lý Danh mục”. H2 mô tả section nhưng không phải h1; việc coi tab category là một “trang” riêng trong SPA vẫn cần làm rõ. Assertion từ khóa có thể sai với tiêu đề hợp lệ khác hoặc tiêu đề gây hiểu nhầm. Mình đã cập nhật [heading draft](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/bugs/FR14-heading-draft.md) thành discrepancy tiềm năng, chưa xác nhận defect.
+
+C-TC-003 đọc SQLite runtime **read-only** và đóng kết nối trong finally; UI vẫn là đối tượng được assert. Snapshot DB và API hiện có cùng ba dòng, nhưng điều đó không chứng minh tuyệt đối backend đang dùng đúng file nếu có cấu hình hoặc liên kết đường dẫn khác; snapshot và UI cũng không atomic khi có writer ngoài. C-TC-014 thêm UUID giữ nhóm ký tự đặc biệt nhưng thay đổi tên và độ dài gốc; đây là adaptation cần review. C-TC-001 kiểm tra từng ID/name và số dòng, nhưng dùng API hiện tại làm fixture nên không độc lập hoàn toàn.
+
+Không sửa ba pilot cases hoặc source SUT. [Empty-category draft](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/bugs/FR14-empty-category-draft.md) giữ trạng thái chờ review. Trạng thái SQLite lúc kiểm tra: ba dòng, integrity ok; không có mutation hoặc cleanup mới trong phiên này.
+
+Batch 3 sơ bộ: C-TC-002 cần fixture danh mục/sản phẩm rỗng và phục hồi an toàn; C-TC-004/016 cần payload markup cô lập và cleanup theo ID; C-TC-041 cần user/session độc lập; C-TC-043 cần xác định locator lỗi và cleanup khi SUT nhận dữ liệu rỗng. Cả năm đều có điều kiện, chưa cần thay bằng reserve case.
+
+**Checkpoint 2: chuẩn bị xong để review, chưa stage.** HEAD vẫn là `9ebb5d7953d3367cd8491ae4c400f9714a31f57a`; các thay đổi cũ ngoài Batch 2 được giữ riêng. Từ thư mục project, lệnh dự kiến sau khi bạn cho phép:
+
+```powershell
+git add -- automation/tests/C-FR14.spec.ts test-data/C-FR14_pilot.json supporting/FR14_pilot_review.md bugs/FR14-heading-draft.md ai/AI_Audit_Report.md ai/AI-02_AI_Audit_Report_Working.docx ai/prompt_log.md
+```
+
+Commit đề xuất: `test(fr14): add category listing and heading coverage`. Rà soát mẫu secrets trên file text và DOCX không phát hiện mẫu đã kiểm tra, nhưng không thay thế review. **Trace Chromium chứa dữ liệu liên quan xác thực; không công khai nguyên trạng trước khi rà soát và che thông tin nhạy cảm.** Report/evidence cuối vẫn cần được bảo toàn theo yêu cầu nộp bài.
+
+Chi tiết căn cứ, giới hạn và diff summary ở [FR14_pilot_review.md](D:/HCMUS/KCPM/HW4/23120252_HW04_AI_Automation_000/supporting/FR14_pilot_review.md). AI Audit đã đồng bộ **ART013**, còn ART012 và ART013 đều **PENDING HUMAN REVIEW**. Chưa stage, commit, push hoặc tạo GitHub Issue.
+
+- **Affected paths:** supporting/FR14_pilot_review.md, bugs/FR14-heading-draft.md, ai/AI_Audit_Report.md, ai/AI-02_AI_Audit_Report_Working.docx, ai/prompt_log.md.
+- **Human review:** PENDING HUMAN REVIEW.

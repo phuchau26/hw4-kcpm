@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 type Category = { id: number; name: string | null };
-const data = JSON.parse(readFileSync(path.resolve('test-data/C-FR14_pilot.json'), 'utf8')) as Record<string, { namePrefix?: string; name?: string }>;
+const data = JSON.parse(readFileSync(path.resolve('test-data/C-FR14_pilot.json'), 'utf8')) as Record<string, { namePrefix?: string; name?: string; headingPattern?: string; fixture?: string }>;
 const api = 'http://localhost:3000/api/categories';
 
 async function login(page: Page) {
@@ -50,7 +50,7 @@ async function assertSafeCleanup(page: Page, before: Category[], created: number
   expect(after, 'Cleanup should restore the pre-test category snapshot').toEqual(before);
 }
 
-for (const id of ['C-TC-005', 'C-TC-015']) {
+for (const id of ['C-TC-005', 'C-TC-015', 'C-TC-014']) {
   test(`${id} - category persists with exact name`, async ({ page }) => {
     await login(page);
     const before = await snapshot(page);
@@ -115,4 +115,41 @@ test('C-TC-009 - empty category is rejected in the page', async ({ page }) => {
   } finally {
     await assertSafeCleanup(page, before, created, postSent && !responseReceived);
   }
+});
+
+test('C-TC-001 - category listing matches current fixture', async ({ page }) => {
+  await login(page);
+  const fixture = await snapshot(page);
+  expect(fixture.length, 'Case requires a non-empty category fixture').toBeGreaterThan(0);
+  for (const item of fixture) {
+    const row = page.getByRole('row').filter({ has: page.getByRole('cell', { name: `#${item.id}`, exact: true }) });
+    await expect(row).toHaveCount(1);
+    await expect(row.getByRole('cell', { name: item.name ?? '', exact: true })).toBeVisible();
+  }
+  await expect(page.locator('tbody tr')).toHaveCount(fixture.length);
+});
+
+test('C-TC-003 - category listing matches SQLite snapshot', async ({ page }) => {
+  await login(page);
+  const dbPath = process.env.HW04_ISOLATED_SQLITE;
+  const allowedPath = path.resolve('..', 'hw04-local-runtime', 'eshop-sut', 'backend', 'database.sqlite');
+  if (!dbPath || path.resolve(dbPath).toLowerCase() !== allowedPath.toLowerCase())
+    throw new Error('HW04_ISOLATED_SQLITE must identify the known isolated runtime database.');
+  const { DatabaseSync } = await import('node:sqlite');
+  const db = new DatabaseSync(dbPath, { readOnly: true });
+  let fixture: Category[];
+  try { fixture = db.prepare('SELECT id, name FROM categories ORDER BY id').all() as Category[]; }
+  finally { db.close(); }
+  for (const item of fixture) {
+    const row = page.getByRole('row').filter({ has: page.getByRole('cell', { name: `#${item.id}`, exact: true }) });
+    await expect(row).toHaveCount(1);
+    await expect(row.getByRole('cell', { name: item.name ?? '', exact: true })).toBeVisible();
+  }
+  await expect(page.locator('tbody tr')).toHaveCount(fixture.length);
+});
+
+test('C-TC-044 - category page has a descriptive h1', async ({ page }) => {
+  await login(page);
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('h1')).toHaveText(new RegExp(data['C-TC-044'].headingPattern!, 'i'));
 });

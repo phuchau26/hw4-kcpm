@@ -112,3 +112,19 @@ Current totals after I012: 12 interactions, 10 artifacts, all 10 pending human r
 | ART011 | OpenAI Codex GPT-6; HW04-I013; 2026-12-04 18:49 +07:00 | Refined FR14 pilot, review and defect draft | PENDING HUMAN REVIEW | SRS FR-14/22, HW02 C-TC-009, sequential three-browser pilot reports and pre/post isolated SQLite check | None recorded yet |
 
 Current totals after I013: 13 interactions, 11 artifacts, all 11 pending human review; I002 and I007 have no artifact row.
+
+## FR14 batch 2 artifact ART012
+
+| Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
+|---|---|---|---|---|---|
+| ART012 | OpenAI Codex GPT-6; HW04-I014; 2026-12-04 19:02 +07:00 | FR14 four new tests, data, review and heading draft | PENDING HUMAN REVIEW | HW02 C-TC-001/003/014/044 and sequential seven-case runs; SQLite snapshot and UI-heading heuristic require review | None recorded yet |
+
+Current totals after I014: 14 interactions, 12 artifacts, all 12 pending human review; I002 and I007 have no artifact row.
+
+## FR14 batch 2 review artifact ART013
+
+| Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
+|---|---|---|---|---|---|
+| ART013 | OpenAI Codex GPT-6; HW04-I015; 2026-12-04 19:11 +07:00 | FR14_pilot_review.md and FR14-heading-draft.md | PENDING HUMAN REVIEW | HW02 C-R18, SRS FR-21, runtime DOM inspection, existing browser results and read-only SQLite comparison | None recorded yet |
+
+Current totals after I015: 15 interactions, 13 artifacts, all 13 pending human review; I002 and I007 have no artifact row.

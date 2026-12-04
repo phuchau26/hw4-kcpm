@@ -1,5 +1,9 @@
 {
   "C-TC-005": { "namePrefix": "Thiết bị đeo C-FR14" },
   "C-TC-009": { "name": "" },
-  "C-TC-015": { "namePrefix": "Điện thoại_日本語_🙂" }
+  "C-TC-015": { "namePrefix": "Điện thoại_日本語_🙂" },
+  "C-TC-014": { "namePrefix": "Phụ kiện & Cáp (USB-C)" },
+  "C-TC-001": { "fixture": "current isolated categories" },
+  "C-TC-003": { "fixture": "read-only isolated SQLite categories" },
+  "C-TC-044": { "headingPattern": "danh mục" }
 }

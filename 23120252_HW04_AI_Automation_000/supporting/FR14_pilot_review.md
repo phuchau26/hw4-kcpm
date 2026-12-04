@@ -93,3 +93,62 @@ git add -- package.json package-lock.json tsconfig.json playwright.config.ts aut
 No files staged and no commit/push performed. Proposed message: `test(fr14): add and refine data-driven category pilot tests`.
 
 Student should explain semantic-error locator limitations, why the UI assertion reloads and waits for IDs, how a lost response is reported without guessing ownership, what a no-POST HW02 oracle adds to FR-14, and how to preserve final reports while excluding sensitive runtime data. ART009, ART010 and ART011 await review.
+
+## Batch 2 — pending human review
+
+Checkpoint 1 was locally committed as `9ebb5d7953d3367cd8491ae4c400f9714a31f57a`; commit permission is not an artifact verdict. Four new original IDs, chosen from HW02 basis lines 919, 921, 932 and 962:
+
+| Case | Design and evidence |
+|---|---|
+| C-TC-001 / C-R11–12 | Log in admin, open category tab, compare each row ID/name and count to current isolated API fixture. Non-empty fixture required. UI locators were exercised; API fixture is not independent persistence verification. |
+| C-TC-003 / C-R11–12 | Same UI check against a read-only direct SQLite snapshot, with explicit `HW04_ISOLATED_SQLITE` constrained to the known runtime path. No mutation; test depends on Node's built-in `node:sqlite` availability (Node 24). |
+| C-TC-014 / C-R06/08/09 | Fill JSON-sourced `Phụ kiện & Cáp (USB-C)` plus UUID, submit via UI; assert exact round-trip, one new row, retained old records and post-reload visibility. Response-ID cleanup and before/after snapshot reused from pilot. UUID is an adaptation preserving the intended character class, not the exact original name. |
+| C-TC-044 / C-R18 | Open category tab, assert exactly one h1 and that its text contains `danh mục` case-insensitively. The keyword is a practical heuristic for 'describes category', not an exhaustive semantic oracle; human review is needed. |
+
+Data resides in `test-data/C-FR14_pilot.json`; admin credentials are supplied via environment, never included in data. C-TC-003 uses a fresh SQLite read-only connection. Tests use independent browser contexts, one worker and sequential browser execution. C-TC-014's unique created ID is cleaned by the existing response-ID routine. The four cases were each run on Chromium: 001, 003, 014 passed; 044 failed. An initial AI-generated 044 assertion required an exact full heading, although HW02 specifies descriptive content rather than exact wording; it was changed to the documented category-term heuristic and all seven cases were rerun. C-TC-009's existing semantic error locator and response-loss cleanup limitations remain unchanged.
+
+Final intermediate rerun: each of Chromium, Firefox and WebKit had **5 passed / 2 failed**. Pass: C-TC-001, 003, 005, 014, 015. Fail: C-TC-009 (empty category accepted) and C-TC-044 (h1 is `EShop Admin`, category heading is h2). The latter is a defect draft `bugs/FR14-heading-draft.md`; neither draft is a student-confirmed bug. C-TC-009's message-region detection remains heuristic and is not proof of every possible error presentation. Direct SQLite snapshots before and after the series were the same three original category IDs/names, integrity `ok`; individual cleanup checks also ran.
+
+- Chromium: `reports/html/pilot/C-FR14/chromium/2026-12-04T12-01-26-897Z-luTQvt/index.html`.
+- Firefox: `reports/html/pilot/C-FR14/firefox/2026-12-04T12-01-45-017Z-1YRdnP/index.html`.
+- WebKit: `reports/html/pilot/C-FR14/webkit/2026-12-04T12-02-06-496Z-lVptAh/index.html`.
+
+Each report banner was inspected visible with student ID, ISO run timestamp, feature and browser; each contains real results and failure attachments. These runs remain intermediate, not final nine runs. Review the SQLite path guard, fixture/oracle fidelity, use of a category keyword to approximate descriptive heading, UUID adaptation, failure traces, and cleanup on lost response. Proposed next checkpoint after student review: `test(fr14): add category listing and heading coverage`. No second commit made.
+
+## Batch 2 AI self-review — 2026-12-04, pending human review
+
+No test behavior or data was changed in this review; the prior seven-case reports remain applicable. The real Chromium DOM on the category tab contains exactly `h1: EShop Admin` and `h2: Quản lý Danh mục`, no other h1–h6 or `[role=heading]`. The previous screenshot shows both headings and category table. SRS FR-21 states one h1 describing each page; HW02 C-R18/C-TC-044 specifically says one h1 describing the category page. The h2 is a descriptive section heading, but not an h1; the SPA shell-vs-tab definition of page is unclear. The `headingPattern` keyword is not an authoritative semantic test: it could reject an appropriate synonym or accept unrelated text containing the keyword. Keep the current experimental assertion and failed results visible, but mark SRS interpretation and defect verdict unresolved until student/course review; see revised `bugs/FR14-heading-draft.md`.
+
+`C-TC-001`: `login()` creates an isolated browser context through Playwright, logs in and navigates; then API snapshot provides current non-empty fixture. Each expected row is located by ID, name is checked and total row count compared. It tests more than page opening but API-as-oracle can share errors with UI and is not a predefined independent fixture; concurrent mutation between snapshot and rendering can yield an unreliable outcome. One worker does not stop external writers.
+
+`C-TC-003`: `DatabaseSync(dbPath, {readOnly:true})` selects id/name and closes in `finally`; UI still asserts every row and count. Direct SQLite is appropriate for the original database-snapshot oracle, independent of API rendering. Path is checked against the expected isolated runtime path; this is a lexical guard, not a proof against junctions/symlinks nor proof of the running server's actual working directory. Read-only inspection in this review found SQLite and live API each had 3 matching rows, integrity `ok`; matching contents support but do not prove server/DB identity. The DB snapshot and subsequent UI rendering are not atomic if another actor writes. No original DB was opened by the test code; no cleanup required for these read-only tests.
+
+`C-TC-014`: original input is exactly `Phụ kiện & Cáp (USB-C)`, expected non-empty accept and exact round-trip. UUID suffix preserves the special-character/non-empty objective but increases length and changes the exact input; HW02 C-GAP-R04 has no defined category length limit, so UUID is not a boundary-preserving substitute if an unknown length rule matters. Names need not be unique according to SRS; UUID reduces collisions for cleanup, rather than satisfying a stated uniqueness rule. Cleanup uses only the POST response ID checked against the before snapshot; response loss requires manual isolated-environment inspection. The current case is an adaptation rather than a literal reproduction; student should decide whether a second exact-name fixture is warranted later.
+
+The original pilot C-TC-005/009/015 was not modified. Seven-case existing regression, report metadata and cleanup evidence from Batch 2 remain as recorded above; this review did not rerun a test suite because no test behavior changed. Error screenshot and trace artifacts exist for both failures; no new execution result is claimed.
+
+### Batch 3 feasibility only
+
+| ID | Objective and dependency | Preliminary feasibility / blocker |
+|---|---|---|
+| C-TC-002 | Empty list and friendly empty state; category/product empty fixture | Conditional: safely isolate and restore both tables without touching seed/original DB; do not reset shared runtime casually. |
+| C-TC-004 | Safely render seeded markup as text without executing it | Conditional: unique inert payload, isolated fixture by API/DB, UI DOM assertion and response-ID cleanup. |
+| C-TC-016 | Create markup via UI and verify safe render plus single mutation | Conditional: controlled payload and exact response-ID cleanup; ensure no unsafe script execution outside local sandbox. |
+| C-TC-041 | Ordinary user cannot enter admin UI | Conditional: isolated user credentials/session, verify denial and no admin subsystem; avoid lockout and token leakage. |
+| C-TC-043 | Required marker and inline error placement | Conditional: original no-POST/empty-name behavior and cleanup; no established error locator and SRS does not prescribe exact text. |
+
+No reserve case selected: none of the five has been shown impossible; each requires the stated fixture or locator investigation. No Batch 3 scripts were written.
+
+### Checkpoint 2 preparation
+
+Git root `HW4`, branch `master`, HEAD `9ebb5d7953d3367cd8491ae4c400f9714a31f57a`; index was empty at inspection. Existing unrelated changes in `ai/template_mapping.md`, logging skill files and several untracked context/probe files predate this review and are excluded. Root `.gitignore` covers the sibling SUT/runtime and local databases; project ignore also excludes reports and screenshots, so final evidence must be deliberately selected and reviewed before publication. Pattern scan of proposed text files found no known seed passwords, JWT/API-key patterns or private-key headers; that scan is not an exhaustive privacy review. DOCX and trace/video may still include sensitive metadata and need inspection before publication.
+
+From the project directory, **after separate student authorization**, proposed explicit paths:
+
+```powershell
+git add -- automation/tests/C-FR14.spec.ts test-data/C-FR14_pilot.json supporting/FR14_pilot_review.md bugs/FR14-heading-draft.md ai/AI_Audit_Report.md ai/AI-02_AI_Audit_Report_Working.docx ai/prompt_log.md
+```
+
+Inspect the full staged diff, including existing audit/log history, and review the DOCX before committing. Proposed message: `test(fr14): add category listing and heading coverage`. This review did not stage, commit or push. ART012 and ART013 remain pending student review.
+
+Privacy check update: the working AI-02 DOCX contained no matches for a limited set of known credential/key patterns, which is not exhaustive. The Chromium C-TC-044 trace network data **does contain authentication-related patterns**; do not publish that trace unchanged. Review/redact sensitive fields and select an evidence-preservation method that still meets the assignment. No trace was staged.
