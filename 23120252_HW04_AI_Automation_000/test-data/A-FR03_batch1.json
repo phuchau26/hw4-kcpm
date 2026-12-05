@@ -1,0 +1,9 @@
+[
+  {"id":"A-TC-001","requirement":"FR-03; A-R01","scenario":"otp","expectedOtpLength":6},
+  {"id":"A-TC-002","requirement":"A-R02; A-R12","scenario":"empty","emailInput":""},
+  {"id":"A-TC-003","requirement":"A-R02; A-R11","scenario":"malformed","emailInput":"test-at-eshop"},
+  {"id":"A-TC-004","requirement":"A-R02; A-R12","scenario":"unregistered"},
+  {"id":"A-TC-034","requirement":"FR-03; A-R03","scenario":"step_navigation"},
+  {"id":"A-TC-035","requirement":"FR-03; A-R10; A-R11","scenario":"required_fields"},
+  {"id":"A-TC-036","requirement":"A-R12","scenario":"error_placement"}
+]

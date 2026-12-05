@@ -1,0 +1,3 @@
+# Draft: reset form lacks password confirmation field
+
+PENDING HUMAN REVIEW. Suggested severity medium; priority high. FR-03 and HW02 A-TC-035 require new-password and confirmation inputs. In the isolated runtime, request an OTP for an isolated temporary user and inspect step 2. Expected two password inputs and matching validation; observed one password input and no confirmation input. The OTP value is withheld from evidence. See A-TC-035 HTML reports listed in the review. This verifies the missing UI control, not acceptance of an incorrectly confirmed password or successful reset.

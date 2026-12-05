@@ -1,0 +1,3 @@
+# Draft: forgot-password email input lacks HTML email validation
+
+PENDING HUMAN REVIEW. Suggested severity low; priority medium. HW02 A-TC-003/A-TC-035 and A-R11 require an email input with native format validation. In the isolated runtime, open login → forgot password, enter the malformed HW02 input and submit. Expected HTML email validity rejection without proceeding. Observed input type `text` and no native email validation; the app stays at step 1 after a server error. See actual A-TC-003/035 HTML reports in the review. Do not infer that malformed accounts can be registered from this observation.

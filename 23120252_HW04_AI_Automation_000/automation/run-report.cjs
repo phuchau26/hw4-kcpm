@@ -6,7 +6,7 @@ const [feature, browser, mode = 'pilot', profile = 'local'] = process.argv.slice
 if (!['A-FR03', 'B-FR09', 'C-FR14'].includes(feature) || !['chromium', 'firefox', 'webkit'].includes(browser) || !['pilot', 'probe', 'full'].includes(mode) || !['local', 'public'].includes(profile)) {
   console.error('Usage: node automation/run-report.cjs <A-FR03|B-FR09|C-FR14> <chromium|firefox|webkit> [pilot|probe|full] [local|public]'); process.exit(2);
 }
-if (mode !== 'probe' && !['B-FR09', 'C-FR14'].includes(feature)) { console.error('No suite exists for this feature.'); process.exit(2); }
+if (mode !== 'probe' && !['A-FR03', 'B-FR09', 'C-FR14'].includes(feature)) { console.error('No suite exists for this feature.'); process.exit(2); }
 const timestamp = new Date().toISOString();
 const parent = path.resolve('reports/html', profile, mode, feature, browser);
 fs.mkdirSync(parent, { recursive: true });
