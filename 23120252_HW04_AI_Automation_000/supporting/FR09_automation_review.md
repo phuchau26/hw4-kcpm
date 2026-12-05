@@ -1,5 +1,48 @@
 # FR09 Batch 1 — AI self-review, PENDING HUMAN REVIEW
 
+## Final batch extension — AI self-review
+
+Checkpoint 3 `59951c7` contains the FR14 script, JSON, Playwright configuration and defect drafts. Checkpoint 4 `4d4f3ea` contains the FR09 Batch 1 script, dataset, drafts and the shared runner (including earlier FR14 reporting infrastructure). No logs or raw reports were included. This is a chronological update; the checkpoint section below describes the earlier state at I019.
+
+The twelve cases below use the external JSON dataset; their main action and assertions operate through the web UI. ELIGIBLE is an AI technical assessment, not a passing result or student approval. Each is **PENDING HUMAN REVIEW**. For cases needing custom coupons, the test first creates an identified temporary product via API and verifies that exact ID and marker in the designated isolated SQLite DB before writing any coupon fixtures. It inserts unique coupons and, for 024 only, an identified usage row; it deletes only its own usage/coupon IDs and checks snapshots. No order or payment is made. Data is isolated to the authenticated test user; the new coupon itself is separate from seeds.
+
+| ID / source | Requirement and objective | External data / assertion | Fixture / eligibility |
+|---|---|---|---|
+| B-TC-001 / HW02 | B-R11/12/14 percent nominal | 400000 SAVE10; discount 40000, final 360000 | seed coupon, temporary product; ELIGIBLE |
+| B-TC-002 / HW02 | B-R11/13/14 fixed nominal | 600000 BIGBUY; discount 50000, final 550000 | seed coupon, temporary product; ELIGIBLE |
+| B-TC-003 / HW02 | B-R02 missing code | NOTEXIST; error, no discount, total unchanged | temporary product; ELIGIBLE |
+| B-TC-004 / HW02 | B-R02 inactive | inactive unique coupon; error, no discount | isolated coupon and product; ELIGIBLE |
+| B-TC-009 / HW02 | B-R04 expired | EXPIRED; semantic expiry error, no discount | seed coupon, product; ELIGIBLE |
+| B-TC-013 / HW02 | B-R06 below minimum | 299999 SAVE10; minimum-related error and unchanged total | seed coupon, product; ELIGIBLE |
+| B-TC-014 / HW02 | B-R05/12/14 on minimum | 300000 SAVE10; 30000 discount, 270000 final | seed coupon, product; ELIGIBLE |
+| B-TC-015 / HW02 | B-R05 above minimum | 300001 SAVE10; accepted only, rounding not asserted | seed coupon, product; ELIGIBLE for partial oracle |
+| B-TC-023 / HW02 | B-R09 remaining use | distinct CP10-equivalent coupon, 0/1 usage; accepted | isolated coupon, product; ELIGIBLE |
+| B-TC-024 / HW02 | B-R10 usage at limit | CP10-equivalent coupon, 1/1 usage; usage-related error | isolated coupon, usage row, product; ELIGIBLE |
+| B-TC-030 / HW02 | B-R12/14 1% | 400000, temporary 1% coupon; 4000 discount, 396000 final | isolated coupon, product; ELIGIBLE |
+| B-TC-031 / HW02 | B-R13/14 fixed 1 | 600000, temporary 1 VND coupon; 1 discount, 599999 final | isolated coupon, product; ELIGIBLE |
+
+All cases verify the loaded unique product identity through its detail URL and heading, cart row, quantity and actual checkout subtotal before coupon action. The cart DOM does not expose product ID directly; unique name and the opened detail ID provide the link. Add-to-cart now retries a second click only if the UI did not acknowledge the first; the SUT source ignores the first click. The final cart row and quantity must still match. Negative cases confirm no displayed discount or final coupon state; 009/013/024 additionally check semantic cause rather than exact sentence. Numeric text, visibility, value, row count and state assertions are used. The test detects backend/SQLite identity through a temporary product marker, but an operator must still ensure the backend is the intended isolated server before initiating any write.
+
+AI correction: the initial implementation used two unconditional add clicks and only generic error visibility. The revised implementation checks observed add acknowledgement and validates reason semantics for cases whose original objective names expiry, minimum, or usage. It does not impose a fixed error sentence. The initial exploratory Chromium run of the six new cases produced 5 PASS and B-TC-030 FAIL (discount 0, final 400000 vs 4000/396000), consistent with the existing percent defect. The 015 and 023 assertions intentionally verify acceptance and not the unrelated percentage arithmetic.
+
+### Full-suite execution and evidence
+
+Chromium, Firefox and WebKit each executed 12 tests sequentially: 9 PASS, 3 FAIL, 0 SKIP. B-TC-001 and B-TC-030 fail on percent discount and final total; B-TC-014 fails at the minimum boundary. All other IDs in the matrix pass. Across browsers: 36 executions, 27 PASS, 9 FAIL, 0 SKIP. The 12 are technically eligible candidates including the explicitly partial oracle of 015; student approval is pending.
+
+Actual full-run report copies, retaining the raw reports next to them:
+
+- `reports/html/public/full/B-FR09/chromium/2026-12-05T05-28-22-875Z-LOYUZz-redacted/index.html`
+- `reports/html/public/full/B-FR09/firefox/2026-12-05T05-29-05-246Z-TG6m0a-redacted/index.html`
+- `reports/html/public/full/B-FR09/webkit/2026-12-05T05-29-53-007Z-tJ4KED-redacted/index.html`
+
+`automation/redact-report.py` copies the raw report and replaces the project-root prefix only in strings in the embedded JSON archive; it does not alter raw evidence. The path occurred in failure stack messages. A structural comparison verified the decoded report data differs only by those substitutions and all external attachments are byte-identical. Each copy opened in Chromium, rendered twelve case rows, and displayed 23120252, ISO UTC timestamp, feature and corresponding browser with no observed page errors. Each has three failure screenshots and three Markdown error contexts; all nine screenshots were visually inspected as a contact sheet. Limited scanning of HTML, embedded ZIP text and Markdown found no checked seed credentials, JWT-shaped strings or tested local path patterns. This is not proof that every possible secret or cookie is absent; public release remains a student-reviewed candidate.
+
+SQLite snapshots of product, coupon, usage and order rows and integrity were captured around browser runs; per-case tests also compare product and coupon/usage/order snapshots after cleanup. Initial/final counts 5/4/0/0, no FR09 fixtures; integrity `ok`. Snapshots do not establish a full-database comparison. Browser contexts dispose of in-memory carts; no checkout order was submitted. Node's built-in SQLite module is experimental in the installed Node version. Existing logging and reports remain local and were not committed.
+
+### Checkpoint 5 preparation
+
+Proposed message `test(fr09): complete coupon automation and cross-browser coverage`. Candidate tracked changes: `automation/tests/B-FR09.spec.ts`, `test-data/B-FR09_batch1.json`, `supporting/FR09_automation_review.md`, both `bugs/FR09-*-draft.md`; untracked `automation/redact-report.py`. AI audit/log and report copies require separate privacy review; intermediate pilot reports are not final evidence. Review the staged diff only after student confirmation; no fifth commit or push in this session. FR03 has not been implemented; technically ready to begin after review of the FR09 eligibility matrix, fixture safety and report candidates.
+
 ## Basis and oracles
 
 SUT README FR-09 C1–C5 requires an active, unexpired coupon, cart total >= minimum, authenticated user and unused allowance. Its formula is percent = total × value / 100, fixed = value and final = total − discount. HW02 `HW02_B_test_basis.md` supplies original IDs and expectations. Rounding and a maximum discount are not specified, so these six fixtures use integral amounts and do not invent a cap. The HW02 aliases CP10/CF50/CEXP are instantiated with seeded SAVE10/BIGBUY/EXPIRED after checking their actual configurations. All are technically eligible candidates, subject to the limitations below and student review; PASS is not eligibility.
