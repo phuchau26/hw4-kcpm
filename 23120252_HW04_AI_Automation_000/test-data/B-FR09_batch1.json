@@ -10,5 +10,6 @@
   {"id":"B-TC-023","requirement":"B-R09","productPrice":400000,"quantity":1,"coupon":"fixture","fixture":"usage0","applicable":true,"acceptOnly":true},
   {"id":"B-TC-024","requirement":"B-R10","productPrice":400000,"quantity":1,"coupon":"fixture","fixture":"usage1","applicable":false,"discount":0,"total":400000},
   {"id":"B-TC-030","requirement":"B-R12, B-R14","productPrice":400000,"quantity":1,"coupon":"fixture","fixture":"percent1","applicable":true,"discount":4000,"total":396000},
-  {"id":"B-TC-031","requirement":"B-R13, B-R14","productPrice":600000,"quantity":1,"coupon":"fixture","fixture":"fixed1","applicable":true,"discount":1,"total":599999}
+  {"id":"B-TC-031","requirement":"B-R13, B-R14","productPrice":600000,"quantity":1,"coupon":"fixture","fixture":"fixed1","applicable":true,"discount":1,"total":599999},
+  {"id":"B-TC-036","requirement":"FR-21; FR-23; B-R17","productPrice":400000,"quantity":1,"coupon":"NOTEXIST","applicable":false,"scenario":"checkout_structure"}
 ]

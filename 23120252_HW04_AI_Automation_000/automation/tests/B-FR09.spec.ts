@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 
-type Case = { id: string; requirement: string; productPrice: number; quantity: number; coupon: string; applicable: boolean; discount?: number; total?: number; acceptOnly?: boolean; fixture?: 'inactive' | 'usage0' | 'usage1' | 'percent1' | 'fixed1' };
+type Case = { id: string; requirement: string; productPrice: number; quantity: number; coupon: string; applicable: boolean; discount?: number; total?: number; acceptOnly?: boolean; scenario?: 'checkout_structure'; fixture?: 'inactive' | 'usage0' | 'usage1' | 'percent1' | 'fixed1' };
 type Product = { id: number; name: string; price: number | string };
 const cases = JSON.parse(readFileSync(path.resolve('test-data/B-FR09_batch1.json'), 'utf8')) as Case[];
 const api = 'http://localhost:3000/api/products';
@@ -81,6 +81,13 @@ for (const c of cases) test(`${c.id} - coupon eligibility and checkout amounts`,
     await page.getByRole('button', { name: 'Tiến hành thanh toán' }).click();
     await expect(page.getByRole('heading', { name: 'Xác Nhận Đơn Hàng' })).toBeVisible();
     await expect(page.locator('input[type=number]')).toHaveValue(String(c.productPrice * c.quantity));
+    if (c.scenario === 'checkout_structure') {
+      await expect.soft(page.locator('h1'), 'FR-21 requires one descriptive checkout h1').toHaveCount(1);
+      if (await page.locator('h1').count() === 1)
+        await expect.soft(page.locator('h1')).toContainText(/thanh toán|đơn hàng/i);
+      await expect.soft(page.getByRole('navigation', { name: /breadcrumb|đường dẫn/i }), 'FR-23 requires a checkout breadcrumb').toBeVisible();
+      return;
+    }
     const section = page.getByPlaceholder('Nhập mã giảm giá...').locator('..').locator('..');
     await page.getByPlaceholder('Nhập mã giảm giá...').fill(c.fixture ? fixtureCode : c.coupon);
     await page.getByRole('button', { name: 'Áp dụng' }).click();

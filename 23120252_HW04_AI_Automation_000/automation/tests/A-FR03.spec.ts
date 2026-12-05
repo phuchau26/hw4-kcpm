@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { randomUUID, randomBytes, randomInt } from 'node:crypto';
 import path from 'node:path';
 
-type Case = { id: string; requirement: string; scenario: string; emailInput?: string; expectedOtpLength?: number };
+type Case = { id: string; requirement: string; scenario: string; emailInput?: string; expectedOtpLength?: number; passwordKind?: string };
 const cases = JSON.parse(readFileSync(path.resolve('test-data/A-FR03_batch1.json'), 'utf8')) as Case[];
 const base = 'http://127.0.0.1:5173';
 // Failure artifacts must not capture an OTP, password, cookie or session token.
@@ -191,7 +191,12 @@ for (const c of cases) test(`${c.id} - forgot password ${c.scenario}`, async ({ 
     } else if (c.scenario === 'invalid_password_policy') {
       await stepTwo(page, email);
       const otp=String(randomInt(100000,1000000));
-      const invalid=`Aa1 ${randomBytes(8).toString('hex')}`;
+      const suffix = randomBytes(8).toString('hex');
+      const invalid = c.passwordKind === 'generated_missing_special' ? `Aa1 ${suffix}`
+        : c.passwordKind === 'generated_missing_uppercase' ? `aa1!${suffix}`
+        : c.passwordKind === 'generated_missing_lowercase' ? `AA1!${suffix.toUpperCase()}`
+        : c.passwordKind === 'generated_missing_digit' ? `Aa!${Array.from(randomBytes(12), b => String.fromCharCode(97 + b % 26)).join('')}`
+        : (() => { throw new Error('Unknown password partition'); })();
       db.prepare('UPDATE users SET reset_token=? WHERE id=?').run(otp,id!);
       try {
         await page.evaluate(({otp,invalid}) => {
@@ -201,11 +206,13 @@ for (const c of cases) test(`${c.id} - forgot password ${c.scenario}`, async ({ 
             inputs[i].dispatchEvent(new Event('input',{bubbles:true}));
           }
         }, {otp,invalid});
-        let responseObserved=false;
-        page.on('response',r => { if (r.url().endsWith('/api/reset-password')) responseObserved=true; });
+        let resetRequests=0;
+        page.on('request',r => { if (r.url().endsWith('/api/reset-password')) resetRequests++; });
         await page.getByRole('button',{name:'Đặt lại mật khẩu'}).click();
-        await expect.poll(() => alerts.length > 0 || responseObserved, { message:'Wait for validation or reset response' }).toBe(true);
+        await expect.poll(() => alerts.length > 0 || resetRequests > 0, { message:'Wait for password validation or reset attempt' }).toBe(true);
         await evidence('Invalid password policy state, inputs masked');
+        expect(alerts.includes('weak'), `FR-01 ${c.passwordKind} must trigger client policy rejection`).toBe(true);
+        expect(resetRequests, 'A policy-invalid password must not submit a reset').toBe(0);
         expect(db.prepare('SELECT password FROM users WHERE id=?').get(id!)?.password === password, 'Invalid password must not change account password').toBe(true);
       } finally {
         await page.evaluate(() => { for (const el of document.querySelectorAll<HTMLInputElement>('form input')) el.value=''; });

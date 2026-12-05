@@ -93,3 +93,16 @@ HEAD was `6ae9db99fee5e2391acad99d2d848103672c8643` on master, index empty. Chec
 5. Review the first-click cart behavior and the fact B-TC-001 failure prevents any conclusion that SUT correctly enforces authentication or trusted totals.
 
 Next candidate cases, subject to feasible fixtures and review: B-TC-004 inactive; B-TC-015 upper threshold (acceptance only, rounding unspecified); B-TC-022 unauthenticated checkout; B-TC-023/024 usage below/at limit; B-TC-030 one-percent calculation. Usage cases require safely isolated coupon/user fixtures and state restoration.
+
+
+## Checkpoint 8 reserve and oracle review — 2026-12-05, PENDING HUMAN REVIEW
+
+HW02 B-TC-015 explicitly expects threshold acceptance at 300,001 VND and intentionally does not assert integer rounding of discount/final total. Its existing UI test covers that acceptance but remains a **partial-oracle** case. The SRS supplies the mathematical percentage formula but no integer VND rounding rule. No rounding policy or exact amount was invented. B-TC-036 is a distinct HW02 reserve: checkout must have one descriptive h1 (FR-21) and a breadcrumb (FR-23). A unique product and fresh UI cart reach checkout, and the test asserts both DOM properties separately without applying a coupon or ordering. Chromium, Firefox and WebKit all FAIL both checks; SUT source has an h2 and no breadcrumb. The breadcrumb locator matches a named navigation landmark, so human DOM review remains appropriate. New draft: `bugs/FR09-checkout-structure-draft.md`. This supplies 12 full-oracle candidate cases plus the separate B-TC-015 partial case.
+
+Current 13-case full runs, sequential: each browser 9 PASS/4 FAIL, zero skipped. FAIL IDs are B-TC-001, B-TC-014, B-TC-030 and B-TC-036. Latest redacted reports:
+
+- `reports/html/public/full/B-FR09/chromium/2026-12-05T06-32-09-690Z-tMbow5-redacted/index.html`
+- `reports/html/public/full/B-FR09/firefox/2026-12-05T06-33-03-034Z-JMWO3Z-redacted/index.html`
+- `reports/html/public/full/B-FR09/webkit/2026-12-05T06-34-01-763Z-EB9m1l-redacted/index.html`
+
+Each report opened in Chromium, showed B-TC-036 and correct student ID/time/feature/browser; embedded JSON has 13 unique IDs and the stated counts. Four screenshots per browser were visually reviewed via contact sheets; they show disposable product identifiers and checkout values, not observed credential text. A limited scan of HTML/ZIP/context found zero checked seed credentials, JWT shapes, bearer values, generated-password shapes and local machine paths. Before/after each run, users/products/coupons/coupon_usage/orders hashes matched and integrity was `ok`; other tables were not checked. Reports are candidates pending student privacy review. The issue has not been posted.
