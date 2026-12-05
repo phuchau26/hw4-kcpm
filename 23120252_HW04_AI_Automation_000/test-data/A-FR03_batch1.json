@@ -5,5 +5,11 @@
   {"id":"A-TC-004","requirement":"A-R02; A-R12","scenario":"unregistered"},
   {"id":"A-TC-034","requirement":"FR-03; A-R03","scenario":"step_navigation"},
   {"id":"A-TC-035","requirement":"FR-03; A-R10; A-R11","scenario":"required_fields"},
-  {"id":"A-TC-036","requirement":"A-R12","scenario":"error_placement"}
+  {"id":"A-TC-036","requirement":"A-R12","scenario":"error_placement"},
+  {"id":"A-TC-037","requirement":"FR-21; A-R13","scenario":"heading_language_color"},
+  {"id":"A-TC-038","requirement":"FR-21; A-R14","scenario":"tab_order"},
+  {"id":"A-HW04-001","requirement":"FR-03; FR-01","scenario":"valid_password_policy","passwordKind":"generated_valid","otpKind":"isolated_six_digit"},
+  {"id":"A-HW04-002","requirement":"FR-03","scenario":"required_otp","passwordKind":"generated_valid","otpKind":"empty"},
+  {"id":"A-HW04-003","requirement":"FR-03","scenario":"required_password","passwordKind":"empty","otpKind":"isolated_six_digit"},
+  {"id":"A-HW04-004","requirement":"FR-03; FR-01","scenario":"invalid_password_policy","passwordKind":"generated_missing_special","otpKind":"isolated_six_digit"}
 ]
