@@ -5,5 +5,14 @@
   "C-TC-014": { "namePrefix": "Phụ kiện & Cáp (USB-C)" },
   "C-TC-001": { "fixture": "current isolated categories" },
   "C-TC-003": { "fixture": "read-only isolated SQLite categories" },
-  "C-TC-044": { "headingPattern": "danh mục" }
+  "C-TC-044": { "headingPattern": "danh mục" },
+  "C-TC-004": { "payload": "<img src=x onerror=window.__hw04MarkupExecuted=1>" },
+  "C-TC-016": { "payload": "<img src=x onerror=window.__hw04MarkupExecuted=1>" },
+  "C-TC-041": { "expectedAdminVisible": false },
+  "C-TC-043": { "name": "", "requiredMarker": "*" },
+  "C-TC-046": { "addColor": "blue", "deleteColor": "red" },
+  "C-TC-047": { "sequence": "input-add-delete" },
+  "C-HW04-001": { "name": "A", "source": "NEW HW04 TEST CASE", "requirement": "FR-14" },
+  "C-HW04-002": { "namePrefix": "HW04-delete", "source": "NEW HW04 TEST CASE", "requirement": "FR-14" },
+  "C-HW04-003": { "invalidToken": "invalid-local-test-token", "source": "NEW HW04 TEST CASE", "requirement": "FR-12" }
 }

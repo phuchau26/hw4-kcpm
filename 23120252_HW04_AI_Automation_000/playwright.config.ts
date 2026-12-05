@@ -8,7 +8,9 @@ export default defineConfig({
   reporter: process.env.HW04_REPORT_DIR
     ? [['list'], ['html', { outputFolder: process.env.HW04_REPORT_DIR, open: 'never' }]]
     : [['list']],
-  use: { trace: 'retain-on-failure', screenshot: 'only-on-failure', video: 'retain-on-failure' },
+  use: process.env.HW04_REPORT_PROFILE === 'public'
+    ? { trace: 'off', screenshot: 'only-on-failure', video: 'off' }
+    : { trace: 'retain-on-failure', screenshot: 'only-on-failure', video: 'retain-on-failure' },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },

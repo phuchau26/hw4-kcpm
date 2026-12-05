@@ -13,3 +13,11 @@
   - Each report links a real failure screenshot, video and trace in the sibling `-artifacts` directory. Report banners display actual ISO timestamp, feature, browser and student ID.
 
 Recheck exact requirement interpretation, semantic error locator and run evidence before any student verdict or issue creation.
+
+## Full-suite update
+
+2026-12-04: C-TC-009 again observed POST 200 and insertion of an empty category in Chromium, Firefox and WebKit; C-TC-043 separately found no required marker and no matching form-local semantic error region. Both trace to the same category form/validation area; do not create duplicate issues without review. FR-22 requires a required marker and error above submit; the error locator is heuristic and does not establish that every conceivable feedback structure is absent. Suggested severity **medium** (invalid category state), priority **medium/high for coursework triage**; actual business impact and priority need student/product review. Reports/evidence paths are in `supporting/FR14_pilot_review.md` Final batch. Raw traces contain authentication-related patterns and must not be published unchanged.
+
+Latest 2026-12-04 submission-profile rerun: C-TC-009 and C-TC-043 failed on all three engines; new real reports and privacy screening are recorded in `supporting/FR14_eligibility_privacy.md`. Candidate screenshots were visually inspected; no issue has been created and artifacts require review before publication.
+
+2026-12-05: the new isolated runtime and 16-case runs reproduced C-TC-009 and C-TC-043 failures on all three browsers. Reports, screenshots, cleanup and privacy checks are referenced in the closure section of `supporting/FR14_eligibility_privacy.md`. C-TC-043's semantic error locator remains incomplete; do not infer absence of every possible valid feedback structure.
