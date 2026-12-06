@@ -20,3 +20,7 @@ From sections 1, 9, 10, and 14 of the HW04 PDF:
 4. AI-04, AI-05, and AI-06 are not additional HW04 submission files under the official PDF. AI-05 may be used as an internal checklist later if the student chooses.
 
 This decision follows the HW04 PDF over the organization of HW05 or generic course-template expectations.
+
+## Instructor clarification — AI-03
+
+The student reports that the instructor requires direct use of the provided template. AI-03 is now treated as required: the official DOCX was copied to ai/AI-03_AI_Disclosure_Form_Working.docx and partially filled. This supersedes the earlier optional classification. Retain the original template design and complete the remaining disclosure and signature after student review. The same original-copy-edit-verify rule applies to other required templates.

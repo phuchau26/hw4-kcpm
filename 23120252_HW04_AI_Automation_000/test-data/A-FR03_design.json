@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "status": "PROVISIONAL - NOT EXECUTION DATA",
+  "feature": "A-FR03",
+  "cases": [
+    {
+      "id": "A-TC-001",
+      "origin": "HW02",
+      "input": "Email `E1` hợp lệ, đã đăng ký",
+      "preconditions": "`PROC-REQ`",
+      "expected": "Tạo OTP ngẫu nhiên gồm đúng 6 chữ số, hiển thị trực tiếp trong demo và chuyển sang Bước 2",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user/account, demo OTP; preserve independent SRS oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_A_test_basis.md:746; supporting/sut_exploration.md"
+    },
+    {
+      "id": "A-TC-002",
+      "origin": "HW02",
+      "input": "Email rỗng",
+      "preconditions": "`PROC-REQ`",
+      "expected": "Từ chối, giữ ở Bước 1, hiển thị lỗi phía trên submit và không tạo token",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user/account, demo OTP; preserve independent SRS oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_A_test_basis.md:747; supporting/sut_exploration.md"
+    },
+    {
+      "id": "A-TC-003",
+      "origin": "HW02",
+      "input": "`test-at-eshop`",
+      "preconditions": "`PROC-REQ`",
+      "expected": "HTML5/email validation từ chối; không chuyển bước và không tạo token",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user/account, demo OTP; preserve independent SRS oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_A_test_basis.md:748; supporting/sut_exploration.md"
+    },
+    {
+      "id": "A-TC-004",
+      "origin": "HW02",
+      "input": "Email `E3` đúng format nhưng chưa đăng ký",
+      "preconditions": "`PROC-REQ`",
+      "expected": "Từ chối, giữ ở Bước 1, lỗi phía trên submit và không tạo token",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user/account, demo OTP; preserve independent SRS oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_A_test_basis.md:749; supporting/sut_exploration.md"
+    },
+    {
+      "id": "A-TC-006",
+      "origin": "HW02",
+      "input": "`65432` — length 5",
+      "preconditions": "`PROC-RESET-NEG`",
+      "expected": "Từ chối; password hiện tại không đổi",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user/account, demo OTP; preserve independent SRS oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_A_test_basis.md:762; supporting/sut_exploration.md"
+    },
+    {
+      "id": "A-TC-007",
+      "origin": "HW02",
+      "input": "`6543210` — length 7",
+      "preconditions": "`PROC-RESET-NEG`",
+      "expected": "Từ chối; password hiện tại không đổi",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user/account, demo OTP; preserve independent SRS oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_A_test_basis.md:763; supporting/sut_exploration.md"
+    },
+    {
+      "id": "A-TC-008",
+      "origin": "HW02",
+      "input": "OTP rỗng",
+      "preconditions": "`PROC-RESET-NEG`",
+      "expected": "Từ chối; password hiện tại không đổi",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user/account, demo OTP; preserve independent SRS oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_A_test_basis.md:764; supporting/sut_exploration.md"
+    },
+    {
+      "id": "A-TC-009",
+      "origin": "HW02",
+      "input": "`65A321` — length 6, có non-digit",
+      "preconditions": "`PROC-RESET-NEG`",
+      "expected": "Từ chối; password hiện tại không đổi",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user/account, demo OTP; preserve independent SRS oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_A_test_basis.md:765; supporting/sut_exploration.md"
+    },
+    {
+      "id": "A-TC-034",
+      "origin": "HW02",
+      "input": "Step Indicator và quay lại login",
+      "preconditions": "`PROC-UI` ở cả hai bước",
+      "expected": "Có chỉ báo bước rõ ràng; có control quay lại đúng trang đăng nhập",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user/account, demo OTP; preserve independent SRS oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_A_test_basis.md:820; supporting/sut_exploration.md"
+    },
+    {
+      "id": "A-TC-035",
+      "origin": "HW02",
+      "input": "Required marker, input type và confirm field",
+      "preconditions": "Inspect DOM bằng `PROC-UI`",
+      "expected": "Mọi field bắt buộc có `*`; email là `type=email`; password/confirm là `type=password`; confirm field tồn tại",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user/account, demo OTP; preserve independent SRS oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_A_test_basis.md:821; supporting/sut_exploration.md"
+    },
+    {
+      "id": "A-TC-036",
+      "origin": "HW02",
+      "input": "Vị trí lỗi",
+      "preconditions": "Gây lỗi ở Bước 1 và Bước 2 bằng dữ liệu invalid",
+      "expected": "Lỗi hiển thị trong trang, phía trên nút submit; không chỉ dùng alert và không đặt dưới nút",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user/account, demo OTP; preserve independent SRS oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_A_test_basis.md:822; supporting/sut_exploration.md"
+    },
+    {
+      "id": "A-TC-037",
+      "origin": "HW02",
+      "input": "Heading, ngôn ngữ và màu nút positive action",
+      "preconditions": "`PROC-UI`; inspect DOM/style",
+      "expected": "Mỗi trang có đúng một `<h1>` mô tả trang; nội dung tiếng Việt; nút submit/reset dùng màu xanh dương",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user/account, demo OTP; preserve independent SRS oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_A_test_basis.md:823; supporting/sut_exploration.md"
+    }
+  ]
+}

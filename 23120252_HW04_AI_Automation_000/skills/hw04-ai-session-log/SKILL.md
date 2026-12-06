@@ -9,14 +9,14 @@ Maintain the records under `ai/` from the HW04 submission root. Before updating 
 
 ## Apply the appropriate mode
 
-Use only the mode the student requested. Planning does not authorize a load test, a SUT change, a GitHub post, or a result claim.
+Use only the mode the student requested. Preparation does not authorize test execution, a SUT change, a GitHub post, or a result claim.
 
 | Mode | Inputs | Required handling |
 |---|---|---|
 | Planning / preparation | Approved scope, endpoint contract, environment facts | Preserve source facts and mark unverified choices `TODO` or `PENDING`; do not manufacture plans or test data. |
-| Test design | Workflow, actual API contract, data/reset constraints | Keep Load, Stress, and Spike plans distinct; identify human corrections to AI advice and preserve the actual final plan. |
-| Execution / evidence | Student-authorized run, raw outputs, monitor/hardware capture | Reference real `.jtl`/k6 output, HTML reports, and evidence paths only. Missing or ambiguous material remains `PENDING`. |
-| Result analysis | Complete raw logs and measured metrics | Cite raw values for every conclusion and each AI misinterpretation; distinguish feasible optimization from unsupported recommendation. |
+| Test design | Feature requirements, test cases, UI workflow, data/reset constraints | Preserve source IDs and oracles; record human corrections and unresolved gaps. |
+| Execution / evidence | Student-authorized browser run and actual outputs | Reference real browser runs, HTML reports, and evidence paths only. Missing or ambiguous material remains `PENDING`. |
+| Result analysis | Complete real browser reports and observed results | Cite evidence for each conclusion and identify unverified results. |
 | Packaging / audit | Final artifacts and real Git history | Reconcile Markdown, LaTeX/PDF, evidence, audit, README, and commit log. Do not invent commits, timestamps, or review outcomes. |
 
 ## Record interactions when permitted
@@ -63,5 +63,6 @@ powershell -ExecutionPolicy Bypass -File skills/hw04-ai-session-log/scripts/upda
 
 - Exactly one permitted prompt-log entry exists for the finished interaction.
 - Markdown fences/tables remain valid and prompt/final response agree subject to marked redactions.
-- Audit rows and working DOCX use the same Artifact ID, if the audit gate applied.
+- Audit rows and working DOCX use the same Artifact ID and verdict, if the audit gate applied.
+- Count all permitted interaction entries separately from artifact rows; include pending rows in totals and display the pending count.
 - Report affected files, whether the gate applied, and any review or evidence still pending.

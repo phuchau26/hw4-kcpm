@@ -14,9 +14,9 @@
 
 Use one `ART###` record for a logical artifact such as:
 
-- Load, Stress, Spike, or soak-test design; CSV test-data design; endpoint/data-flow mapping; reset runbook.
+- Automation test design, CSV or JSON test-data design, feature traceability and reset runbook.
 - Raw-result analysis, misinterpretation review, optimization feasibility assessment, main report, README/self-assessment, test summary, issue report, or supporting evidence index.
-- Continuous performance-testing proposal, flowchart, submitted Agent Skill, or substantive AI-compliance artifact.
+- Automation workflow, submitted Agent Skill, or substantive AI-compliance artifact.
 
 Advice-only answers, read-only inspection, non-substantive file moves, routine Git commands, build caches, and routine additions to the existing prompt log do not qualify by themselves.
 

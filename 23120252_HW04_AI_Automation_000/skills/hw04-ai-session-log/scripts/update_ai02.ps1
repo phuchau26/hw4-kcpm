@@ -125,7 +125,7 @@ try {
             if ($cells.Count -ne 5) { continue }
 
             $first = Get-CellText -Cell $cells[0] -NamespaceManager $script:namespaceManager
-            if ($first -match [regex]::Escape($ArtifactId)) {
+            if ($first -match ('^' + [regex]::Escape($ArtifactId) + '(?:\s|$)')) {
                 $targetRow = $row
                 break
             }
@@ -162,7 +162,7 @@ try {
             Set-CellText -Document $document -Cell $targetCells[$index] -Value $values[$index]
         }
 
-        $counts = @{ VALID = 0; INVALID = 0; INCOMPLETE = 0 }
+        $counts = @{ VALID = 0; INVALID = 0; INCOMPLETE = 0; 'PENDING HUMAN REVIEW' = 0 }
         $artifactRows = @($auditTable.SelectNodes('./w:tr', $script:namespaceManager))
         foreach ($row in $artifactRows) {
             $cells = $row.SelectNodes('./w:tc', $script:namespaceManager)
@@ -170,14 +170,13 @@ try {
             $first = Get-CellText -Cell $cells[0] -NamespaceManager $script:namespaceManager
             if ($first -notmatch '^ART[0-9]{3,}') { continue }
             $rowVerdict = Get-CellText -Cell $cells[2] -NamespaceManager $script:namespaceManager
-            if ($counts.ContainsKey($rowVerdict)) {
-                $counts[$rowVerdict]++
-            }
+            if (-not $counts.ContainsKey($rowVerdict)) { throw "Unrecognized verdict for ${first}: $rowVerdict" }
+            $counts[$rowVerdict]++
         }
 
-        $total = $counts.VALID + $counts.INVALID + $counts.INCOMPLETE
+        $total = $counts.VALID + $counts.INVALID + $counts.INCOMPLETE + $counts['PENDING HUMAN REVIEW']
         $summaryRows = @($tables[2].SelectNodes('./w:tr', $script:namespaceManager))
-        Set-SummaryValue -Document $document -Row $summaryRows[1] -CellIndex 1 -Value ([string]$total)
+        Set-SummaryValue -Document $document -Row $summaryRows[1] -CellIndex 1 -Value ("$total ($($counts['PENDING HUMAN REVIEW']) pending)")
         for ($index = 0; $index -lt 3; $index++) {
             $key = @('VALID', 'INVALID', 'INCOMPLETE')[$index]
             $count = $counts[$key]
