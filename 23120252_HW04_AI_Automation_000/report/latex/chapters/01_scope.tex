@@ -1,8 +1,7 @@
-\chapter{Phạm vi và feature được chọn}
-HW04 yêu cầu giữ nguyên ba web feature đã chọn trong HW02, mỗi feature thuộc một Pool A, B hoặc C. Phạm vi được chốt là:
-\begin{itemize}
-  \item Pool A: \texttt{A-FR03} -- Forgot/reset password, two-step web flow.
-  \item Pool B: \texttt{B-FR09} -- Discount coupon in web checkout.
-  \item Pool C: \texttt{C-FR14} -- Category management on Admin Web.
-\end{itemize}
-Nguồn tham chiếu là \texttt{supporting/feature\_selection.md}. Pool D mobile không thuộc HW04. Nội dung thực thi sẽ được bổ sung sau giai đoạn khởi tạo.
+\chapter{Mục tiêu, SUT và phạm vi}
+Mục tiêu là chuyển các test case HW02 sang kiểm thử tự động có dữ liệu ngoài, chạy đa trình duyệt và đánh giá kết quả bằng evidence thực. Theo đề HW04 mục 5--6, ba feature được giữ từ HW02: FR-03 quên và đặt lại mật khẩu, FR-09 coupon trong checkout và FR-14 quản lý danh mục. FR-01, FR-12 và FR-21--23 được tham chiếu khi có liên quan; mobile ngoài phạm vi. Ma trận nguồn và case ở \path{supporting/final_automation_coverage.md}.
+
+EShop baseline \path{85af3ba} gồm hai frontend React/Vite, backend Express và SQLite. Bộ kiểm thử điều khiển UI bằng Playwright; API/SQLite dùng để chuẩn bị và kiểm tra fixture. Backend khởi động có thể reset dữ liệu: chỉ dùng runtime độc lập, không chạy trên cơ sở dữ liệu gốc.
+
+\section{Nguồn và khả thi}
+Nguồn authoritative là đề HW04, SRS EShop và test basis HW02; ma trận feasibility 127 case là đánh giá ban đầu, không mặc nhiên chứng minh mỗi case chạy được. Các điểm thiếu confirmation password, OTP, rounding và browser focus cần oracle hoặc môi trường được xác minh thêm.

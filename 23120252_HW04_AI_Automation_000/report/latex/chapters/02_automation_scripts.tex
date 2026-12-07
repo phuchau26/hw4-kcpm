@@ -1,5 +1,6 @@
-\chapter{AI-generated automation scripts}
-\section{Generation process}
-\textbf{TODO.} Ghi lại chuỗi prompt từng bước, công cụ AI và quyết định của sinh viên. Không dùng một prompt chung để tạo toàn bộ bài.
-\section{Feature coverage}
-\textbf{TODO.} Mỗi feature phải có tối thiểu 12 test cases, dữ liệu CSV/JSON riêng, và tối thiểu ba assertion patterns.
+\chapter{Thiết kế và triển khai automation}
+\section{Data-driven và fixtures}
+Ba suite TypeScript đọc dữ liệu từ \path{A-FR03_batch1.json}, \path{B-FR09_batch1.json} và \path{C-FR14_pilot.json}. Mỗi ID gắn objective với SRS/HW02; chi tiết trong ma trận coverage. FR03 tạo tài khoản test có dấu nhận dạng riêng, FR09 tạo product/coupon/usage fixture trong runtime tách biệt, FR14 theo dõi category ID. API và SQLite hỗ trợ setup/kiểm tra, không thay thế evidence UI. Tests chạy một worker để giảm xung đột DB dùng chung.
+
+\section{Assertions, locator và cleanup}
+Suite sử dụng nhiều kiểu assertion: visible/count/text, attribute và state, API/DB, focus và network. Hard assertion dừng test khi prerequisite không đạt; soft assertion thu thêm nhận xét độc lập. Locator role/name được ưu tiên khi DOM hỗ trợ; một số locator form, heading, màu và validation còn giới hạn. C-TC-009 ban đầu dừng sớm do hard assertion; refinement thu evidence thêm mà giữ expected result. Cleanup dùng ID đã xác thực; nếu POST có thể thành công nhưng không nhận được ID đáng tin, suite báo cleanup uncertain để kiểm tra thủ công, không xóa theo tên. SQLite integrity và snapshot đã kiểm tra ở những lần được nêu trong review, không suy diễn mọi bảng đều bất biến.

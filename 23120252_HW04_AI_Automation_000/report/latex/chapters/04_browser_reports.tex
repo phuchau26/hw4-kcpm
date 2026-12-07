@@ -1,2 +1,11 @@
-\chapter{Multi-browser execution và HTML reports}
-\textbf{TODO.} Ghi nhận ba trình duyệt, tối thiểu chín browser runs, đường dẫn từng HTML report, chuỗi \texttt{Run by: 23120252}, ISO timestamp thực tế và số liệu pass/fail.
+\chapter{Chạy đa trình duyệt và kết quả}
+Chín báo cáo thật là baseline lịch sử ngày 05/12/2026; mỗi feature chạy Chromium, Firefox, WebKit. Không chạy lại regression trong phiên tài liệu này. Bảng ghi PASS/FAIL; không có SKIP.
+\begin{center}\begin{tabular}{lrrr}\toprule
+Feature & Chromium & Firefox & WebKit \\\midrule
+FR03 (16) & 6/10 & 6/10 & 5/11 \\
+FR09 (13) & 9/4 & 9/4 & 9/4 \\
+FR14 (16) & 12/4 & 12/4 & 12/4 \\\bottomrule
+\end{tabular}\end{center}
+Tổng là 45 ID, 135 executions, 80 PASS, 55 FAIL, 0 SKIP. ID, browser, timestamp, report và screenshot được liệt kê trong \path{supporting/evidence_manifest.csv}. FAIL chỉ phản ánh assertion chưa đạt, không tự xác nhận defect hoặc lỗi automation.
+
+AI đánh giá nội bộ FR03 có 9 eligible candidates, FR09 12 và FR14 12; B-TC-015 có oracle tiền tệ một phần và được phân biệt trong ma trận. Các con số không chứng minh 36 case có full oracle; giảng viên/sinh viên cần xem xét từng case. Phân biệt scripts đã viết, executions, outcome, eligibility và human review.

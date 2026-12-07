@@ -11410,3 +11410,471 @@ Sau khi nhận quyết định rõ ràng, mình sẽ đồng bộ audit và ti�
 
 - **Affected paths:** ai/prompt_log.md; read-only verification of audit, reports, Git history, template and documentation. No verdict changed.
 - **Human review:** Group F PENDING HUMAN REVIEW.
+
+
+## HW04-I036
+
+- **Tool/model:** OpenAI Codex (model identifier not independently exposed)
+- **Date/time:** 2026-12-06 12:30:42 +0700 Asia/Saigon
+- **User prompt (verbatim):**
+
+Tôi sẽ dùng Codex Cloud để tiếp tục làm bài HW04. Hiện Cloud đã đồng bộ với `master` trên GitHub, nhưng mới thấy commit khởi tạo `272ba9e`. Bản làm việc mới nhất có thể vẫn nằm trên máy local.
+
+Hãy đồng bộ **toàn bộ nội dung HW04 cần mang sang Cloud** lên nhánh `master` của repo `phuchau26/hw4-kcpm`. Kiểm tra đúng thư mục dự án và đúng remote, rồi rà soát cả thay đổi chưa commit, tệp mới và các commit local chưa push. Đưa lên đầy đủ mã nguồn, test, dữ liệu kiểm thử, cấu hình, tài liệu và các báo cáo hoặc minh chứng thực tế thuộc bài. Giữ lại lịch sử commit hiện có.
+
+Loại trừ `.env`, token, mật khẩu, dữ liệu cá nhân và thư mục phụ thuộc hoặc cache như `node_modules`. Nếu báo cáo HTML hoặc minh chứng cần nộp đang bị `.gitignore` bỏ qua, hãy kiểm tra nội dung trước khi thêm đúng các tệp cần thiết.
+
+Sau khi commit các thay đổi còn thiếu, fetch `origin/master`, tích hợp mọi thay đổi mới từ remote và push lên `master`. Tuyệt đối tránh force-push. Nếu gặp xung đột chưa thể xử lý chắc chắn, hãy báo rõ các tệp vướng.
+
+Cuối cùng, kiểm tra SHA trên `origin/master` sau khi push. Báo lại SHA, những phần đã đưa lên và những phần còn nằm ở local, nếu có, để tôi kéo đúng bản sang Cloud.
+
+- **AI final response (verbatim):**
+
+Đã đồng bộ HW04 lên `master` của `phuchau26/hw4-kcpm`. SHA kiểm tra trực tiếp trên remote là **`114741c9765f95369fe59ffcdf7b300c2c12e327`**, trùng với local HEAD. Push là fast-forward, không force; đã giữ tám commit local trước đó và thêm commit đồng bộ.
+
+Đã đưa lên mã nguồn và test FR03/FR09/FR14, datasets, cấu hình, tài liệu và audit, cùng chín HTML report đã xử lý cho ba feature trên ba browser và các tệp minh chứng đi kèm. Các verdict Human Review không thay đổi. Không chạy lại automation.
+
+Bản gốc chưa che của bảy tệp tài liệu vẫn ở local dưới dạng thay đổi chưa commit; bản trên GitHub đã che tên hoặc đường dẫn máy. Runtime SUT, database, dependencies, cache và report raw vẫn ở local. Nhật ký của chính lần đồng bộ này cũng nằm local vì được ghi sau khi push.
+
+**Lưu ý quyền riêng tư:** commit khởi tạo vốn đã có tên và email sinh viên trong lịch sử GitHub; giữ lịch sử không xóa được chúng. Báo cáo đã đưa lên vẫn chứa mã số sinh viên theo yêu cầu evidence, và kiểm tra tự động không thể bảo đảm phát hiện mọi thông tin nhạy cảm trong hình ảnh. Các bản raw không được đưa lên.
+
+Trong Codex Cloud, kéo nhánh `master` và kiểm tra `git rev-parse HEAD` khớp SHA trên.
+
+- **Affected paths:** HW04 Git history; selected project files and redacted HTML reports; ai/prompt_log.md.
+- **Human review:** Existing verdicts preserved; no new artifact registered for routine synchronization.
+
+
+## HW04-I037
+
+- **Tool/model:** OpenAI Codex (model identifier not independently exposed)
+- **Date/time:** 2026-12-06 12:43:58 +0700 Asia/Saigon
+- **User prompt (attachment; verbatim with marked personal/path redactions):**
+
+~~~text
+# TASK: Confirm Group F Verdicts & Complete HW04 Documentation Phase
+
+## 1. Context
+
+Continue the existing HW04 Automation Testing project.
+
+**Project directory:**
+`[REDACTED_WORKSPACE_PATH]\HW4\[REDACTED_STUDENT_ID]_HW04_AI_Automation_000`
+
+**Git root:**
+`[REDACTED_WORKSPACE_PATH]\HW4`
+
+**Student ID:** `[REDACTED_STUDENT_ID]`
+
+**Project:** HW04 – Automation Testing
+
+**Features:**
+- FR03 – Forgot Password / Password Reset
+- FR09 – Discount Coupons
+- FR14 – Category Management
+
+Git HEAD was previously reported as Checkpoint 8:
+`668ead5fe9fee865aa8a2e843fc72b3a72b886d5`
+
+Verify the actual repository state before making changes.
+
+---
+
+## 2. Explicit Human Approval – Group F
+
+The student has explicitly approved the following four verdicts. These are final human decisions, not AI recommendations.
+
+| Artifact | Final verdict |
+|---|---|
+| ART004 | VALID |
+| ART021 | INCOMPLETE |
+| ART022 | INCOMPLETE |
+| ART023 | INCOMPLETE |
+
+Record the decisions in both:
+- `ai/AI_Audit_Report.md`
+- `ai/AI-02_AI_Audit_Report_Working.docx`
+
+### Required reasoning
+
+**ART004 – VALID**
+
+The original AI-03 template was copied and populated with evidence-backed information. Its document structure was preserved:
+- 53 paragraphs
+- 2 tables
+- 1 section
+
+The package comparison showed that only `word/document.xml` changed.
+
+The student is responsible for completing personal confirmation, date and signature fields.
+
+The document was not visually rendered during the original task. Record this limitation transparently, but do not downgrade the approved verdict.
+
+**ART021 – INCOMPLETE**
+
+The coverage analysis contained:
+- 45 implemented scripts.
+- 33 technically eligible candidates according to internal AI assessment.
+- One additional partial-oracle case.
+- 11 supplementary cases.
+- FR03 had only 9 eligible candidates.
+
+The target of 12 eligible cases per feature was not established.
+
+Do not equate the number of scripts with the number of fully eligible test cases.
+
+**ART022 – INCOMPLETE**
+
+At the time of I024, controlled experiments, WebKit verification, final technical audit and submission checklist were not complete.
+
+Later work under I025 must be recorded as subsequent refinement, not retroactively attributed to I024.
+
+**ART023 – INCOMPLETE**
+
+Controlled diagnostics were performed, but password-policy experiments still contained confounding variables.
+
+WebKit keyboard/focus behavior was investigated but not fully verified under alternative browser/platform configurations.
+
+The AI correctly documented these limitations without claiming unsupported defect conclusions.
+
+### Audit synchronization requirements
+
+1. Preserve the original interaction history.
+2. Preserve all previous verdicts from Group A–E.
+3. Update only ART004 and ART021–ART023.
+4. Include actual decision timestamps using the current system time and timezone.
+5. Preserve the AI-02 template structure.
+6. Use the existing updater script where appropriate.
+7. Do not create duplicate artifact records.
+8. Verify all 23 artifact IDs and verdicts across Markdown and DOCX.
+
+Expected final audit totals:
+
+| Verdict | Count |
+|---|---:|
+| VALID | 4 |
+| INCOMPLETE | 19 |
+| INVALID | 0 |
+| PENDING HUMAN REVIEW | 0 |
+| **Total** | **23** |
+
+Do not mark any other artifact as approved.
+
+---
+
+## 3. Documentation Phase – Main Objective
+
+After successfully synchronizing Group F, proceed with completing the HW04 documentation deliverables.
+
+First inspect:
+- Original HW04 assignment and rubric.
+- Existing README.
+- Existing LaTeX report template and source files.
+- Current coverage matrix.
+- Final technical audit.
+- Human review guide.
+- AI Audit Report and AI-03 disclosure.
+- Existing test scripts and JSON datasets.
+- Existing HTML reports and evidence.
+- Git history and previous checkpoints.
+
+Use the original assignment and supplied templates as the authoritative requirements.
+
+Do not invent missing results or silently modify historical evidence.
+
+### Phase A – README
+
+Finalize `README.md` with:
+
+1. Project overview.
+2. Objectives and scope.
+3. Selected features and their SRS references.
+4. Technology stack.
+5. Installation and setup instructions.
+6. Browser configuration.
+7. Test data and fixture strategy.
+8. Commands to execute each feature.
+9. Commands to generate HTML reports.
+10. Report and evidence locations.
+11. AI usage and disclosure.
+12. Known limitations and outstanding issues.
+
+Ensure every command is tested or explicitly marked unverified.
+
+### Phase B – Main Technical Report
+
+Use the existing LaTeX template. Do not recreate the report using an unrelated format.
+
+Complete the report source and compile the final PDF.
+
+Include:
+
+1. Introduction and objectives.
+2. SUT description and architecture.
+3. Feature selection and requirements traceability.
+4. Test design and automation feasibility.
+5. Automation framework and implementation.
+6. External test data and fixture management.
+7. Assertions and validation strategy.
+8. Cross-browser execution.
+9. Results and defect analysis.
+10. Cleanup and test isolation.
+11. AI assistance and human review.
+12. Limitations and lessons learned.
+13. Conclusion.
+
+Use actual project evidence.
+
+### Latest known execution baseline
+
+Use these figures as the starting point and verify them against the existing scripts and reports.
+
+| Feature | Scripts | Chromium | Firefox | WebKit |
+|---|---:|---:|---:|---:|
+| FR03 | 16 | 6 PASS / 10 FAIL | 6 / 10 | 5 / 11 |
+| FR09 | 13 | 9 PASS / 4 FAIL | 9 / 4 | 9 / 4 |
+| FR14 | 16 | 12 PASS / 4 FAIL | 12 / 4 | 12 / 4 |
+| **Total** | **45** | | | |
+
+Overall baseline:
+- 135 executions.
+- 80 PASS.
+- 55 FAIL.
+- 0 SKIP.
+
+Do not run a full regression merely to reproduce historical results unless necessary.
+
+If new executions are performed, record them separately with actual timestamps and reports.
+
+**Important coverage distinction:**
+
+The current internal assessment is:
+- FR03: 9 eligible candidates.
+- FR09: 12 eligible candidates, including one partial-oracle case.
+- FR14: 12 eligible candidates.
+
+Therefore, do not claim that 36 fully eligible test cases have been conclusively established.
+
+Clearly distinguish:
+- Implemented scripts.
+- Executed test cases.
+- PASS/FAIL results.
+- Technical eligibility.
+- Human-approved results.
+
+### Phase C – AI Critique
+
+Create or complete the AI Critique document using the actual project history.
+
+Evaluate:
+
+1. Where AI assistance was effective.
+2. Where AI made incorrect or incomplete assumptions.
+3. Problems discovered through human review.
+4. Test oracle and requirements interpretation risks.
+5. Fixture and database isolation risks.
+6. Locator and assertion weaknesses.
+7. Privacy and evidence handling.
+8. Human corrections and refinements.
+9. Lessons learned about responsible AI-assisted software testing.
+
+Use concrete examples from ART001–ART023.
+
+Do not present AI-generated work as work independently performed by the student.
+
+Clearly distinguish AI actions, student instructions, student decisions and human review.
+
+### Phase D – Evidence Manifest
+
+Create a structured evidence manifest mapping:
+
+- Feature ID.
+- Test Case ID.
+- Browser.
+- Execution timestamp.
+- HTML report.
+- Screenshot, where available.
+- Trace/video, where available.
+- Expected result.
+- Actual result.
+- Privacy review status.
+
+Use relative paths where possible.
+
+Do not invent missing screenshots or traces.
+
+Preserve raw evidence locally.
+
+Clearly identify which evidence has been inspected and which still requires human review.
+
+### Phase E – Documentation Quality Audit
+
+Create:
+
+`supporting/documentation_quality_audit.md`
+
+Review:
+
+- Assignment compliance.
+- Requirements traceability.
+- Test case coverage.
+- Accuracy of execution statistics.
+- Consistency between README, Markdown, LaTeX and PDF.
+- AI Audit consistency.
+- AI-03 disclosure completeness.
+- Evidence references.
+- Privacy.
+- Reproducibility.
+- Git history and checkpoint references.
+
+Classify each issue as:
+- PASS
+- PARTIAL
+- FAIL
+- NOT VERIFIED
+
+Do not mark an item PASS without supporting evidence.
+
+---
+
+## 4. Privacy and Evidence Requirements
+
+Privacy is a release gate.
+
+Before using any report or attachment in the final documentation:
+
+1. Inspect HTML and embedded JSON.
+2. Inspect screenshots and attachments.
+3. Check for passwords, OTP values, JWTs, cookies, authorization headers and local machine paths.
+4. Check whether report redaction changed only metadata or also altered actual test evidence.
+5. Preserve original reports.
+6. Use copies for any necessary redaction.
+7. Never publish raw authentication-related traces.
+
+Existing scan results are preliminary, not absolute proof of privacy safety.
+
+If an item cannot be verified, mark it PARTIAL or NOT VERIFIED.
+
+---
+
+## 5. Git and Change Management
+
+Current project history contains eight commits that changed `.spec.ts` files.
+
+Before modifying anything:
+
+- Inspect `git status`.
+- Inspect current HEAD and branch.
+- Identify tracked and untracked files.
+- Preserve unrelated working-tree changes.
+- Do not use `git add .`.
+- Do not overwrite historical reports.
+- Do not modify the SUT source.
+- Do not reset the original database.
+
+For this task:
+
+**Do not stage, commit or push.**
+
+Prepare a proposed file list and checkpoint message for subsequent review.
+
+---
+
+## 6. Explicitly Out of Scope
+
+Do not perform the following without a separate student instruction:
+
+- Publish the repository publicly.
+- Create GitHub Issues.
+- Create the final submission ZIP.
+- Record or fabricate a demonstration video.
+- Sign or personally confirm AI-03 disclosure fields.
+- Claim that all 36 required cases are fully eligible.
+- Claim that all AI artifacts have been independently reviewed beyond the approved verdicts.
+- Modify SUT source code to make tests pass.
+
+Prepare the documentation and identify what remains for final submission.
+
+---
+
+## 7. Final Verification
+
+After documentation work:
+
+1. Verify the AI Audit Markdown and DOCX contain identical 23 artifact records.
+2. Verify final verdict totals.
+3. Compile LaTeX successfully.
+4. Open and inspect the generated PDF.
+5. Check internal links, references, tables and figures.
+6. Compare all reported statistics with the actual evidence.
+7. Verify README commands and paths.
+8. Verify evidence manifest references.
+9. Run TypeScript validation and Playwright discovery if documentation changes affect configuration or test references.
+10. Review Git status and ensure no unintended files were modified.
+
+Do not report successful verification unless it actually occurred.
+
+---
+
+## 8. Final Deliverable and Response
+
+At completion, provide:
+
+**A. Human Review**
+- Group F verdicts recorded.
+- Final AI Audit counts.
+- Markdown/DOCX consistency.
+
+**B. Documentation**
+- README status.
+- Main LaTeX report status.
+- Compiled PDF status.
+- AI Critique status.
+- Evidence manifest status.
+- Documentation quality audit status.
+
+**C. Technical Verification**
+- Commands actually executed.
+- Results.
+- Outstanding limitations.
+- Privacy blockers.
+
+**D. Git**
+- Current branch.
+- Current HEAD.
+- Working-tree status.
+- Proposed next checkpoint.
+- Files proposed for staging.
+
+**E. Remaining Submission Tasks**
+Clearly separate completed documentation from tasks that still require student action.
+
+### Execution principle
+
+Work systematically and complete as much as can be verified.
+
+Do not stop after updating the audit.
+
+Do not silently skip incomplete deliverables.
+
+Do not fabricate evidence, results, approvals or personal confirmations.
+
+Preserve the distinction between AI-generated work and student-reviewed work.
+
+The goal is to produce a technically accurate, reproducible and submission-ready documentation package, while honestly identifying any remaining blockers.
+~~~
+
+- **AI final response (verbatim with local paths redacted):**
+
+Đã ghi nhận Group F và hoàn thiện **bản tài liệu làm việc để sinh viên review**. Chưa thể kết luận toàn bộ hồ sơ sẵn sàng nộp: còn chênh lệch giữa hai bản audit, kiểm tra privacy và các bước do sinh viên thực hiện.
+
+- **Group F:** ART004 VALID; ART021, ART022 và ART023 INCOMPLETE. Hai định dạng có cùng 23 ID và verdict: **4 VALID, 19 INCOMPLETE, 0 INVALID, 0 PENDING**. So sánh từng ô cho thấy **16 artifact cũ khác nội dung ở cột prompt/tool hoặc AI output**; verdict, reasoning và student fix khớp. Mình giữ nguyên các hàng cũ theo phạm vi bạn yêu cầu, nên chưa thể nói hai bản hoàn toàn giống nhau.
+- **Tài liệu:** [README]([REDACTED_WORKSPACE_PATH]/HW04/README.md), [báo cáo Markdown]([REDACTED_WORKSPACE_PATH]/HW04/report/main_report.md) và [báo cáo PDF]([REDACTED_WORKSPACE_PATH]/HW04/report/main_report.pdf) đã được cập nhật. PDF biên dịch từ LaTeX, gồm 28 trang và phụ lục AI-02 đầy đủ. [AI Critique]([REDACTED_WORKSPACE_PATH]/HW04/ai/AI_Critique.md) là bản nháp AI hỗ trợ, cần bạn review.
+- **Evidence:** [manifest]([REDACTED_WORKSPACE_PATH]/HW04/supporting/evidence_manifest.csv) có 135 lượt và các đường dẫn đều tồn tại. Chín report xác nhận **80 PASS, 55 FAIL, 0 SKIP**; FAIL không tự động là defect. So với bản raw, JSON của chín bản copy chỉ thay chuỗi đường dẫn project và 98 attachment giữ nguyên byte. Đã xem contact sheet của 43 ảnh khác nhau; privacy vẫn cần bạn quyết định.
+- **Kiểm chứng:** `npx tsc --noEmit` thành công; `npx playwright test --list` liệt kê 135 test entries. Đã biên dịch XeLaTeX và kiểm tra bản render PDF/DOCX; không chạy regression. Chi tiết và giới hạn nằm trong [documentation quality audit]([REDACTED_WORKSPACE_PATH]/HW04/supporting/documentation_quality_audit.md).
+
+Git vẫn ở `master`, HEAD **`114741c9765f95369fe59ffcdf7b300c2c12e327`**, index trống; không stage, commit hay push. Checkpoint đề xuất: `docs: complete HW04 review and evidence documentation`. Các nhóm file đề xuất review để stage sau: `README.md`, `git_log.txt`, `ai/` audit/critique/log, `report/` Markdown/LaTeX/PDF, và `supporting/` coverage, manifest, quality audit. Các bản local chưa che từ phiên trước cần được rà soát riêng trước khi stage.
+
+Việc còn lại: bạn kiểm tra chênh lệch 16 hàng audit; hoàn tất các trường thông tin, ví dụ mẫu và xác nhận/chữ ký cần thiết trong biểu mẫu; review AI Critique, eligibility và privacy; quyết định xử lý thông tin đã có trên GitHub; thực hiện demo, issues, tự đánh giá và đóng gói nộp khi phù hợp. PDF local chứa thông tin cá nhân; report đã đồng bộ trước đó chứa mã số sinh viên. Không có verdict mới cho tài liệu được tự phê duyệt.
+
+- **Affected paths:** README.md, ai/ audit and critique, report/, supporting/ coverage/evidence/quality audit, git_log.txt.
+- **Human review:** Group F verdicts student-confirmed; new documentation awaits student review. No duplicate audit artifact was registered under the explicit 23-record constraint.

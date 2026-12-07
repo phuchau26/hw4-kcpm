@@ -1,26 +1,7 @@
 # AI compliance workspace
 
-HW04 section 9 requires a complete AI Audit Report for every AI interaction when AI is used, including tool, date/time, verbatim prompt, and AI output. Section 10 requires a 200–300-word AI Critique. Section 14 requires both documents in Markdown and PDF.
+`prompt_log.md` contains the chronological interaction history; privacy redactions are labelled. `AI_Audit_Report.md` and the working AI-02 DOCX contain 23 matching artifact verdicts: 4 VALID, 19 INCOMPLETE. Sixteen earlier rows differ in prompt/tool and/or output wording; see the documentation quality audit. `AI_Audit_Report.pdf` is a PDF export of the working DOCX, with the complete table. `AI_Audit_Report.tex` is a summary only and is not a replacement for that full audit. Historical interim totals in the log remain historical.
 
-Files prepared:
+`AI_Critique.md` and `AI_Critique.pdf` are an AI-assisted draft for student review. AI-03 working form preserves the source template, but personal confirmation, date and signature are for the student. Original templates are not overwritten.
 
-- `prompt_log.md`: fresh HW04 chronological log; no HW05 history is copied.
-- `AI_Audit_Report.md`: working audit skeleton.
-- `AI_Audit_Report.tex`: PDF-source skeleton; build only after real audit content exists.
-- `AI_Critique.md`: 200–300-word critique placeholder; no text is invented now.
-- `AI_Critique.tex`: PDF-source skeleton.
-- `forms/`: only the unmodified official AI-02 form, because it is the directly required audit template.
-- `template_mapping.md`: full comparison of the five companion templates AI-02 through AI-06.
-
-The HW04 declaration is prepared as a mandatory disclosure paragraph inside the AI Audit Report and main report appendix. A separate AI-03 form is not copied because the HW04 PDF does not list it as a required submission file; the decision is documented in the mapping.
-
-## PDF build
-
-After real Markdown content is reviewed, run from this `ai/` directory:
-
-```text
-xelatex -interaction=nonstopmode -halt-on-error -output-directory=build AI_Audit_Report.tex
-xelatex -interaction=nonstopmode -halt-on-error -output-directory=build AI_Critique.tex
-```
-
-The resulting PDFs are working outputs until the student reviews them visually and copies the final versions to the submission package.
+The student should review all files for privacy before any publication. The PDF export and source audit contain personal information; treat them as local working documents until reviewed.

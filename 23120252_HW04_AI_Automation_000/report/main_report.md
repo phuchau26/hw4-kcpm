@@ -1,43 +1,33 @@
-# HW04 — Automation Testing
+# HW04 — Main technical report (working draft)
 
-**Student:** Nguyễn Phúc Hậu  
-**Student ID:** 23120252  
-**Class:** CQ2023/31  
-**Course:** Kiểm thử phần mềm  
-**Status:** Project Initialization only
+This Markdown overview and the [LaTeX source](latex/main.tex) document the same historical baseline. Student review and submission tasks remain open; this is not a declaration that the assignment is complete.
 
-## 1. Scope and feature selection
+## Objectives, SUT and traceability
 
-The three web features are fixed by HW02: `A-FR03`, `B-FR09`, and `C-FR14`. See `../supporting/feature_selection.md`.
+The assignment retains the HW02 web features FR-03 (forgot/reset password), FR-09 (coupon) and FR-14 (category administration). SRS FR-01, FR-12, FR-21–23 are consulted where relevant; mobile is excluded. EShop at baseline `85af3ba` comprises React/Vite web/admin clients, Express API and SQLite. [Coverage matrix](../supporting/final_automation_coverage.md) connects the SRS/HW02 case, objective, data, execution and assessment; [feasibility](../supporting/automation_feasibility.md) is an initial analysis of 127 cases, not proof they all execute.
 
-## 2. AI-generated automation scripts
+## Design and implementation
 
-TODO: document the step-by-step AI generation, the reviewed final scripts, at least 12 cases per feature, data-driven input files, assertion patterns, and cases that could not be automated.
+Playwright TypeScript uses external JSON for the three feature suites. Fixtures create identifiable isolated users/products/coupons/categories. API and SQLite are used for preparation and state checks; UI actions are executed in the browsers. Tests use one worker. Assertions cover visibility/count/text, type/state, API/database and focus/network as applicable. Roles/names are preferred when supported; some selectors, colors and error-location oracles remain uncertain. Hard assertions enforce prerequisites; soft assertions allow independent evidence collection. Category cleanup is based on verified IDs and stops with an explicit warning when POST identity is uncertain. Prior integrity/snapshot checks cover only the tables and runs documented in the reviews.
 
-## 3. Human review and AI gap analysis
+## Historical execution results
 
-TODO: record fragile selectors, waits, missing assertions or edge cases, and the reason for each AI miss. Do not complete this section from assumptions.
+| Feature | IDs | Chromium PASS/FAIL | Firefox PASS/FAIL | WebKit PASS/FAIL |
+|---|---:|---:|---:|---:|
+| FR03 | 16 | 6/10 | 6/10 | 5/11 |
+| FR09 | 13 | 9/4 | 9/4 | 9/4 |
+| FR14 | 16 | 12/4 | 12/4 | 12/4 |
 
-## 4. Browser execution and HTML reports
+The nine actual reports contain 135 executions, 80 PASS, 55 FAIL and 0 SKIP. See the [per-execution evidence manifest](../supporting/evidence_manifest.csv). FAIL denotes assertion outcome, not an automatic confirmed SUT defect. AI's internal assessment recorded 9 FR03, 12 FR09 and 12 FR14 candidates, with B-TC-015's monetary oracle partial and separately identified in the matrix. Neither script counts nor those assessments prove 36 fully eligible cases; case-by-case review remains necessary.
 
-TODO: add nine or more real browser runs, report paths, visible `Run by: 23120252`, ISO timestamps, and pass/fail totals.
+## Defects, limitations and isolation
 
-## 5. Defects and GitHub Issues
+FR14 C-TC-009 observed creation of an empty category where validation was expected. FR09 percentage calculation and minimum boundary, and FR03 OTP length/confirmation/email type, have defect drafts in `bugs/`; check requirement and report evidence for each claim. Color, heading, focus and session observations have stated limitations. FR03 policy diagnostic variants contain confounding characteristics; WebKit focus behavior has not been checked across alternative configurations. Backend initialization can reset SQLite; run only against the designated disposable copy. Cleanup refuses uncertain identity rather than deleting unknown data.
 
-TODO: include genuine failures only, with links and screenshots where applicable.
+## AI assistance, review and privacy
 
-## 6. Demo video and Agent Skill
+Student instructions and decisions are distinct from AI edits. The 23 AI artifacts have 4 VALID and 19 INCOMPLETE decisions; the verdicts do not automatically approve every test, result, eligibility claim or public report. See [audit](../ai/AI_Audit_Report.md), [critique draft](../ai/AI_Critique.md), and [prompt log](../ai/prompt_log.md). AI-03 signature/date are student responsibilities. Report data and screenshots underwent preliminary scanning and inspection, but no absolute privacy guarantee follows. Some report copies were pushed before final human privacy review; privacy review and any remediation remain open. Raw authentication traces stay local.
 
-TODO: add the real unlisted YouTube link and describe the automation skill demonstration.
+## Conclusion and outstanding work
 
-## 7. AI Critique and AI Audit
-
-The working files are `../ai/AI_Critique.md`, `../ai/AI_Critique.pdf`, `../ai/AI_Audit_Report.md`, and `../ai/AI_Audit_Report.pdf` after real content is reviewed. The initialization phase records no fabricated output, verdict, or critique.
-
-## 8. Git history
-
-TODO: attach `../git_log.txt` exported from real history. Only commits changing test-script files count toward the HW04 minimum of eight.
-
-## 9. Self-assessment
-
-TODO: complete the rubric table in `../README.md` only after the student reviews the real deliverables.
+The implementation and execution evidence are real, but complete-oracle coverage, privacy acceptance, genuine demo video, issue publication, self-assessment and final packaging remain unresolved. Eight history commits changed test scripts; `114741c` is the later documentation/evidence synchronization commit. Setup and execution commands, with verification status, are in the [README](../README.md). This documentation session did not rerun the full suite, stage, commit, push, create issues, or produce a video or ZIP.

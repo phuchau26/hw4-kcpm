@@ -1,66 +1,49 @@
-# HW04-AI — Automation Testing
+# HW04 — Automation Testing
 
-## Student information
+Playwright automation for the three EShop web features selected in HW02: **FR-03** forgot/reset password (Pool A), **FR-09** discount coupons (Pool B), and **FR-14** category management (Pool C). The SUT SRS is the EShop `README.md` at baseline `85af3ba875c88283615e22cb108f13e2fccaf0e9`; related requirements include FR-01, FR-12, FR-21–23 where identified in the [coverage matrix](supporting/final_automation_coverage.md). Mobile is outside scope.
 
-| Field | Value |
-|---|---|
-| Student | Nguyễn Phúc Hậu |
-| Student ID | 23120252 |
-| Class / Cohort | CQ2023/31 |
-| Course | Kiểm thử phần mềm |
-| SUT | EShop web frontend |
-| SUT baseline | `85af3ba875c88283615e22cb108f13e2fccaf0e9` (carried from HW02 scope) |
-| Initialization status | Project Initialization only; no HW04 execution performed |
+## Status and evidence
 
-## Confirmed feature scope
+There are 45 implemented case IDs (16/13/16), each executed in three browsers in the historical baseline: 135 executions, 80 PASS, 55 FAIL, 0 SKIP. A failed automation assertion is not automatically a confirmed SUT defect. AI's internal candidate assessment is FR03 9, FR09 12, FR14 12; B-TC-015 has a partial monetary oracle and the matrix lists it separately. This classification is not a student/lecturer eligibility decision; 36 full-oracle cases have not been established. See [coverage](supporting/final_automation_coverage.md), [technical audit](supporting/final_technical_audit.md), and [evidence manifest](supporting/evidence_manifest.md). Some audit text describes earlier stages; use its dated sections for historical context.
 
-HW04 requires the same three web features selected in HW02, one from each web pool:
+## Stack and preparation
 
-| Pool | Feature | Source |
-|---|---|---|
-| A | `A-FR03` — Forgot/reset password, two-step web flow | `supporting/feature_selection.md`; HW02 `supporting/scope.md` |
-| B | `B-FR09` — Discount coupon in web checkout | `supporting/feature_selection.md`; HW02 `supporting/scope.md` |
-| C | `C-FR14` — Category management on Admin Web | `supporting/feature_selection.md`; HW02 `supporting/scope.md` |
+Node.js (historical runtime v24.11.0), npm, TypeScript, Playwright Test, Chromium, Firefox and WebKit. The SUT uses React/Vite frontends, an Express API, and SQLite. From this directory:
 
-Pool D mobile work is excluded from HW04.
+```powershell
+npm ci
+npx playwright install chromium firefox webkit
+```
 
-## Test summary — to be completed after implementation
+Installation commands are standard but **not rerun during this documentation session**. Existing dependencies and browsers were used in historical executions. Use a disposable isolated copy of EShop. The backend initializes/reseeds its SQLite database on startup; never point it at the original database. Historical copy layout is `../hw04-local-runtime/fr14-close/eshop-sut`, with API on 3000, web on 5173, admin on 5174. Follow the SUT's `setup_guide.md`; preparing a replacement runtime on a different machine is not yet verified. Each suite checks isolation; FR03/FR09 require the exact SQLite path hard-coded in the scripts. Do not assume Cloud can execute without recreating that layout and isolated credentials.
 
-| Metric | Value |
-|---|---:|
-| Features | 3 |
-| Test cases automated | TODO |
-| Test cases executed | TODO |
-| Passed | TODO |
-| Failed | TODO |
-| Browser runs | TODO; minimum 9 |
-| Bugs | TODO; genuine defects only |
-| Demo video | TODO — unlisted YouTube link |
+Set environment variables locally without committing their values:
 
-## Required self-assessment
+```powershell
+$env:HW04_ISOLATED_RUNTIME = 'yes'
+$env:HW04_ISOLATED_SQLITE = (Resolve-Path '../hw04-local-runtime/fr14-close/eshop-sut/backend/database.sqlite').Path
+# Set HW04_USER_EMAIL and HW04_USER_PASSWORD for FR09.
+# Set HW04_ADMIN_EMAIL and HW04_ADMIN_PASSWORD for FR14.
+# C-TC-041 additionally requires isolated ordinary-user credentials.
+```
 
-| Criterion | Maximum | Self-assessed grade |
-|---|---:|---:|
-| Task 1 — Feature A | 25 | TODO |
-| Task 1 — Feature B | 25 | TODO |
-| Task 1 — Feature C | 25 | TODO |
-| Task 2 — Demo video | 15 | TODO |
-| Agent Skills | 10 | TODO |
-| **Total** | **100** | **TODO** |
+Credential variables must contain only accounts in the disposable runtime. The setup above is documented from code and prior runs; it was **not executed in this documentation session**. Consult the scripts for exact prerequisites and do not put secrets in reports or Git.
 
-## Initialization boundary
+## Execution
 
-This repository contains templates and traceability scaffolding only. It intentionally does not contain automation scripts, completed test cases, execution results, HTML reports, screenshots, bug claims, video links, self-assessed scores, or fabricated Git history.
+External data: `test-data/A-FR03_batch1.json`, `B-FR09_batch1.json`, `C-FR14_pilot.json`; the coverage matrix maps source case IDs and test objectives. FR03 creates unique accounts, FR09 unique product/coupon fixtures, and FR14 tracks category IDs. Setup may use API/SQLite and UI performs the tested actions; cleanup refuses uncertain identity rather than deleting unrelated rows. One worker is configured because the database is shared.
 
-See `supporting/hw04_requirements_matrix.md` for the official requirement mapping, `supporting/reuse_inventory.md` for reuse decisions, and `ai/template_mapping.md` for the complete AI-template comparison.
+```powershell
+# Listing only, no test execution:
+npx playwright test --list
+# One browser/run at a time; use firefox or webkit in place of chromium:
+node automation/run-report.cjs A-FR03 chromium full public
+node automation/run-report.cjs B-FR09 chromium full public
+node automation/run-report.cjs C-FR14 chromium full public
+```
 
-## Planned submission locations
+The report commands are the existing historical runner and were **not rerun in this documentation session**. They execute tests and require the isolated SUT and variables above. `public` disables trace/video but is not a privacy guarantee. Each invocation creates a fresh timestamped HTML report under `reports/html/public/full/<feature>/<browser>/`, with student ID and ISO timestamp. Prior checked copies and attachments are linked in [evidence manifest](supporting/evidence_manifest.csv). Raw authentication-related evidence must stay local. Reports and screenshots still require student privacy review.
 
-- Main report: `report/main_report.md` and the later-built PDF from `report/latex/`.
-- Automation source: `automation/features/`.
-- Separate data files: `test-data/`.
-- Browser HTML reports: `reports/html/`.
-- AI records: `ai/`.
-- Bug evidence and issue captures: `bugs/`.
-- Demo and repository links: `demo/` and `submission/`.
-- Git log export: `git_log.txt` after real script commits exist.
+## AI and remaining work
+
+The student instructed and reviewed AI work; AI generated and refined scripts and documentation. Confirmed decisions and limitations are in [AI Audit](ai/AI_Audit_Report.md), working AI-02 and [prompt log](ai/prompt_log.md). AI-03 personal confirmation, date and signature remain for the student. [AI critique](ai/AI_Critique.md) is an AI-assisted draft for student review. Remaining tasks include review of result/eligibility claims, report privacy and any correction of already-synchronized information, GitHub issues with screenshot evidence if approved, a genuine Vietnamese demo, student self-assessment, and final submission packaging. No issue, video or ZIP is created by this documentation step.

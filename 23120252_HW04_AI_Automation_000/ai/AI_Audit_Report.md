@@ -30,10 +30,10 @@ Add one row per AI-generated artifact. Keep the prompt and output verbatim or in
 | Metric | Count | Percentage |
 |---|---:|---:|
 | Total artifact records (including pending) | 23 | 100% |
-| PENDING HUMAN REVIEW | 4 | 17.39% |
-| VALID | 3 | 13.04% |
+| PENDING HUMAN REVIEW | 0 | 0% |
+| VALID | 4 | 17.39% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 16 | 69.57% |
+| INCOMPLETE | 19 | 82.61% |
 
 ## 5. Conclusion
 
@@ -55,7 +55,7 @@ TODO: 80–150 words on when AI should and should not be used for this work, gro
 
 | Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
 |---|---|---|---|---|---|
-| ART004 | Codex gpt-6.1-terra; HW04-I005; time not available | AI-03_AI_Disclosure_Form_Working.docx and template_mapping.md | PENDING HUMAN REVIEW | Instructor direction in HW04-I005; template copied and partially completed using documented project facts | None recorded yet |
+| ART004 | Codex gpt-6.1-terra; HW04-I005; time not available | AI-03_AI_Disclosure_Form_Working.docx and template_mapping.md | VALID | Student review 2026-12-06 12:32:29 +0700: The original AI-03 template was copied and populated with evidence-backed information; 53 paragraphs, 2 tables and 1 section were preserved, and only word/document.xml differed in the package comparison. Original task did not visually render the document. The student must complete personal confirmation, date and signature. | No direct student code change recorded; personal confirmation, date and signature remain the student responsibility. |
 
 ## Logging infrastructure artifact ART005
 
@@ -189,7 +189,7 @@ Current totals after I022: 22 interactions, 20 artifacts, all 20 pending human r
 
 | Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
 |---|---|---|---|---|---|
-| ART021 | OpenAI Codex GPT-6; HW04-I023; 2026-12-05 13:38 +07:00 | FR03 three password-class tests and revised negative case; FR09 B-TC-036 reserve; final coverage matrix, review updates, defect drafts and redacted report candidates; local checkpoint 7 | PENDING HUMAN REVIEW | SRS FR-01/03/21/23, HW02 A/B source cases, 6 new sequential full-suite browser runs, report inspection and 5-table isolated SQLite hashes. Only 33 fully eligible AI candidates; FR03 confirmation and alert oracle remain blockers | None recorded yet |
+| ART021 | OpenAI Codex GPT-6; HW04-I023; 2026-12-05 13:38 +07:00 | FR03 three password-class tests and revised negative case; FR09 B-TC-036 reserve; final coverage matrix, review updates, defect drafts and redacted report candidates; local checkpoint 7 | INCOMPLETE | Student review 2026-12-06 12:32:29 +0700: Coverage analysis recorded 45 implemented scripts, 33 technically eligible AI candidates, one additional partial-oracle case and 11 supplementary cases. FR03 had only 9 eligible candidates, so 12 eligible cases per feature were not established. Scripts are not equivalent to fully eligible cases. | Subsequent refinement is recorded in later interactions; student instruction and review remain separate from AI implementation. |
 
 Current totals after I023: 23 interactions, 21 artifacts, all 21 pending human review; I002 and I007 have no artifact row.
 
@@ -197,12 +197,12 @@ Current totals after I023: 23 interactions, 21 artifacts, all 21 pending human r
 
 | Artifact ID | Prompt + tool + time | AI output | Verdict | Reasoning | Student fix |
 |---|---|---|---|---|---|
-| ART022 | OpenAI Codex GPT-6.1; HW04-I024; 2026-12-05 Asia/Saigon; exact time not recorded | Official requirements note and partial FR03 review in supporting/final_automation_coverage.md; checkpoint 8 | PENDING HUMAN REVIEW | Official HW04 pp. 3–4 and 6; existing password-policy script and reports; further experiments and audit remain unfinished | None recorded yet |
+| ART022 | OpenAI Codex GPT-6.1; HW04-I024; 2026-12-05 Asia/Saigon; exact time not recorded | Official requirements note and partial FR03 review in supporting/final_automation_coverage.md; checkpoint 8 | INCOMPLETE | Student review 2026-12-06 12:32:29 +0700: At I024 controlled experiments, WebKit verification, final technical audit and submission checklist were incomplete; later I025 work is subsequent refinement and is not attributed retroactively to I024. | Subsequent I025 diagnostics and audit were performed by AI following the student request. |
 
 ## ART023 — Controlled FR03 and final technical audit
 
 | Artifact ID | Prompt + tool + time | AI output | Verdict | Reasoning | Student fix |
 |---|---|---|---|---|---|
-| ART023 | OpenAI Codex GPT-6.1; HW04-I025; 2026-12-05 14:02 +07:00 | Chromium password-policy and WebKit focus probes; coverage update, final technical audit, human review guide | PENDING HUMAN REVIEW | HW04 official pp.3–7, FR-01/03, real isolated UI diagnostics and existing nine report candidates; policy and keyboard confounding remain | None recorded yet |
+| ART023 | OpenAI Codex GPT-6.1; HW04-I025; 2026-12-05 14:02 +07:00 | Chromium password-policy and WebKit focus probes; coverage update, final technical audit, human review guide | INCOMPLETE | Student review 2026-12-06 12:32:29 +0700: Controlled password-policy diagnostics had confounding variables. WebKit keyboard/focus behavior was investigated but not fully verified under alternative browser or platform configurations. AI disclosed the limitations and did not claim unsupported defects. | No additional student code change is claimed; further independent configuration checks remain open. |
 
 Totals: 25 interactions, 23 artifacts, 23 pending human review; I002 and I007 have no artifact row.
