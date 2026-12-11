@@ -11878,3 +11878,82 @@ Việc còn lại: bạn kiểm tra chênh lệch 16 hàng audit; hoàn tất c�
 
 - **Affected paths:** README.md, ai/ audit and critique, report/, supporting/ coverage/evidence/quality audit, git_log.txt.
 - **Human review:** Group F verdicts student-confirmed; new documentation awaits student review. No duplicate audit artifact was registered under the explicit 23-record constraint.
+
+
+## HW04-I038
+
+- **Tool/model:** OpenAI Codex (model identifier not independently exposed)
+- **Date/time:** 2026-12-07 21:38:02 +0700 Asia/Saigon
+- **User prompts (verbatim):**
+
+> push lên master hết
+
+> kéo code mới nhất về
+
+- **AI final response (verbatim):**
+
+Đã fetch `origin/master`: trước khi push, remote không có commit mới hơn local nên không cần merge. Sau đó mình đã push các thay đổi HW04 lên `master` theo yêu cầu trước; không dùng force.
+
+SHA kiểm tra trực tiếp trên GitHub và local HEAD: **`0afa18a2816d4275ffde067c784bc5f8ae552616`**.
+
+Bản trên GitHub gồm tài liệu, audit, manifest và PDF đã cập nhật. Tên, email và đường dẫn máy trong các tệp mới đã được che; bản gốc và nhật ký của lần đồng bộ này vẫn nằm local dưới dạng thay đổi chưa commit. Mã số sinh viên vẫn có trong evidence theo yêu cầu bài. Lịch sử GitHub cũ vẫn chứa thông tin đã công khai trước đó.
+
+- **Affected paths:** Git history, selected HW04 documentation and ai/prompt_log.md.
+- **Human review:** Existing verdicts unchanged; routine synchronization creates no audit artifact.
+
+
+## HW04-I039
+
+- **Tool/model:** OpenAI Codex (model identifier not independently exposed)
+- **Date/time:** 2026-12-07 21:47:55 +0700 Asia/Saigon
+- **User prompt (privacy redactions marked):**
+
+# HW04 — Chụp và kiểm kê minh chứng còn thiếu
+
+Làm việc trong repo `phuchau26/hw4-kcpm`, thư mục `[REDACTED_STUDENT_ID]_HW04_AI_Automation_000`. Commit gần nhất đã xác minh trên `master` là `0afa18a2816d4275ffde067c784bc5f8ae552616`. Kiểm tra HEAD và `git status` trước khi làm. Giữ nguyên các chỉnh sửa local chưa commit, bản gốc chưa che và toàn bộ verdict Human Review.
+
+## 1. Xác định đúng ảnh còn thiếu
+
+Đọc đề trong `De/`, checklist nộp bài, evidence manifest, báo cáo chính và các nháp issue. Đối chiếu với ảnh hiện có trong `evidence/`, `bugs/` và tệp đính kèm trong HTML report. Dùng lại ảnh thật nếu đúng case, rõ nội dung và đã che thông tin cần thiết.
+
+Ưu tiên minh chứng cho các sai lệch FR03 đã có căn cứ:
+- `A-TC-001`: kết quả cho thấy độ dài OTP thực tế và kỳ vọng. Dùng assertion hoặc HTML report để thấy **số chữ số**, che toàn bộ giá trị OTP.
+- `A-TC-037`: kết quả cho thấy thiếu `h1` ở hai bước. Ưu tiên assertion hoặc phần kiểm tra DOM giúp người chấm thấy số lượng thực tế.
+- `A-TC-035`: bước 2 thiếu trường xác nhận mật khẩu.
+- `A-TC-003`: kết quả kiểm tra thuộc tính `type` của trường email.
+
+Chỉ bổ sung ảnh FR09/FR14 nếu checklist hoặc manifest chỉ ra một mục cụ thể còn thiếu. Một ca FAIL chưa đủ căn cứ thì ghi là cần rà soát thêm.
+
+## 2. Chụp ảnh thật và bảo vệ thông tin
+
+Dùng EShop local với dữ liệu thử cô lập. Chụp từ lần quan sát thực tế hoặc từ HTML report thật đã lưu, tùy loại minh chứng cần bổ sung. Mỗi ảnh phải thấy được hành vi hoặc kết quả đang chứng minh. Ghi rõ nguồn ảnh, browser, case ID và thời điểm. Nếu chụp lại từ báo cáo cũ, ghi riêng thời điểm chạy test và thời điểm chụp ảnh.
+
+Che OTP, mật khẩu, token, cookie, email, tên và đường dẫn máy trước khi lưu bản dùng để nộp. Giữ mã số sinh viên ở nơi đề yêu cầu. Giữ ảnh gốc riêng ở local và đặt bản đã che vào thư mục minh chứng theo quy ước hiện có. Kiểm tra từng ảnh ở kích thước đầy đủ sau khi che.
+
+Nếu GitHub Issue đã tồn tại, kiểm tra link và chụp trang issue có nội dung cùng ảnh đính kèm để làm minh chứng nộp. Nếu chưa có issue, chuẩn bị ảnh đã che và ghi trạng thái “chờ đăng issue”. Không mở issue mới trong lần này.
+
+## 3. Cập nhật manifest và bàn giao
+
+Thêm hoặc cập nhật các dòng ảnh trong manifest và liên kết tương ứng trong hồ sơ lỗi. Giữ nguyên số liệu chạy test cũ và verdict đã chốt. Xác minh mọi đường dẫn ảnh đều tồn tại và mở được.
+
+Cuối cùng, trả về bảng gồm: case hoặc issue, ảnh dùng lại hay mới chụp, đường dẫn bản đã che, nguồn minh chứng và mục nào còn thiếu cùng lý do. Liệt kê các tệp đã sửa. Không stage, commit, push, đăng issue hoặc quay video trong lần này.
+
+- **AI final response (verbatim; workspace paths redacted):**
+
+Đã kiểm kê và bổ sung **5 ảnh assertion thật** cho 4 case FR03. Các ảnh được chụp từ HTML report Chromium đã lưu, không chạy lại test; report chạy ngày **05/12/2026**, còn ảnh được chụp ngày **07/12/2026**. Thời điểm UTC chính xác và đường dẫn nguồn được ghi trong [manifest]([REDACTED_WORKSPACE_PATH]/HW04/supporting/evidence_manifest.md).
+
+| Case | Ảnh | Nội dung quan sát | Còn thiếu |
+|---|---|---|---|
+| A-TC-001 | [Mới chụp]([REDACTED_WORKSPACE_PATH]/HW04/evidence/screenshots/fr03/A-TC-001-chromium-assertion.png) | Độ dài OTP kỳ vọng 6, thực tế 4; không hiện giá trị OTP. | Chờ review và đăng issue. |
+| A-TC-003 | [Mới chụp]([REDACTED_WORKSPACE_PATH]/HW04/evidence/screenshots/fr03/A-TC-003-chromium-assertion.png) | Type kỳ vọng `email`, thực tế `text`. | Chờ review và đăng issue. |
+| A-TC-035 | [Mới chụp]([REDACTED_WORKSPACE_PATH]/HW04/evidence/screenshots/fr03/A-TC-035-chromium-assertion.png) | Bước 2 có 1 password input thay vì 2. | Chờ review và đăng issue. |
+| A-TC-037 | [Bước 1]([REDACTED_WORKSPACE_PATH]/HW04/evidence/screenshots/fr03/A-TC-037-chromium-assertion-step1.png), [bước 2]([REDACTED_WORKSPACE_PATH]/HW04/evidence/screenshots/fr03/A-TC-037-chromium-assertion-step2.png) | Cả hai assertion nhận 0 `h1`, kỳ vọng 1. | Chờ review và đăng issue. |
+
+Đã kiểm tra từng ảnh ở kích thước đầy đủ. Hai ảnh đầu được giới hạn khung chụp để loại email mẫu và mã không cần thiết; bản chụp đầy đủ được giữ riêng trong runtime local. Đây vẫn là kiểm tra privacy sơ bộ, cần bạn review trước khi đăng. GitHub hiện không có issue nào, nên chưa có ảnh trang issue; không bổ sung ảnh FR09/FR14 vì chưa xác định được mục thiếu cụ thể.
+
+Các tệp đã cập nhật: `supporting/evidence_manifest.csv`, `supporting/evidence_manifest.md`, bốn draft lỗi FR03 tương ứng, `.gitignore`, thư mục `evidence/screenshots/fr03/`, và AI Audit/log. Đã xác minh 135 dòng manifest, mọi đường dẫn ảnh tồn tại và mở được. Kết quả test và 23 verdict cũ được giữ nguyên; **ART024 đang PENDING HUMAN REVIEW** cho bộ minh chứng mới. Markdown và DOCX audit khớp 24 ID/verdict; các PDF audit/báo cáo cũ vẫn ghi 23 artifact và cần đồng bộ sau review.
+
+HEAD vẫn là `0afa18a2816d4275ffde067c784bc5f8ae552616`; index trống. Không stage, commit, push, tạo issue hay quay video.
+
+- **Affected paths:** evidence/screenshots/fr03, supporting/evidence_manifest.*, bugs/FR03-*-draft.md, .gitignore, ai/AI_Audit_Report.md, ai/AI-02_AI_Audit_Report_Working.docx, ai/prompt_log.md.
+- **Human review:** ART024 PENDING HUMAN REVIEW; previous 23 verdicts unchanged.

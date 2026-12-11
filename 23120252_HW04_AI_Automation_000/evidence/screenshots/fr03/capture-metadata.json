@@ -1,0 +1,49 @@
+[
+  {
+    "case": "A-TC-001",
+    "name": "A-TC-001-chromium-assertion.png",
+    "source": "reports/html/public/full/A-FR03/chromium/2026-12-05T06-27-56-381Z-CiayeD-redacted/index.html",
+    "browser": "chromium",
+    "capturedAt": "2026-12-07T14:45:56.148Z",
+    "assertionBlock": 0,
+    "step": null,
+    "masking": "Cropped to assertion outcome before code and sample email; original full assertion retained locally."
+  },
+  {
+    "case": "A-TC-003",
+    "name": "A-TC-003-chromium-assertion.png",
+    "source": "reports/html/public/full/A-FR03/chromium/2026-12-05T06-27-56-381Z-CiayeD-redacted/index.html",
+    "browser": "chromium",
+    "capturedAt": "2026-12-07T14:45:56.448Z",
+    "assertionBlock": 0,
+    "step": null,
+    "masking": "Cropped to assertion outcome before code and sample email; original full assertion retained locally."
+  },
+  {
+    "case": "A-TC-035",
+    "name": "A-TC-035-chromium-assertion.png",
+    "source": "reports/html/public/full/A-FR03/chromium/2026-12-05T06-27-56-381Z-CiayeD-redacted/index.html",
+    "browser": "chromium",
+    "capturedAt": "2026-12-07T14:45:26.774Z",
+    "assertionBlock": 2,
+    "step": null
+  },
+  {
+    "case": "A-TC-037",
+    "name": "A-TC-037-chromium-assertion-step1.png",
+    "source": "reports/html/public/full/A-FR03/chromium/2026-12-05T06-27-56-381Z-CiayeD-redacted/index.html",
+    "browser": "chromium",
+    "capturedAt": "2026-12-07T14:45:27.124Z",
+    "assertionBlock": 0,
+    "step": 1
+  },
+  {
+    "case": "A-TC-037",
+    "name": "A-TC-037-chromium-assertion-step2.png",
+    "source": "reports/html/public/full/A-FR03/chromium/2026-12-05T06-27-56-381Z-CiayeD-redacted/index.html",
+    "browser": "chromium",
+    "capturedAt": "2026-12-07T14:45:27.210Z",
+    "assertionBlock": 1,
+    "step": 2
+  }
+]

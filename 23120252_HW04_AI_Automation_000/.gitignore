@@ -30,3 +30,8 @@ report/latex/build/
 !evidence/screenshots/.gitkeep
 !bugs/screenshots/.gitkeep
 !bugs/github-issues/.gitkeep
+
+# Selected, reviewed FR03 submission screenshot candidates (no raw captures).
+!evidence/screenshots/fr03/
+!evidence/screenshots/fr03/*.png
+!evidence/screenshots/fr03/capture-metadata.json

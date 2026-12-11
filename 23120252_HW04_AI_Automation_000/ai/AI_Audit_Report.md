@@ -29,11 +29,11 @@ Add one row per AI-generated artifact. Keep the prompt and output verbatim or in
 
 | Metric | Count | Percentage |
 |---|---:|---:|
-| Total artifact records (including pending) | 23 | 100% |
-| PENDING HUMAN REVIEW | 0 | 0% |
-| VALID | 4 | 17.39% |
+| Total artifact records (including pending) | 24 | 100% |
+| PENDING HUMAN REVIEW | 1 | 4.17% |
+| VALID | 4 | 16.67% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 19 | 82.61% |
+| INCOMPLETE | 19 | 79.17% |
 
 ## 5. Conclusion
 
@@ -206,3 +206,10 @@ Current totals after I023: 23 interactions, 21 artifacts, all 21 pending human r
 | ART023 | OpenAI Codex GPT-6.1; HW04-I025; 2026-12-05 14:02 +07:00 | Chromium password-policy and WebKit focus probes; coverage update, final technical audit, human review guide | INCOMPLETE | Student review 2026-12-06 12:32:29 +0700: Controlled password-policy diagnostics had confounding variables. WebKit keyboard/focus behavior was investigated but not fully verified under alternative browser or platform configurations. AI disclosed the limitations and did not claim unsupported defects. | No additional student code change is claimed; further independent configuration checks remain open. |
 
 Totals: 25 interactions, 23 artifacts, 23 pending human review; I002 and I007 have no artifact row.
+
+
+## Evidence inventory and FR03 assertion captures — ART024
+
+| Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
+|---|---|---|---|---|---|
+| ART024 | OpenAI Codex; HW04-I039; 2026-12-07 21:46:52 +0700 | Five FR03 assertion screenshots from existing Chromium report; updated evidence manifest and four defect drafts | PENDING HUMAN REVIEW | Awaiting student review of screenshot provenance, privacy, source assertions and issue suitability; no test rerun or existing verdict change. | None recorded yet |
