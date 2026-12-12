@@ -1,0 +1,2 @@
+feature,case_id,browser,run_id,report_path,status,iso_timestamp,run_by,notes
+# TODO: populate only from real execution.

@@ -47,3 +47,15 @@ The report commands are the existing historical runner and were **not rerun in t
 ## AI and remaining work
 
 The student instructed and reviewed AI work; AI generated and refined scripts and documentation. Confirmed decisions and limitations are in [AI Audit](ai/AI_Audit_Report.md), working AI-02 and [prompt log](ai/prompt_log.md). AI-03 personal confirmation, date and signature remain for the student. [AI critique](ai/AI_Critique.md) is an AI-assisted draft for student review. Remaining tasks include review of result/eligibility claims, report privacy and any correction of already-synchronized information, GitHub issues with screenshot evidence if approved, a genuine Vietnamese demo, student self-assessment, and final submission packaging. No issue, video or ZIP is created by this documentation step.
+
+## Self-assessment — student action required
+
+| Rubric item | Student score | Evidence / student rationale |
+|---|---:|---|
+| Automation scripts, data and review | PENDING | Coverage matrix and feature reviews |
+| Browser reports and defect evidence | PENDING | Evidence manifest and bug drafts; privacy review pending |
+| Demo and authorship | PENDING | Actual student recording/link required |
+| AI audit, critique and Agent Skill | PENDING | AI-02, critique draft, skill sources; student review required |
+| Documentation, repository and submission | PENDING | Quality audit, public Git history, final ZIP not yet prepared |
+
+Scores and grading weights must be filled by the student against the official rubric; this table does not claim a grade. AI Audit currently records 24 IDs: 5 VALID, 19 INCOMPLETE, 0 INVALID and 0 PENDING. ART024 VALID accepts the screenshot artifact only, not technical eligibility, defect confirmation or privacy clearance.

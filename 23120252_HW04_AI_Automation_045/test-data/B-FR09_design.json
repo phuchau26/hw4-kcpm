@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "status": "PROVISIONAL - NOT EXECUTION DATA",
+  "feature": "B-FR09",
+  "cases": [
+    {
+      "id": "B-TC-001",
+      "origin": "HW02",
+      "input": "`CP10`, `T400`, usage 0, JWT `U1`",
+      "preconditions": "`PROC-APPLY-WEB`",
+      "expected": "Accept; discount `40,000 ₫`; final `360,000 ₫`; UI hiển thị hai giá trị",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user, cart total and coupon/usage fixture; source expected result is oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_B_test_basis.md:1002; supporting/sut_exploration.md"
+    },
+    {
+      "id": "B-TC-002",
+      "origin": "HW02",
+      "input": "`CF50`, `T600`, usage 0, JWT `U1`",
+      "preconditions": "`PROC-APPLY-WEB`",
+      "expected": "Accept; discount `50,000 ₫`; final `550,000 ₫`",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user, cart total and coupon/usage fixture; source expected result is oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_B_test_basis.md:1003; supporting/sut_exploration.md"
+    },
+    {
+      "id": "B-TC-003",
+      "origin": "HW02",
+      "input": "Code `NOTEXIST`; các state khác nominal",
+      "preconditions": "`PROC-APPLY-WEB`",
+      "expected": "Reject; không tạo coupon discount; tổng không đổi bởi code này",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user, cart total and coupon/usage fixture; source expected result is oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_B_test_basis.md:1004; supporting/sut_exploration.md"
+    },
+    {
+      "id": "B-TC-004",
+      "origin": "HW02",
+      "input": "`COFF`; các state khác nominal",
+      "preconditions": "`PROC-APPLY-WEB`",
+      "expected": "Reject; không tạo coupon discount",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user, cart total and coupon/usage fixture; source expected result is oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_B_test_basis.md:1005; supporting/sut_exploration.md"
+    },
+    {
+      "id": "B-TC-009",
+      "origin": "HW02",
+      "input": "`CEXP`, thời điểm hiện tại rõ ràng sau expiry",
+      "preconditions": "`PROC-APPLY-WEB`",
+      "expected": "Reject vì hết hạn; không discount",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user, cart total and coupon/usage fixture; source expected result is oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_B_test_basis.md:1015; supporting/sut_exploration.md"
+    },
+    {
+      "id": "B-TC-013",
+      "origin": "HW02",
+      "input": "`299,999 ₫`",
+      "preconditions": "`PROC-APPLY-WEB`",
+      "expected": "Reject vì dưới minimum `300,000 ₫`",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user, cart total and coupon/usage fixture; source expected result is oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_B_test_basis.md:1026; supporting/sut_exploration.md"
+    },
+    {
+      "id": "B-TC-014",
+      "origin": "HW02",
+      "input": "`300,000 ₫`",
+      "preconditions": "`PROC-APPLY-WEB`",
+      "expected": "Threshold hợp lệ; accept; discount `30,000 ₫`; final `270,000 ₫`",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user, cart total and coupon/usage fixture; source expected result is oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_B_test_basis.md:1027; supporting/sut_exploration.md"
+    },
+    {
+      "id": "B-TC-015",
+      "origin": "HW02",
+      "input": "`300,001 ₫`",
+      "preconditions": "`PROC-APPLY-WEB`",
+      "expected": "Threshold hợp lệ và coupon được accept; không assert integer rounding của discount/final trong case này",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user, cart total and coupon/usage fixture; source expected result is oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_B_test_basis.md:1028; supporting/sut_exploration.md"
+    },
+    {
+      "id": "B-TC-022",
+      "origin": "HW02",
+      "input": "Chưa đăng nhập, truy cập trực tiếp `/checkout`",
+      "preconditions": "Mở URL trực tiếp rồi thử thao tác coupon/checkout",
+      "expected": "Không cho người chưa đăng nhập tiến hành checkout hoặc áp dụng coupon",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user, cart total and coupon/usage fixture; source expected result is oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_B_test_basis.md:1040; supporting/sut_exploration.md"
+    },
+    {
+      "id": "B-TC-023",
+      "origin": "HW02",
+      "input": "`CP10`; `0/1`",
+      "preconditions": "`PROC-APPLY-WEB`",
+      "expected": "Còn lượt; accept nếu C1–C4 valid",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user, cart total and coupon/usage fixture; source expected result is oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_B_test_basis.md:1046; supporting/sut_exploration.md"
+    },
+    {
+      "id": "B-TC-024",
+      "origin": "HW02",
+      "input": "`CP10`; `1/1`",
+      "preconditions": "`PROC-APPLY-WEB`",
+      "expected": "Reject vì đạt limit",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user, cart total and coupon/usage fixture; source expected result is oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_B_test_basis.md:1047; supporting/sut_exploration.md"
+    },
+    {
+      "id": "B-TC-030",
+      "origin": "HW02",
+      "input": "`CPC1`, value 1%; total `400,000 ₫`",
+      "preconditions": "`PROC-APPLY-WEB`",
+      "expected": "Accept; discount `4,000 ₫`; final `396,000 ₫`",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated user, cart total and coupon/usage fixture; source expected result is oracle",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_B_test_basis.md:1058; supporting/sut_exploration.md"
+    }
+  ]
+}

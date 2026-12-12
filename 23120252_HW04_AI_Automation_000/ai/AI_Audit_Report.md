@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| Student | [REDACTED_PERSONAL_DATA] |
+| Student | Nguyễn Phúc Hậu |
 | Student ID | 23120252 |
 | Class / Cohort | CQ2023/31 |
 | Assignment ID | HW04-AI |
@@ -29,11 +29,11 @@ Add one row per AI-generated artifact. Keep the prompt and output verbatim or in
 
 | Metric | Count | Percentage |
 |---|---:|---:|
-| Total artifact records (including pending) | 24 | 100% |
-| PENDING HUMAN REVIEW | 1 | 4.17% |
-| VALID | 4 | 16.67% |
+| Total artifact records (including pending) | 25 | 100% |
+| PENDING HUMAN REVIEW | 1 | 4% |
+| VALID | 5 | 20% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 19 | 79.17% |
+| INCOMPLETE | 19 | 76% |
 
 ## 5. Conclusion
 
@@ -212,4 +212,11 @@ Totals: 25 interactions, 23 artifacts, 23 pending human review; I002 and I007 ha
 
 | Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
 |---|---|---|---|---|---|
-| ART024 | OpenAI Codex; HW04-I039; 2026-12-07 21:46:52 +0700 | Five FR03 assertion screenshots from existing Chromium report; updated evidence manifest and four defect drafts | PENDING HUMAN REVIEW | Awaiting student review of screenshot provenance, privacy, source assertions and issue suitability; no test rerun or existing verdict change. | None recorded yet |
+| ART024 | OpenAI Codex; HW04-I039; 2026-12-07 21:46:52 +0700 | Five FR03 assertion screenshots from existing Chromium report; updated evidence manifest and four defect drafts | VALID | Student review 2026-12-11 09:20:00 +0700: The five assertion screenshots were successfully captured from actual historical Chromium HTML reports. Each image is traceable to its source execution, and the expected/actual observations are consistent with the corresponding assertions. The distinction between test execution date (05/12/2026) and screenshot capture date (07/12/2026) is properly documented. The limitations of each screenshot are explicitly disclosed. The evidence does not overclaim randomness, password mismatch behavior, or other unverified requirements. | Student Review: Accept ART024 as VALID. Preserve all documented limitations. Do not interpret this verdict as approval of the underlying test eligibility, confirmed defects, or final privacy clearance. |
+
+
+## Privacy history and exposure audit — ART025
+
+| Artifact ID | Prompt + tool + time | AI output | Verdict | Evidence-based reasoning | Student fix |
+|---|---|---|---|---|---|
+| ART025 | OpenAI Codex; HW04-I043; 2026-12-11 09:36:37 +0700 | supporting/final_privacy_audit.md: Git history, local/public exposure, backup and remediation assessment | PENDING HUMAN REVIEW | Awaiting student review of findings, scan limits, credential response and privacy decisions; no approval or remediation inferred. | None recorded yet |

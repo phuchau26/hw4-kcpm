@@ -1,0 +1,6 @@
+interface:
+  display_name: "HW04 Automation Testing Workflow"
+  short_description: "Trace and run isolated Playwright feature tests"
+  default_prompt: "Use $hw04-automation-testing-workflow to trace and review one web feature in an isolated test environment."
+policy:
+  allow_implicit_invocation: false

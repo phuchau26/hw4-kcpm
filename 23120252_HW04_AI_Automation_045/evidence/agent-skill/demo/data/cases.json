@@ -1,0 +1,7 @@
+[
+  {
+    "id": "A-TC-003",
+    "url": "http://127.0.0.1:5179/login",
+    "expectedInputType": "email"
+  }
+]

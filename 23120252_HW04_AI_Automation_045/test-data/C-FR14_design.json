@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "status": "PROVISIONAL - NOT EXECUTION DATA",
+  "feature": "C-FR14",
+  "cases": [
+    {
+      "id": "C-TC-001",
+      "origin": "HW02",
+      "input": "Hiển thị list có dữ liệu",
+      "preconditions": "Đăng nhập admin; mở tab Danh mục",
+      "expected": "Hiển thị đúng toàn bộ ID/name của fixture",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated admin/user and category/product fixtures; API or DB may assist setup",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_C_test_basis.md:919; supporting/sut_exploration.md"
+    },
+    {
+      "id": "C-TC-002",
+      "origin": "HW02",
+      "input": "Empty category list",
+      "preconditions": "Fixture không có category/product; mở tab Danh mục",
+      "expected": "Không có record giả; có icon/hình và message empty state thân thiện",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated admin/user and category/product fixtures; API or DB may assist setup",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_C_test_basis.md:920; supporting/sut_exploration.md"
+    },
+    {
+      "id": "C-TC-003",
+      "origin": "HW02",
+      "input": "ID/name fidelity",
+      "preconditions": "So sánh từng row UI với database snapshot",
+      "expected": "Mỗi row có đúng ID/name, không thiếu/thừa record",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated admin/user and category/product fixtures; API or DB may assist setup",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_C_test_basis.md:921; supporting/sut_exploration.md"
+    },
+    {
+      "id": "C-TC-004",
+      "origin": "HW02",
+      "input": "Render category markup an toàn",
+      "preconditions": "Seed name chứa `<img onerror>`; mở list",
+      "expected": "Markup hiển thị như text, không tạo element/execute script",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated admin/user and category/product fixtures; API or DB may assist setup",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_C_test_basis.md:922; supporting/sut_exploration.md"
+    },
+    {
+      "id": "C-TC-005",
+      "origin": "HW02",
+      "input": "Create nominal hợp lệ",
+      "preconditions": "UI nhập `Thiết bị đeo C-FR14`; submit",
+      "expected": "`N→N+1`; đúng một record mới; record cũ giữ nguyên và UI đọc lại được",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated admin/user and category/product fixtures; API or DB may assist setup",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_C_test_basis.md:923; supporting/sut_exploration.md"
+    },
+    {
+      "id": "C-TC-009",
+      "origin": "HW02",
+      "input": "Empty name và error placement",
+      "preconditions": "UI để trống rồi submit",
+      "expected": "Request không gửi; lỗi trong trang phía trên submit; database không đổi",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated admin/user and category/product fixtures; API or DB may assist setup",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_C_test_basis.md:927; supporting/sut_exploration.md"
+    },
+    {
+      "id": "C-TC-014",
+      "origin": "HW02",
+      "input": "Ký tự đặc biệt thông thường",
+      "preconditions": "Create `Phụ kiện & Cáp (USB-C)`",
+      "expected": "Accept theo rule non-empty; round-trip đúng text",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated admin/user and category/product fixtures; API or DB may assist setup",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_C_test_basis.md:932; supporting/sut_exploration.md"
+    },
+    {
+      "id": "C-TC-015",
+      "origin": "HW02",
+      "input": "Unicode",
+      "preconditions": "Create `Điện thoại_日本語_🙂`",
+      "expected": "Accept theo rule non-empty và đọc lại đúng text; ghi chú charset gap nếu reject",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated admin/user and category/product fixtures; API or DB may assist setup",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_C_test_basis.md:933; supporting/sut_exploration.md"
+    },
+    {
+      "id": "C-TC-016",
+      "origin": "HW02",
+      "input": "Markup payload",
+      "preconditions": "Create markup rồi mở list",
+      "expected": "Nếu render, hiển thị text và không thực thi script; mutation chỉ tác động một record",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated admin/user and category/product fixtures; API or DB may assist setup",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_C_test_basis.md:934; supporting/sut_exploration.md"
+    },
+    {
+      "id": "C-TC-041",
+      "origin": "HW02",
+      "input": "User login vào Admin",
+      "preconditions": "Login Admin Web bằng account user",
+      "expected": "UI từ chối và không hiển thị Admin subsystem",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated admin/user and category/product fixtures; API or DB may assist setup",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_C_test_basis.md:959; supporting/sut_exploration.md"
+    },
+    {
+      "id": "C-TC-043",
+      "origin": "HW02",
+      "input": "Required marker và error placement",
+      "preconditions": "Mở form; submit empty",
+      "expected": "Có label `*`; lỗi trong trang nằm trên submit; không chỉ alert",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated admin/user and category/product fixtures; API or DB may assist setup",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_C_test_basis.md:961; supporting/sut_exploration.md"
+    },
+    {
+      "id": "C-TC-044",
+      "origin": "HW02",
+      "input": "Heading",
+      "preconditions": "Mở trang category; đếm/đọc `h1`",
+      "expected": "Đúng một `h1` mô tả nội dung trang category",
+      "expectedMessage": "UNSPECIFIED: use HW02 oracle",
+      "expectedState": "See expected result",
+      "setup": "Isolated admin/user and category/product fixtures; API or DB may assist setup",
+      "classification": "PROVISIONAL - HUMAN REVIEW",
+      "reference": "supporting/HW02_C_test_basis.md:962; supporting/sut_exploration.md"
+    }
+  ]
+}

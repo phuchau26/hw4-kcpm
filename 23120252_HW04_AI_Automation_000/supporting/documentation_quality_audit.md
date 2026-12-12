@@ -1,5 +1,8 @@
 # Documentation quality audit — 2026-12-06
 
+> **Current update — 2026-12-11:** ART024 was confirmed VALID by the student. Current audit: 24 IDs, 5 VALID, 19 INCOMPLETE, 0 INVALID, 0 PENDING. Earlier numbers, pending statements and Git checkpoints below are historical. Sixteen older prompt/output wording differences were aligned across Markdown and DOCX. Current technical, privacy and submission review: [finalization audit](finalization_audit_2026-12-11.md).
+
+
 Statuses below assess the current working package, not student approval. Official reference: `../De/2026.HW04.Automation Testing_En.pdf`, especially pp. 3–7, and the project SRS/HW02 basis.
 
 | Area | Status | Evidence and remaining action |

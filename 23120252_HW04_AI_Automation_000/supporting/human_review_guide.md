@@ -1,5 +1,8 @@
 # Human review guide — decisions belong to the student
 
+> **Current update — 2026-12-11:** ART024 was confirmed VALID by the student. Current audit: 24 IDs, 5 VALID, 19 INCOMPLETE, 0 INVALID, 0 PENDING. Earlier numbers, pending statements and Git checkpoints below are historical. Sixteen older prompt/output wording differences were aligned across Markdown and DOCX. Current technical, privacy and submission review: [finalization audit](finalization_audit_2026-12-11.md).
+
+
 ART003, ART013 and ART016 are VALID; ART001, ART002, ART005–ART012, ART014, ART015, ART017, ART018, ART019 and ART020 are INCOMPLETE by explicit student review. The remaining artifacts are PENDING HUMAN REVIEW. Use the audit record and linked evidence; do not treat this guide as a student verdict.
 
 | Artifact | AI output / files | Evidence and decision to review |

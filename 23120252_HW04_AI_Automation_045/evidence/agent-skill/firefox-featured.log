@@ -1,0 +1,39 @@
+
+Running 1 test using 1 worker
+
+
+(node:16488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/1] [firefox] › tests\fr03-email.spec.cjs:3:24 › A-TC-003 - forgot password email input type
+  1) [firefox] › tests\fr03-email.spec.cjs:3:24 › A-TC-003 - forgot password email input type ──────
+
+    Error: HW02 expects native email input type
+
+    expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('form input').first()
+    Expected: "email"
+    Received: "text"
+    Timeout:  5000ms
+
+    Call log:
+      - HW02 expects native email input type locator('form input').first() with timeout 5000ms
+      - waiting for locator('form input').first()
+        14 × locator resolved to <input value="" required="" type="text" class="w-full border p-2 rounded"/>
+           - unexpected value "text"
+
+
+       8 |   const input = page.locator('form input').first();
+       9 |   await expect(input).toBeVisible();
+    > 10 |   await expect(input, 'HW02 expects native email input type').toHaveAttribute('type', c.expectedInputType);
+         |                                                               ^
+      11 | });
+      12 |
+        at <DISPOSABLE_PROJECT>\tests\fr03-email.spec.cjs:10:63
+
+    Error Context: test-results\fr03-email-A-TC-003---forgot-password-email-input-type-firefox\error-context.md
+
+
+  1 failed
+    [firefox] › tests\fr03-email.spec.cjs:3:24 › A-TC-003 - forgot password email input type ───────
+Report: <REDACTED_LOCAL_PATH>

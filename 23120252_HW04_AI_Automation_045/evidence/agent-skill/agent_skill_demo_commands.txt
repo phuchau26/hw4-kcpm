@@ -1,0 +1,12 @@
+# From the HW04 submission folder in PowerShell.
+# The disposable demo project and its local dependencies must already exist in the review workspace.
+$demo = (Resolve-Path '..\..\HW04-review-work-20261211\agent-skill-disposable-20261212').Path
+$helper = 'skills/automation-testing-workflow/scripts/run-selected.cjs'
+# Start the copied frontend in a separate terminal (backend is not started):
+# Push-Location "$demo/frontend-web"; node node_modules/vite/bin/vite.js --config vite.demo.config.js --host 127.0.0.1 --port 5179 --strictPort; Pop-Location
+foreach ($browser in @('chromium','firefox','webkit')) {
+  node $helper --project $demo --spec 'tests/fr03-email.spec.cjs' --case A-TC-003 --feature FR03 --browser $browser --out "$demo/reports"
+  Write-Output "Actual exit: $LASTEXITCODE"
+}
+# Expected only for the previously observed frontend version: one test, assertion FAIL, expected email / actual text.
+# Verify actual output; never claim it without running. Reports contain local data and need privacy review.
